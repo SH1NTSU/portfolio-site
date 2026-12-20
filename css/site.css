@@ -290,3 +290,15 @@ nav ul a[aria-current] { opacity: 1; color: var(--o); }
 .spec dt { font: 500 11px var(--mono); letter-spacing: .15em; text-transform: uppercase; color: var(--o); } .spec dd { margin: 6px 0 0; font-size: 16px; }
 @media (max-width: 700px) { .spec { grid-template-columns: 1fr; } }
 .status { margin-top: 22px; max-width: 46rem; color: var(--dim); } .status b { color: var(--ink); background: var(--o); padding: 2px 7px; margin-right: 10px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+
+/* pinned scroll-scrubbed clips (js/pin.js) */
+.pin { position: relative; height: 280vh; background: var(--ink); color: var(--paper); }
+.pin.short { height: 220vh; } .pin.off { display: none; }
+.pin .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.pin .frame { position: absolute; inset: 0; background: #000; clip-path: inset(14vh 9vw round 26px); will-change: clip-path; }
+.pin canvas { width: 100%; height: 100%; display: block; will-change: transform; }
+.pin .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(11,11,11,.9) 0%, rgba(11,11,11,.25) 40%, transparent 62%); }
+.pin-big { position: absolute; z-index: 2; left: 0; right: 0; top: 15vh; pointer-events: none; font-size: clamp(70px, 15vw, 260px); line-height: .84; white-space: nowrap; color: rgba(244,242,237,.94); text-shadow: 0 0 40px rgba(11,11,11,.35); }
+.pin-big span { display: block; will-change: transform; } .pin-big span:nth-child(2) { padding-left: 14vw; }
+.pin .beat { bottom: 9vh; }
+@media (max-width: 860px) { .pin { height: 220vh; } .pin .frame { clip-path: inset(10vh 5vw round 18px); } .pin-big { font-size: 27vw; top: 15vh; } .pin .beat { bottom: 8vh; } }

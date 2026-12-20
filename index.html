@@ -62,12 +62,12 @@
     <div class="tile " data-speed=".18" style="--x:5%;--y:5%;--w:19vw;--ar:4 / 5"><figure class="clip " data-need="Clip: macro soldering"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Clip: macro soldering"></video></figure><div class="cap"><span>Solder joint</span><span>2026</span></div></div>
     <div class="tile " data-speed="-.12" style="--x:69%;--y:3%;--w:25vw;--ar:16 / 10"><figure class="clip " data-need="Clip: hands typing"><video data-src="media/typing.mp4" poster="media/typing.jpg" muted loop playsinline preload="none" aria-label="Clip: hands typing"></video></figure><div class="cap"><span>Late build</span><span>2026</span></div></div>
     <div class="tile front" data-speed=".26" style="--x:79%;--y:53%;--w:17vw;--ar:1"><figure class="clip " data-need="Clip: print bed time-lapse"><video data-src="media/bed.mp4" poster="media/bed.jpg" muted loop playsinline preload="none" aria-label="Clip: print bed time-lapse"></video></figure><div class="cap"><span>Print bed</span><span>2026</span></div></div>
-    <div class="tile " data-speed="-.2" style="--x:3%;--y:63%;--w:27vw;--ar:16 / 9"><figure class="clip " data-need="Clip: desk dolly"><video data-src="media/desk.mp4" poster="media/desk.jpg" muted loop playsinline preload="none" aria-label="Clip: desk dolly"></video></figure><div class="cap"><span>The desk, Warsaw</span><span>2026</span></div></div>
   </div>
   <h2 class="big disp"><span>I build</span><span>the <span class="o" style="display:inline">whole</span></span><span>thing.</span></h2>
   <p class="collage-note">Clips generated with Gemini from my own prompts · print, code and solder are real</p>
 </section>
 
+<section class="pin " id="desk" data-pin="media/pin/desk" data-count="64" aria-label="The Desk"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>The</span><span>Desk</span></div><div class="beat" data-from="0.3" data-to="0.62"><div class="kicker mono">Warsaw · after school</div><h2 class="disp">Built at<br><span class="o">night.</span></h2><p>Printer, laptop, scope and a lot of coffee. Most of what is on this page started here.</p></div><div class="beat" data-from="0.68" data-to="1"><div class="kicker mono">One bench</div><h2 class="disp">Code on the left,<br><span class="o">plastic on the right.</span></h2><p></p></div></div></section>
 <section class="block" id="about" style="padding-top:60px">
   <div class="wrap">
     <div class="label"><b>01</b> About</div>
@@ -91,11 +91,12 @@
     <div class="wrap head">
       <h2 class="disp"><span>AI,</span><span class="w">every</span><span>day.</span></h2>
       <div class="side reveal">
-        <figure class="clip " data-need="Clip: filament thread forming a network"><video data-src="media/filament-net.mp4" poster="media/filament-net.jpg" muted loop playsinline preload="none" aria-label="Clip: filament thread forming a network"></video></figure>
         <p>I don't use one model. Every task gets split and each piece goes to the model that fits it: the smartest one for the plan, a fast one for the edits, a local one for the free work.</p>
       </div>
     </div>
   </div>
+<section class="pin short" id="net" data-pin="media/pin/filament-net" data-count="64" aria-label="Every Task"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Every</span><span>Task</span></div><div class="beat" data-from="0.3" data-to="0.66"><div class="kicker mono">Filament · neural network</div><h2 class="disp">Drawn in<br><span class="o">one thread.</span></h2><p>Same idea as my routing: one line of work that branches to wherever it fits.</p></div></div></section>
+<section class="pin short" id="agents-pin" data-pin="media/pin/agents" data-count="64" aria-label="Agents Routing"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Agents</span><span>Routing</span></div><div class="beat" data-from="0.3" data-to="0.7"><div class="kicker mono">Vision · Conductor</div><h2 class="disp">Packets of work,<br><span class="o">routed.</span></h2><p>Every piece goes to the model that fits it.</p></div></div></section>
   <div id="route" aria-label="Animation: one task split into pieces and routed to different AI models">
     <div class="stage">
       <div class="rt-head"><span>Vision · Conductor</span><span>How a task gets routed</span></div>
@@ -114,6 +115,9 @@
       <p><b>My own native macOS workspace around Claude Code.</b> It runs the agents in the background and shows the repository as a live 3D brain, so you see what they read and change while they do it.</p>
       <p>A native shell in Zig with a web UI, Neovim built in, its own browser for agents, a plugin system for views, widgets and full skins, and a direct line to the 3D printer on my desk.</p>
     </div>
+  </div>
+  <section class="pin short" id="graph" data-pin="media/pin/code-graph" data-count="64" aria-label="Live Brain"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Live</span><span>Brain</span></div><div class="beat" data-from="0.3" data-to="0.7"><div class="kicker mono">Vision · 3D brain</div><h2 class="disp">Watch the<br><span class="o">repo think.</span></h2><p>Agents read and edit files; the graph lights up as they do.</p></div></div></section>
+  <div class="wrap">
     <figure class="clip film" data-need="Vision showcase film"><video data-src="media/vision-film.mp4" poster="media/vision-film.jpg" muted loop playsinline preload="none" aria-label="Vision showcase film"></video></figure>
     <div class="cap film-cap"><span>Vision · showcase film</span><span>made in Vision's Animation studio</span></div>
     <div class="feats">
@@ -221,5 +225,6 @@
 
 <script src="js/scrub-hero.js"></script>
 <script src="js/site.js"></script>
+<script src="js/pin.js"></script>
 </body>
 </html>
