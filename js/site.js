@@ -28,17 +28,19 @@
   } else if (loader) loader.remove();
 
   /* ---------- Clips: load when near the viewport, play only while visible; a missing file shows a marked placeholder ---------- */
+  const hoverOnly = matchMedia('(hover: hover)').matches;   // turntables spin on hover; on touch they play while visible
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
     if (e.isIntersecting) {
       if (!v.src && !reduce) { v.src = v.dataset.src; v.load(); }
-      if (!reduce) v.play().catch(() => {});
+      if (!reduce && !(hoverOnly && v.dataset.hover !== undefined)) v.play().catch(() => {});
     } else if (!v.paused) v.pause();
   }), { rootMargin: '300px 0px' });
   document.querySelectorAll('video[data-src]').forEach((v) => {
     const miss = () => v.closest('.clip').classList.add('missing');
     v.addEventListener('error', miss);
     const p = new Image(); p.onerror = miss; p.src = v.poster;   // no poster on disk = clip not delivered yet
+    if (hoverOnly && v.dataset.hover !== undefined && !reduce) { const t = v.closest('.print') || v; t.addEventListener('mouseenter', () => v.play().catch(() => {})); t.addEventListener('mouseleave', () => v.pause()); }
     vio.observe(v);
   });
 
