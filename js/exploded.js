@@ -21,28 +21,30 @@ function init(renderer) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  scene.add(new THREE.HemisphereLight(0xa9c4ff, 0x0b0c12, 0.9));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d5cc, 1.5));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 8, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x4cc9f0, 1.4); rim.position.set(-6, 2, -6); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(-6, 2, -6); scene.add(rim);
 
   const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.1, ...o });
-  const petg = mat(0xff6a13, { roughness: 0.45 }), petgDark = mat(0x232a3a, { roughness: 0.7 });
-  const pcb = mat(0x0f3b2c, { roughness: 0.5 }), metal = mat(0xb7c0d0, { metalness: 0.9, roughness: 0.3 });
-  const chip = mat(0x111318, { roughness: 0.4 }), gold = mat(0xd7a34a, { metalness: 1, roughness: 0.3 });
+  const petg = mat(0xff5a1f, { roughness: 0.45 }), petgDark = mat(0x0b0b0b, { roughness: 0.7 });
+  const pcb = mat(0x161616, { roughness: 0.5 }), metal = mat(0xe9e7e1, { metalness: 0.9, roughness: 0.3 });
+  const chip = mat(0x111318, { roughness: 0.4 }), gold = mat(0xff5a1f, { metalness: 1, roughness: 0.3 });
 
   const screenTex = (() => {
     const k = document.createElement('canvas'); k.width = 256; k.height = 128; const g = k.getContext('2d');
-    g.fillStyle = '#02060a'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#7fe3ff';
+    g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#ff5a1f';
     g.font = '700 46px "JetBrains Mono", monospace'; g.fillText('21.4°', 18, 64);
     g.font = '500 20px "JetBrains Mono", monospace'; g.fillText('RH 48%  ● WiFi', 20, 104);
     const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
 
+  const edge = new THREE.LineBasicMaterial({ color: 0x0b0b0b });
   const parts = [];
   const part = (label, note, build, y, dy, dx = 0) => {
     const g = new THREE.Group(); build(g); g.position.y = y; scene.add(g);
     const el = document.createElement('div'); el.className = 'tlabel mono';
     el.innerHTML = `<b>${label}</b><span>${note}</span>`; labelBox.appendChild(el);
+    g.traverse((o) => { if (o.isMesh && !o.isInstancedMesh) o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), edge)); });
     parts.push({ g, y, dy, dx, el });
   };
   const box = (g, w, h, d, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o; };
@@ -52,12 +54,12 @@ function init(renderer) {
     for (const [x, z] of [[-1.4, -0.85], [1.4, -0.85], [-1.4, 0.85], [1.4, 0.85]]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.06, 16), gold); b.position.set(x, 0.27, z); g.add(b); }
   }, 0, -1.25);
   part('LiPo cell', '3.7 V · placeholder capacity', (g) => {
-    g.add(new THREE.Mesh(new RoundedBoxGeometry(1.9, 0.2, 1.05, 3, 0.06), mat(0x9fb3c8, { metalness: 0.6, roughness: 0.35 })));
-    box(g, 0.3, 0.04, 0.08, mat(0xff4060), -0.98, 0, 0.3); box(g, 0.3, 0.04, 0.08, chip, -0.98, 0, 0.15);
+    g.add(new THREE.Mesh(new RoundedBoxGeometry(1.9, 0.2, 1.05, 3, 0.06), mat(0xf4f2ed, { metalness: 0.6, roughness: 0.35 })));
+    box(g, 0.3, 0.04, 0.08, mat(0xff5a1f), -0.98, 0, 0.3); box(g, 0.3, 0.04, 0.08, chip, -0.98, 0, 0.15);
   }, 0.36, -0.45);
   part('ESP32 board', 'Wi-Fi MCU · my C++ firmware', (g) => {
     box(g, 2.3, 0.05, 1.25, pcb);
-    box(g, 0.72, 0.1, 0.6, metal, 0.55, 0.075, 0); box(g, 0.3, 0.03, 0.6, mat(0x0b2a20), 1.03, 0.04, 0);
+    box(g, 0.72, 0.1, 0.6, metal, 0.55, 0.075, 0); box(g, 0.3, 0.03, 0.6, mat(0x2a2a2a), 1.03, 0.04, 0);
     box(g, 0.25, 0.06, 0.25, chip, -0.35, 0.05, 0.2); box(g, 0.18, 0.05, 0.14, chip, -0.75, 0.05, -0.25);
     box(g, 0.2, 0.08, 0.16, metal, -1.08, 0.06, 0);
     const pin = new THREE.BoxGeometry(0.035, 0.16, 0.035), pins = new THREE.InstancedMesh(pin, gold, 38), m4 = new THREE.Matrix4();
@@ -65,7 +67,7 @@ function init(renderer) {
     g.add(pins);
   }, 0.62, 0.25);
   part('Sensor', 'temp + humidity over I²C', (g) => {
-    box(g, 0.55, 0.04, 0.45, mat(0x5b2a86)); box(g, 0.14, 0.06, 0.14, metal, 0, 0.05, 0);
+    box(g, 0.55, 0.04, 0.45, mat(0xff5a1f)); box(g, 0.14, 0.06, 0.14, metal, 0, 0.05, 0);
   }, 0.74, 0.95, 1.35);
   part('OLED 0.96″', 'I²C display', (g) => {
     box(g, 1.2, 0.05, 0.7, pcb);
@@ -74,7 +76,7 @@ function init(renderer) {
   }, 0.86, 1.4);
   part('Top shell', 'PETG · window for the screen', (g) => {
     g.add(new THREE.Mesh(new RoundedBoxGeometry(3.2, 0.3, 2.1, 4, 0.12), petg));
-    box(g, 1.06, 0.02, 0.54, mat(0x05080c, { roughness: 0.1, metalness: 0.2 }), 0, 0.15, 0);
+    box(g, 1.06, 0.02, 0.54, mat(0x0b0b0b, { roughness: 0.1, metalness: 0.2 }), 0, 0.15, 0);
   }, 1.1, 2.2);
   part('4× M3 screws', 'into heat-set inserts', (g) => {
     for (const [x, z] of [[-1.4, -0.85], [1.4, -0.85], [-1.4, 0.85], [1.4, 0.85]]) {

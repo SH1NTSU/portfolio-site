@@ -5,172 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcel Budziszewski — maker & developer</title>
 <meta name="description" content="Marcel Budziszewski, maker and student developer from Warsaw: software in Zig, C++, Go and TypeScript, AI models and agents, 3D printing and ESP32 electronics.">
+<meta name="theme-color" content="#FF5A1F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<style>
-  :root { --bg: #05060a; --fg: #e9ecf5; --dim: #8a90a6; --line: #1a2030; --a: #ff6a13; --b: #4cc9f0; --c: #ffc24a; --ink: #0a0d16; }
-  * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; } @media (max-height: 600px) { .beat p { font-size: 16px; } .beat { bottom: 10vh; } }
-  body { background: var(--bg); color: var(--fg); font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif; overflow-x: hidden;
-    background-image: linear-gradient(rgba(76,201,240,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(76,201,240,.035) 1px, transparent 1px);
-    background-size: 40px 40px; }
-  a { color: inherit; }
-  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
-  .grad { background: linear-gradient(100deg, var(--a), var(--c) 55%, var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-  /* nav */
-  nav { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 18px 6vw; mix-blend-mode: difference; }
-  nav .logo { font-weight: 700; letter-spacing: .02em; text-decoration: none; }
-  nav ul { display: flex; gap: 26px; list-style: none; padding: 0; }
-  nav ul a { text-decoration: none; font-size: 14px; opacity: .8; } nav ul a:hover { opacity: 1; }
-  @media (max-width: 760px) { nav ul { display: none; } }
-
-  /* hero: scroll-driven 3D print */
-  #hero-track { height: 420vh; position: relative; }
-  #hero-track .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: radial-gradient(ellipse at 70% 45%, #2a1608, var(--bg) 65%) center / cover no-repeat; }
-  #hero-track .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5,6,10,.85) 0%, rgba(5,6,10,.3) 42%, transparent 62%), linear-gradient(0deg, var(--bg) 0%, transparent 22%); }
-  @media (max-aspect-ratio: 19/20) { #hero-track .stage::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(5,6,10,.88) 38%, transparent 62%); } }
-  .beat { position: absolute; z-index: 2; left: 6vw; right: 6vw; bottom: 16vh; max-width: 40rem; opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; pointer-events: none; }
-  .beat.on { opacity: 1; transform: none; pointer-events: auto; }
-  .beat .kicker { font-size: 13px; letter-spacing: .25em; text-transform: uppercase; color: var(--a); }
-  .beat h1 { font-size: clamp(44px, min(9vw, 15vh), 128px); line-height: .95; font-weight: 700; letter-spacing: -.03em; margin: 14px 0 18px; }
-  .beat h2 { font-size: clamp(30px, min(5.5vw, 9vh), 72px); line-height: 1.02; letter-spacing: -.02em; margin-bottom: 14px; }
-  .beat p { font-size: clamp(17px, 1.6vw, 21px); color: #c5cadb; max-width: 34rem; }
-  .scroll-hint { position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 12px; color: var(--dim); letter-spacing: .2em; transition: opacity .4s; }
-  .scroll-hint::after { content: ""; display: block; width: 1px; height: 36px; margin: 10px auto 0; background: linear-gradient(var(--a), transparent); animation: drip 1.8s infinite; }
-  @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-  .btn { display: inline-flex; gap: 10px; align-items: center; margin-top: 22px; padding: 13px 22px; border-radius: 999px; text-decoration: none; font-weight: 500; background: linear-gradient(100deg, var(--a), var(--c)); color: #05060a; }
-  .btn.ghost { background: none; color: var(--fg); border: 1px solid #343a52; margin-left: 10px; }
-
-  /* printer display (HUD) */
-  #hud { position: absolute; z-index: 3; top: 84px; right: 6vw; width: 250px; padding: 14px 16px; font-size: 12px; color: #b9c2d8; border: 1px solid rgba(76,201,240,.28); background: rgba(6,10,18,.62); backdrop-filter: blur(6px); border-radius: 10px; opacity: 0; transition: opacity .6s; }
-  .hero-video #hud { opacity: 1; }
-  #hud .row { display: flex; justify-content: space-between; gap: 10px; } #hud .row b { color: var(--fg); font-weight: 600; }
-  #hud .st { color: var(--a); letter-spacing: .18em; margin-bottom: 8px; display: flex; justify-content: space-between; }
-  #hud .track { height: 3px; background: #1c2335; margin-top: 10px; border-radius: 2px; overflow: hidden; }
-  #hud .track i { display: block; height: 100%; background: linear-gradient(90deg, var(--a), var(--c)); transform-origin: left; transform: scaleX(0); }
-  @media (max-aspect-ratio: 19/20) { #hud { top: 62px; left: 6vw; right: auto; width: auto; min-width: 210px; padding: 9px 12px; font-size: 11px; } #hud .hide-s { display: none; } }
-  @media (max-aspect-ratio: 19/20) and (max-height: 700px), (max-height: 560px) { #hud { display: none; } }
-
-  /* sections */
-  section.block { padding: 130px 6vw; max-width: 1280px; margin: 0 auto; }
-  .label { font-size: 13px; letter-spacing: .25em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; display: flex; align-items: center; gap: 14px; }
-  .label b { color: var(--a); font-weight: 600; }
-  .label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #2a3248, transparent); }
-  .label .fig { order: 2; color: #4a5370; letter-spacing: .1em; }
-  h3.title { font-size: clamp(32px, 4.5vw, 58px); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 16px; max-width: 20ch; }
-  .lede { color: #b3b9cc; font-size: 19px; max-width: 44rem; margin-bottom: 36px; }
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: start; }
-  .about p { color: #c5cadb; font-size: 20px; margin-bottom: 18px; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .stat { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: linear-gradient(160deg, #0d1120, #070810); }
-  .stat .n { font-size: 36px; font-weight: 700; } .stat .t { color: var(--dim); font-size: 14px; }
-  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
-
-  /* discipline index */
-  .disc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 64px; }
-  .disc a { position: relative; display: block; padding: 22px 20px 20px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; background: #070a12; transition: border-color .25s, transform .25s; }
-  .disc a:hover { border-color: var(--a); transform: translateY(-3px); }
-  .disc .no { font-size: 12px; color: var(--a); letter-spacing: .15em; }
-  .disc b { display: block; font-size: 22px; margin: 8px 0 6px; } .disc span { color: #a9afc3; font-size: 14.5px; line-height: 1.5; display: block; }
-  .disc i { position: absolute; top: 18px; right: 18px; font-style: normal; color: #3b4560; font-size: 20px; }
-  @media (max-width: 960px) { .disc { grid-template-columns: 1fr 1fr; } } @media (max-width: 520px) { .disc { grid-template-columns: 1fr; } }
-
-  /* cards, with blueprint corner marks */
-  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
-  .card { --mx: 50%; --my: 50%; position: relative; grid-column: span 2; border: 1px solid var(--line); border-radius: 18px; padding: 28px; background: #080b13; overflow: hidden; transition: transform .25s, border-color .25s; transform-style: preserve-3d; }
-  .card::after { content: ""; position: absolute; inset: 10px; pointer-events: none; opacity: .5;
-    background: linear-gradient(var(--b), var(--b)) 0 0 / 12px 1px, linear-gradient(var(--b), var(--b)) 0 0 / 1px 12px,
-                linear-gradient(var(--b), var(--b)) 100% 100% / 12px 1px, linear-gradient(var(--b), var(--b)) 100% 100% / 1px 12px; background-repeat: no-repeat; }
-  .card.wide { grid-column: span 3; } .card.full { grid-column: span 6; }
-  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255,106,19,.14), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
-  .card:hover { border-color: #313a55; } .card:hover::before { opacity: 1; }
-  .card .tag { font-size: 12px; color: var(--b); letter-spacing: .12em; text-transform: uppercase; }
-  .card h4 { font-size: 28px; letter-spacing: -.01em; margin: 10px 0 10px; }
-  .card.full h4 { font-size: clamp(34px, 4vw, 52px); }
-  .card p { color: #b3b9cc; font-size: 16px; }
-  .card ul { margin: 14px 0 0; padding-left: 18px; color: #b3b9cc; font-size: 15px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .chips span { font: 500 12px "JetBrains Mono", monospace; padding: 5px 10px; border-radius: 999px; border: 1px solid #262c40; color: #cdd2e3; }
-  .card a.more { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--a); text-decoration: none; }
-  .card.full { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 40px; background: linear-gradient(140deg, #171008, #071016); }
-  .vision-art { position: relative; min-height: 280px; border-radius: 12px; border: 1px solid #262c40; overflow: hidden; background: #04050a; }
-  .vision-art canvas { width: 100%; height: 100%; display: block; position: absolute; inset: 0; }
-  @media (max-width: 960px) { .card, .card.wide { grid-column: span 6; } .card.full { grid-template-columns: 1fr; } }
-  /* placeholders: obvious on purpose, replace with real content */
-  .card.ph { border: 1px dashed rgba(255,106,19,.55); background: repeating-linear-gradient(135deg, #0a0b10 0 14px, #0c0e15 14px 28px); }
-  .card.ph .tag { color: var(--a); }
-  .ph-badge { display: inline-block; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .15em; color: #05060a; background: var(--a); padding: 2px 7px; border-radius: 4px; margin-bottom: 10px; }
-
-  /* exploded view */
-  #teardown { height: 280vh; position: relative; margin-top: 40px; }
-  #teardown .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; border-block: 1px solid var(--line); }
-  #teardown-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  #teardown-labels { position: absolute; inset: 0; pointer-events: none; }
-  .tlabel { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; padding-left: 46px; margin-top: -14px; font-size: 12px; white-space: nowrap; opacity: 0; will-change: transform; }
-  .tlabel::before { content: ""; position: absolute; left: 0; top: 14px; width: 38px; height: 1px; background: var(--b); }
-  .tlabel::after { content: ""; position: absolute; left: -3px; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--b); box-shadow: 0 0 10px var(--b); }
-  .tlabel b { color: var(--fg); font-size: 13px; } .tlabel span { color: var(--dim); }
-  #teardown .copy { position: absolute; left: 6vw; top: 50%; transform: translateY(-50%); max-width: 26rem; z-index: 2; }
-  #teardown .copy h3 { font-size: clamp(30px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em; margin: 12px 0 14px; }
-  #teardown .copy p { color: #b3b9cc; } #teardown .copy .ph-note { margin-top: 14px; font-size: 13px; color: var(--a); }
-  @media (max-aspect-ratio: 19/20) { #teardown .copy { top: auto; bottom: 6vh; transform: none; right: 6vw; } #teardown .copy h3 { font-size: 28px; } #teardown .copy p { font-size: 15px; } .tlabel span { display: none; } .tlabel { padding-left: 30px; } .tlabel::before { width: 24px; } }
-
-  .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-  .mini { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #080a12; text-decoration: none; transition: border-color .25s, transform .25s; }
-  a.mini:hover { border-color: #6a3a1a; transform: translateY(-3px); }
-  .mini b { font-size: 18px; } .mini span { color: #a9afc3; font-size: 14.5px; line-height: 1.5; flex: 1; }
-  .mini i { font: 500 12px "JetBrains Mono", monospace; font-style: normal; color: var(--b); }
-  .more-all { margin-top: 26px; } .more-all a { color: var(--a); text-decoration: none; }
-
-  /* stack marquee */
-  .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 26px 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .marquee .row { display: flex; gap: 56px; width: max-content; animation: slide 40s linear infinite; font-size: clamp(26px, 3.4vw, 44px); font-weight: 700; color: #262c42; }
-  .marquee .row span:nth-child(3n+1) { color: #d9ddea; }
-  .marquee.rev .row { animation-direction: reverse; animation-duration: 52s; }
-  @keyframes slide { to { transform: translateX(-50%); } }
-
-  /* timeline */
-  .timeline { position: relative; border-left: 1px solid #262c40; margin-left: 8px; padding: 0; }
-  .timeline li { list-style: none; position: relative; padding: 0 0 46px 34px; }
-  .timeline li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--a); box-shadow: 0 0 14px var(--a); }
-  .timeline .when { font-size: 13px; color: var(--dim); }
-  .timeline h5 { font-size: 22px; margin: 2px 0 6px; } .timeline p { color: #b3b9cc; max-width: 46rem; }
-
-  /* contact */
-  .contact { text-align: center; padding-bottom: 80px; }
-  .contact .label::after { display: none; } .contact .label { justify-content: center; }
-  .contact .links { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: 22px; }
-  .contact .links .btn { margin: 0; white-space: nowrap; }
-  .contact .short { display: none; }
-  @media (max-width: 520px) { .contact .long { display: none; } .contact .short { display: inline; } }
-  .contact h3 { font-size: clamp(44px, 8vw, 112px); line-height: .95; letter-spacing: -.03em; margin: 0 auto 30px; max-width: none; }
-  footer { text-align: center; color: var(--dim); font-size: 13px; padding: 40px 0 50px; border-top: 1px solid var(--line); }
-
-  @media (prefers-reduced-motion: reduce) {
-    #hero-track { height: 100vh; } .beat { position: static; opacity: 1; transform: none; padding: 0 6vw; } .beat + .beat { display: none; }
-    #hero-track .stage { display: flex; align-items: flex-end; padding-bottom: 16vh; }
-    #teardown { height: 100vh; } .tlabel { transition: none; }
-    .reveal { opacity: 1; transform: none; } .marquee .row { animation: none; } .scroll-hint { display: none; }
-  }
-</style>
+<link rel="stylesheet" href="css/site.css">
+<script>try { if (sessionStorage.getItem('mb-loaded') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-loader'); } catch (e) {}</script>
 </head>
 <body>
 
+<div id="loader" role="presentation" aria-hidden="true">
+  <div class="in">
+    <svg viewBox="0 0 170 100"><path d="M10 90 V10 L40 62 L70 10 V90 H100 V10 H122 C150 10 150 48 122 48 H100 H126 C158 48 158 90 126 90 H100"/><circle r="5" cx="10" cy="90"/></svg>
+    <div class="lbl mono"><span>LOADING MARCEL</span><span data-pct>0%</span></div>
+  </div>
+</div>
+
 <nav>
-  <a class="logo mono" href="#top">mb<span class="grad">.</span>make</a>
-  <ul><li><a href="#about">About</a></li><li><a href="#software">Software</a></li><li><a href="#ai">AI</a></li><li><a href="#making">Making</a></li><li><a href="#electronics">Electronics</a></li><li><a href="#path">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="logo" href="#top">MB</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#ai">AI</a></li><li><a href="#vision">Vision</a></li><li><a href="#software">Code</a></li><li><a href="#making">Make</a></li><li><a href="#electronics">Electronics</a></li><li><a href="#path">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 
 <section id="hero-track">
@@ -186,17 +45,17 @@
     </div>
     <div class="beat" data-from="0" data-to="0.3">
       <div class="kicker mono">Maker · developer · Warsaw</div>
-      <h1>Marcel<br><span class="grad">Budziszewski</span></h1>
+      <h1 class="disp">Marcel<br><span class="o">Budziszewski</span></h1>
       <p>I build things end to end: software, AI, printed parts and the circuits inside them. Scroll to print.</p>
     </div>
     <div class="beat" data-from="0.36" data-to="0.66">
       <div class="kicker mono">Layer by layer…</div>
-      <h2>Code, models<br>and machines.</h2>
+      <h2 class="disp">Code, models<br>and machines.</h2>
       <p>Native apps in Zig, simulations in C++, a language model trained from scratch, ESP32 firmware and parts off my own 3D printer.</p>
     </div>
     <div class="beat" data-from="0.72" data-to="1">
       <div class="kicker mono">…until it's real</div>
-      <h2>If I need it,<br><span class="grad">I make it.</span></h2>
+      <h2 class="disp">If I need it,<br><span class="o">I make it.</span></h2>
       <p>Four disciplines, one workbench. Here's what's on it.</p>
       <a class="btn" href="#about">See the work ↓</a><a class="btn ghost" href="https://github.com/SH1NTSU" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -204,59 +63,163 @@
   </div>
 </section>
 
-<section class="block" id="about">
-  <div class="label mono"><b>01</b> About <span class="fig">FIG. 01</span></div>
-  <div class="about">
-    <div class="reveal">
-      <h3 class="title">I learn by building the <span class="grad">whole thing</span>.</h3>
-      <p>I'm a programming student at Technischools in Warsaw. Outside class I keep starting projects that are a bit too big for one person, and then finishing them: the app, the model behind it, the case it lives in and the board inside.</p>
-      <p>I care about how things behave when they break: payments that can't go through twice, seats two people can't book at once, a print that fails at layer 3 instead of layer 300.</p>
-    </div>
-    <div class="stats reveal">
-      <div class="stat"><div class="n grad">10+</div><div class="t">languages I've shipped code in</div></div>
-      <div class="stat"><div class="n grad">80+</div><div class="t">repositories on GitHub</div></div>
-      <div class="stat"><div class="n grad">150M</div><div class="t">parameter model trained from scratch</div></div>
-      <div class="stat"><div class="n grad">A1</div><div class="t">Bambu Lab printer, driven from my own app</div></div>
-    </div>
+<section id="manifesto" aria-label="Manifesto">
+  <div class="tiles">
+    <div class="tile " data-speed=".18" style="--x:5%;--y:5%;--w:19vw;--ar:4 / 5"><figure class="clip " data-need="Clip: macro soldering"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Clip: macro soldering"></video></figure><div class="cap"><span>Solder joint</span><span>2026</span></div></div>
+    <div class="tile " data-speed="-.12" style="--x:69%;--y:3%;--w:25vw;--ar:16 / 10"><figure class="clip " data-need="Clip: hands typing"><video data-src="media/typing.mp4" poster="media/typing.jpg" muted loop playsinline preload="none" aria-label="Clip: hands typing"></video></figure><div class="cap"><span>Late build</span><span>2026</span></div></div>
+    <div class="tile front" data-speed=".26" style="--x:79%;--y:53%;--w:17vw;--ar:1"><figure class="clip " data-need="Clip: print bed time-lapse"><video data-src="media/bed.mp4" poster="media/bed.jpg" muted loop playsinline preload="none" aria-label="Clip: print bed time-lapse"></video></figure><div class="cap"><span>Print bed</span><span>2026</span></div></div>
+    <div class="tile " data-speed="-.2" style="--x:3%;--y:63%;--w:27vw;--ar:16 / 9"><figure class="clip " data-need="Clip: desk dolly"><video data-src="media/desk.mp4" poster="media/desk.jpg" muted loop playsinline preload="none" aria-label="Clip: desk dolly"></video></figure><div class="cap"><span>The desk, Warsaw</span><span>2026</span></div></div>
   </div>
-  <div class="disc">
-    <a class="reveal" href="#software"><i>↘</i><span class="no mono">01 / SOFTWARE</span><b>Programming</b><span>Native apps, simulations, full-stack products with real payments.</span></a>
-    <a class="reveal" href="#ai"><i>↘</i><span class="no mono">02 / AI</span><b>AI &amp; agents</b><span>LLMs trained from scratch, agent tooling, MCP servers.</span></a>
-    <a class="reveal" href="#making"><i>↘</i><span class="no mono">03 / MAKING</span><b>3D printing</b><span>Designing, slicing and printing parts; 3D pipelines from AI to Blender.</span></a>
-    <a class="reveal" href="#electronics"><i>↘</i><span class="no mono">04 / HARDWARE</span><b>Electronics</b><span>ESP32 firmware, sensors, home automation, talking to machines.</span></a>
+  <h2 class="big disp"><span>I build</span><span>the <span class="o" style="display:inline">whole</span></span><span>thing.</span></h2>
+  <p class="collage-note">Clips generated with Gemini from my own prompts · print, code and solder are real</p>
+</section>
+
+<section class="block" id="about" style="padding-top:60px">
+  <div class="wrap">
+    <div class="label"><b>01</b> About</div>
+    <div class="about">
+      <div class="reveal">
+        <p>I'm a programming student at Technischools in Warsaw. Outside class I keep starting projects that are a bit too big for one person, and then finishing them: the app, the model behind it, the case it lives in and the board inside.</p>
+        <p>I care about how things behave when they break: payments that can't go through twice, seats two people can't book at once, a print that fails at layer 3 instead of layer 300.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><div class="n">10+</div><div class="t">languages I've shipped code in</div></div>
+        <div class="stat"><div class="n">80+</div><div class="t">repositories on GitHub</div></div>
+        <div class="stat"><div class="n">150M</div><div class="t">parameter model trained from scratch</div></div>
+        <div class="stat"><div class="n">A1</div><div class="t">Bambu Lab printer, driven from my own app</div></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="block" id="software">
-  <div class="label mono"><b>02</b> Software <span class="fig">FIG. 02</span></div>
-  <h3 class="title reveal">Programs I've built.</h3>
-  <p class="lede reveal">Zig, C++ and Rust when it has to be fast. TypeScript, Go and Python when it has to ship.</p>
-  <div class="grid">
-    <article class="card full reveal">
-      <div>
-        <div class="tag mono">Flagship · Zig · JavaScript · macOS</div>
-        <h4>Vision</h4>
-        <p>My own native macOS workspace for working with AI coding agents. It runs Claude Code in the background and shows the repository as a live 3D brain: you watch agents read and edit files as it happens.</p>
-        <ul>
-          <li>Native shell in Zig with a web UI, Neovim built in, its own browser for agents</li>
-          <li>Mission board, calendar, database viewer, one-click deploys</li>
-          <li>Talks to a Bambu Lab 3D printer over MQTT/FTPS: slice and print from the app</li>
-          <li>Plugin system for views, widgets and full skins (Cyberpunk, Star Wars, Westeros)</li>
-        </ul>
-        <div class="chips"><span>Zig</span><span>JavaScript</span><span>WebGL</span><span>MQTT</span><span>MCP</span></div>
+<section id="ai" class="band-orange" aria-label="AI, every day">
+  <div id="ai-band">
+    <div class="wrap head">
+      <h2 class="disp"><span>AI,</span><span class="w">every</span><span>day.</span></h2>
+      <div class="side reveal">
+        <figure class="clip " data-need="Clip: filament thread forming a network"><video data-src="media/filament-net.mp4" poster="media/filament-net.jpg" muted loop playsinline preload="none" aria-label="Clip: filament thread forming a network"></video></figure>
+        <p>I don't use one model. Every task gets split and each piece goes to the model that fits it: the smartest one for the plan, a fast one for the edits, a local one for the free work.</p>
       </div>
-      <div class="vision-art"><canvas id="brain"></canvas></div>
+    </div>
+  </div>
+  <div id="route" aria-label="Animation: one task split into pieces and routed to different AI models">
+    <div class="stage">
+      <div class="rt-head"><span>Vision · Conductor</span><span>How a task gets routed</span></div>
+      <svg aria-hidden="true"></svg>
+      <div class="rt-els"></div>
+      <div class="rt-cap"><span>One task comes in.</span><span>The Conductor splits it.</span><span>Each piece goes to the cheapest model that can do it.</span><span>Everything lands back on one board.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="models">
+  <div class="wrap">
+    <div class="label"><b>02</b> The models I work with</div>
+    <h3 class="title reveal">Eight models, one desk.</h3>
+    <ul class="models" style="padding:0">
+    <li class="reveal"><span class="no">01</span><b>Claude Fable + Opus<small>Anthropic</small></b><span>Planning, architecture and the bugs that take real thinking. The coordinator of my agent threads.</span></li>
+    <li class="reveal"><span class="no">02</span><b>Claude Sonnet<small>Anthropic</small></b><span>Most of the day-to-day code: features, refactors, reviews.</span></li>
+    <li class="reveal"><span class="no">03</span><b>Claude Haiku<small>Anthropic</small></b><span>Quick edits, renames and small checks that should cost almost nothing.</span></li>
+    <li class="reveal"><span class="no">04</span><b>Gemini<small>Google · via Antigravity</small></b><span>A second opinion and very long context, from the terminal.</span></li>
+    <li class="reveal"><span class="no">05</span><b>Gemini Omni<small>Google · video</small></b><span>Generated footage: the clips on this page started as my prompts.</span></li>
+    <li class="reveal"><span class="no">06</span><b>Qwen<small>local · Ollama</small></b><span>Runs on my Mac for free: repo search, summaries, boilerplate.</span></li>
+    <li class="reveal"><span class="no">07</span><b>Meshy<small>text / image → 3D</small></b><span>3D models from a prompt or a photo, on their way to Blender and the printer.</span></li>
+    <li class="reveal"><span class="no">08</span><b>Whisper<small>speech → text</small></b><span>Subtitles for the clips my Studio cuts into Shorts.</span></li>
+    </ul>
+    <h4 class="subhead reveal">And what I've built with them.</h4>
+    <div class="grid">
+    <article class="card wide reveal">
+      <div class="tag">Machine learning · Python</div>
+      <h4>Atlas</h4>
+      <p>A ~150M-parameter transformer I trained from scratch as a personal coding assistant: Llama-style, with RoPE, RMSNorm, SwiGLU and GQA.</p>
+      <div class="chips"><span>Python</span><span>LLM training</span><span>Transformers</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/Atlas" target="_blank" rel="noopener">View on GitHub →</a>
     </article>
+    <article class="card wide reveal">
+      <div class="tag">AI product · Next.js</div>
+      <h4>ogar</h4>
+      <p>A Polish AI friend in chat that gets people's money back: forgotten subscriptions, flight compensation, complaints. Code does the math, the model only talks.</p>
+      <div class="chips"><span>Next.js</span><span>LLM agents</span><span>SQLite</span></div>
+    </article>
+    <article class="card reveal">
+      <div class="tag">Platform · Go · React · Python</div>
+      <h4>AiManage</h4>
+      <p>A platform for training and managing AI models, with two training modes, a community marketplace and HuggingFace integration.</p>
+      <div class="chips"><span>Go</span><span>React</span><span>HuggingFace</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/AiManage" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+    <article class="card reveal">
+      <div class="tag">Agent tooling · MCP</div>
+      <h4>Tools for agents</h4>
+      <p>MCP servers that let AI agents act: fill a shop cart, manage a todo list, drive a 3D printer from Vision.</p>
+      <div class="chips"><span>MCP</span><span>TypeScript</span><span>Claude</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/fullstack-mcp-server" target="_blank" rel="noopener">fullstack-mcp-server →</a>
+    </article>
+    <article class="card reveal">
+      <div class="tag">From scratch · Zig · Lua</div>
+      <h4>Neural nets &amp; squire</h4>
+      <p>A neural network written from scratch in Zig, and squire: a Neovim plugin that fires an AI edit at one spot while you keep typing elsewhere.</p>
+      <div class="chips"><span>Zig</span><span>Lua</span><span>Neovim</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/NeuralNetwork" target="_blank" rel="noopener">NeuralNetwork →</a>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section id="vision" class="band-black">
+  <div class="wrap">
+    <div class="label"><b>03</b> Flagship · Zig · JavaScript · macOS</div>
+    <h2 class="disp">Vision</h2>
+    <div class="intro reveal">
+      <p><b>My own native macOS workspace around Claude Code.</b> It runs the agents in the background and shows the repository as a live 3D brain, so you see what they read and change while they do it.</p>
+      <p>A native shell in Zig with a web UI, Neovim built in, its own browser for agents, a plugin system for views, widgets and full skins, and a direct line to the 3D printer on my desk.</p>
+    </div>
+    <figure class="clip film" data-need="Vision showcase film"><video data-src="media/vision-film.mp4" poster="media/vision-film.jpg" muted loop playsinline preload="none" aria-label="Vision showcase film"></video></figure>
+    <div class="cap film-cap"><span>Vision · showcase film</span><span>made in Vision's Animation studio</span></div>
+    <div class="feats">
+      <div class="feat reveal"><figure class="clip"><canvas id="brain" aria-label="Animated node graph"></canvas></figure><span class="no">01</span><b>3D brain</b><span>The repository as a live 3D map. You watch agents read and edit files as it happens.</span></div>
+      <div class="feat reveal"><figure class="clip missing " data-need="Screen recording: threads and coordinator"></figure><span class="no">02</span><b>Threads + coordinator</b><span>One coordinator splits the work into threads, each in its own git worktree. This page was built by one.</span></div>
+      <div class="feat reveal"><figure class="clip missing " data-need="Screen recording: Mission board"></figure><span class="no">03</span><b>Mission board</b><span>To do, Doing, Blocked, Done. Agents put their plan up and tick it off live.</span></div>
+      <div class="feat reveal"><figure class="clip missing " data-need="Screen recording: Studio"></figure><span class="no">04</span><b>Studio</b><span>Finds the moments in long streams and cuts them into Shorts with subtitles.</span></div>
+      <div class="feat reveal"><figure class="clip missing " data-need="Screen recording: Print view"></figure><span class="no">05</span><b>Print view</b><span>Slices a model, uploads it over FTPS and runs the Bambu Lab A1 over MQTT.</span></div>
+      <div class="feat reveal"><figure class="clip missing " data-need="Screen recording: Animation studio"></figure><span class="no">06</span><b>Animation studio</b><span>HyperFrames projects and renders, like the film above.</span></div>
+      <div class="feat reveal"><figure class="clip missing " data-need="Screen recording: Vision browser"></figure><span class="no">07</span><b>Own browser</b><span>Agents open, click and check pages in a browser next to the code.</span></div>
+      <div class="feat reveal"><figure class="clip missing " data-need="Screen recording: phone remote"></figure><span class="no">08</span><b>Phone remote</b><span>Check on the agents and answer their questions from the phone.</span></div>
+      </div>
+    <div class="chips" style="margin-top:26px"><span>Zig</span><span>JavaScript</span><span>WebGL</span><span>MQTT</span><span>MCP</span></div>
+  </div>
+</section>
+
+<section id="doors" aria-label="Code and Make">
+  <a class="door code" href="#software">
+    <div class="top"><span>04 · Software</span><span>Zig · C++ · Go · TypeScript</span></div>
+    <h2 class="disp"><span>Co</span><span>de</span></h2>
+    <div><p>Native apps, simulations and full-stack products with real payments.</p><span class="go">Enter ↓</span></div>
+  </a>
+  <a class="door make" href="#making">
+    <div class="top"><span>06 · Making</span><span>Prints · circuits · firmware</span></div>
+    <h2 class="disp"><span>Ma</span><span>ke</span></h2>
+    <div><p>Parts off my own printer and the electronics that go inside them.</p><span class="go">Enter ↓</span></div>
+  </a>
+</section>
+
+<section class="block" id="software">
+  <div class="wrap">
+    <div class="label"><b>04</b> Software</div>
+    <h3 class="title reveal">Programs I've built.</h3>
+    <p class="lede reveal">Zig, C++ and Rust when it has to be fast. TypeScript, Go and Python when it has to ship.</p>
+    <div class="grid">
+    
 
     <article class="card wide reveal">
-      <div class="tag mono">Team startup · Go · Python · TypeScript · Swift</div>
+      <div class="tag">Team startup · Go · Python · TypeScript · Swift</div>
       <h4>Talentic</h4>
       <p>An AI recruitment platform we build as a team. Candidates make their CV with an AI builder, get tips in a chat, apply and track their status, on the web or in a native iOS app; recruiters get AI analysis of every application.</p>
       <div class="chips"><span>Go API</span><span>Python · LangChain</span><span>Claude + OpenAI</span><span>SwiftUI</span><span>PostgreSQL</span><span>Redis</span></div>
     </article>
 
     <article class="card wide reveal">
-      <div class="tag mono">Hackathon · Netguru × Technischools 2026</div>
+      <div class="tag">Hackathon · Netguru × Technischools 2026</div>
       <h4>Rekurencyjne Rekiny</h4>
       <p>24 hours to add features to a real online clothing store (Next.js 16, React 19, Medusa). I made 122 of the team's commits:</p>
       <ul>
@@ -269,14 +232,14 @@
     </article>
 
     <article class="card wide reveal">
-      <div class="tag mono">Simulation · C++</div>
+      <div class="tag">Simulation · C++</div>
       <h4>voltway</h4>
       <p>An autonomous electric-car simulator where the hard problem isn't steering, it's energy. The C++ backend runs the physics; the browser draws the map and the car in real time.</p>
       <div class="chips"><span>C++</span><span>Pure Pursuit</span><span>PID control</span><span>Energy model</span></div>
     </article>
 
     <article class="card wide reveal">
-      <div class="tag mono">Geo data · Go · Postgres</div>
+      <div class="tag">Geo data · Go · Postgres</div>
       <h4>InPost Network Control</h4>
       <p>I live in a village outside Warsaw and the nearest parcel locker is far away. So I built a map of Poland in ~1.5 km cells that finds where a new InPost point should go, weighing competitors and whether anyone actually lives there (OpenStreetMap).</p>
       <div class="chips"><span>Go</span><span>PostgreSQL</span><span>OpenStreetMap</span><span>Geospatial</span></div>
@@ -284,7 +247,7 @@
     </article>
 
     <article class="card wide reveal">
-      <div class="tag mono">Team · Next.js</div>
+      <div class="tag">Team · Next.js</div>
       <h4>PAI AIR</h4>
       <p>Flight seat booking built by a team of four. Seats held for minutes, Stripe payments, a loyalty program and ticket emails.</p>
       <ul><li>Idempotent API, race-safe booking, rate limiting, 77 tests</li><li>Saga with compensations over Stripe + Voucherify</li></ul>
@@ -292,139 +255,21 @@
     </article>
 
     <article class="card wide reveal">
-      <div class="tag mono">Small tools · Rust · Zig · TypeScript</div>
+      <div class="tag">Small tools · Rust · Zig · TypeScript</div>
       <h4>The workbench</h4>
       <p>An image-to-ASCII converter in Rust, a VPN server experiment in Zig with a Swift client, and my Neovim and NixOS setups.</p>
       <div class="chips"><span>Rust</span><span>Zig</span><span>Swift</span><span>Nix</span><span>Lua</span></div>
       <a class="more" href="https://github.com/SH1NTSU?tab=repositories" target="_blank" rel="noopener">All repositories →</a>
     </article>
   </div>
-</section>
-
-<section class="block" id="ai">
-  <div class="label mono"><b>03</b> AI <span class="fig">FIG. 03</span></div>
-  <h3 class="title reveal">Models and the agents around them.</h3>
-  <p class="lede reveal">From training a transformer from scratch to giving AI agents real tools to work with.</p>
-  <div class="grid">
-    <article class="card wide reveal">
-      <div class="tag mono">Machine learning · Python</div>
-      <h4>Atlas</h4>
-      <p>A ~150M-parameter transformer I trained from scratch as a personal coding assistant: Llama-style, with RoPE, RMSNorm, SwiGLU and GQA.</p>
-      <div class="chips"><span>Python</span><span>LLM training</span><span>Transformers</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/Atlas" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag mono">AI product · Next.js</div>
-      <h4>ogar</h4>
-      <p>A Polish AI friend in chat that gets people's money back: forgotten subscriptions, flight compensation, complaints. Code does the math, the model only talks.</p>
-      <div class="chips"><span>Next.js</span><span>LLM agents</span><span>SQLite</span></div>
-    </article>
-    <article class="card reveal">
-      <div class="tag mono">Platform · Go · React · Python</div>
-      <h4>AiManage</h4>
-      <p>A platform for training and managing AI models, with two training modes, a community marketplace and HuggingFace integration.</p>
-      <div class="chips"><span>Go</span><span>React</span><span>HuggingFace</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/AiManage" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-    <article class="card reveal">
-      <div class="tag mono">Agent tooling · MCP</div>
-      <h4>Tools for agents</h4>
-      <p>MCP servers that let AI agents act: fill a shop cart, manage a todo list, drive a 3D printer from Vision.</p>
-      <div class="chips"><span>MCP</span><span>TypeScript</span><span>Claude</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/fullstack-mcp-server" target="_blank" rel="noopener">fullstack-mcp-server →</a>
-    </article>
-    <article class="card reveal">
-      <div class="tag mono">From scratch · Zig · Lua</div>
-      <h4>Neural nets &amp; squire</h4>
-      <p>A neural network written from scratch in Zig, and squire: a Neovim plugin that fires an AI edit at one spot while you keep typing elsewhere.</p>
-      <div class="chips"><span>Zig</span><span>Lua</span><span>Neovim</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/NeuralNetwork" target="_blank" rel="noopener">NeuralNetwork →</a>
-    </article>
   </div>
 </section>
 
-<section class="block" id="making" style="padding-bottom:0">
-  <div class="label mono"><b>04</b> Making <span class="fig">FIG. 04</span></div>
-  <h3 class="title reveal">Things that come off the print bed.</h3>
-  <p class="lede reveal">A Bambu Lab A1 on the desk, wired into my own software, so an idea can go from chat to CAD to slicer to a part in my hand.</p>
-  <div class="grid">
-    <article class="card wide reveal">
-      <div class="tag mono">Vision · MQTT · FTPS</div>
-      <h4>Print from my own app</h4>
-      <p>Vision talks to the printer directly: it slices a model, uploads it over FTPS and starts and watches the print over MQTT. An agent can design a part in code-CAD and send it to the bed without me opening a slicer.</p>
-      <div class="chips"><span>Bambu Lab A1</span><span>MQTT</span><span>build123d</span><span>Slicing</span></div>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag mono">3D pipeline · TRELLIS · Blender</div>
-      <h4>AI to 3D models</h4>
-      <p>For the hackathon store: a 3D stylist mannequin with 360° spins, generated with TRELLIS and finished in Blender, plus an AR mirror where a 3D jacket follows your arms.</p>
-      <div class="chips"><span>TRELLIS</span><span>Blender</span><span>three.js</span><span>AR</span></div>
-    </article>
-    <article class="card wide ph reveal">
-      <span class="ph-badge">PLACEHOLDER</span>
-      <div class="tag mono">Print gallery</div>
-      <h4>Best prints</h4>
-      <p>Add 3–6 photos of real prints here (functional parts, enclosures, gifts) with material, print time and what you'd change next time.</p>
-    </article>
-    <article class="card wide ph reveal">
-      <span class="ph-badge">PLACEHOLDER</span>
-      <div class="tag mono">Own designs</div>
-      <h4>Designs I published</h4>
-      <p>Link your MakerWorld / Printables profile or a repo with your own CAD files and a short note on each design.</p>
-    </article>
-  </div>
-</section>
-
-<section id="teardown" aria-label="Exploded view of a sensor node">
-  <div class="stage">
-    <canvas id="teardown-canvas"></canvas>
-    <div id="teardown-labels"></div>
-    <div class="copy">
-      <div class="label mono"><b>04.1</b> Teardown</div>
-      <h3>Where printing meets <span class="grad">electronics</span>.</h3>
-      <p>A sensor node is the whole stack in one box: a printed case, a board, firmware and the software that reads it. Scroll to take it apart.</p>
-      <p class="ph-note mono">Illustrative model. PLACEHOLDER: swap in a real build (GLB/STEP) and its parts list.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="electronics">
-  <div class="label mono"><b>05</b> Electronics <span class="fig">FIG. 05</span></div>
-  <h3 class="title reveal">Firmware, sensors and machines that talk.</h3>
-  <p class="lede reveal">ESP microcontrollers running my firmware, wired to backends and dashboards I write myself.</p>
-  <div class="grid">
-    <article class="card wide reveal">
-      <div class="tag mono">IoT · C++ / ESP · Go · TypeScript</div>
-      <h4>SmartHome</h4>
-      <p>Home automation from the board up: ESP firmware, a Go backend and a TypeScript dashboard to watch and control it.</p>
-      <div class="chips"><span>ESP</span><span>C++</span><span>Go</span><span>TypeScript</span></div>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag mono">Hardware · Go · C / ESP</div>
-      <h4>MORS code</h4>
-      <p>Type a message in a web app, a Go backend turns it into Morse code and an ESP microcontroller blinks and beeps it out.</p>
-      <div class="chips"><span>ESP</span><span>C</span><span>Go</span><span>TypeScript</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/MORS-code-PP-back" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag mono">Machine control · MQTT</div>
-      <h4>Printer link</h4>
-      <p>Finding the printer on the network over SSDP, reading its live status over MQTT and sending jobs, all from Vision.</p>
-      <div class="chips"><span>SSDP</span><span>MQTT</span><span>FTPS</span><span>Zig / JS</span></div>
-    </article>
-    <article class="card wide ph reveal">
-      <span class="ph-badge">PLACEHOLDER</span>
-      <div class="tag mono">Next build</div>
-      <h4>Circuit / PCB project</h4>
-      <p>Add a photo or schematic of a board you built or designed (breadboard, perfboard or a KiCad PCB) and what it does.</p>
-    </article>
-  </div>
-</section>
-
-<section class="block" id="more">
-  <div class="label mono"><b>06</b> More from the workbench <span class="fig">FIG. 06</span></div>
-  <h3 class="title reveal">Smaller builds, experiments, school work.</h3>
-  <div class="mini-grid">
+<section class="block" id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><b>05</b> More from the workbench</div>
+    <h3 class="title reveal">Smaller builds.</h3>
+    <div class="mini-grid">
     <div class="mini reveal"><b>Fleet control</b><span>LSP Group hackathon: trucks on a live map, KPIs, alerts and reports for a logistics company, built overnight.</span><i>Python · FastAPI · React · TypeScript</i></div>
     <div class="mini reveal"><b>CodeCamp task manager</b><span>Technischools CodeCamp 2024: tasks, a scheduler and progress stats, built in two days.</span><i>React · Rust · Redis</i></div>
     <div class="mini reveal"><b>TechniDziennik</b><span>Generates the Technischools internship logbook: fill a form, print it 1:1 with the school template. No Word.</span><i>JavaScript · Node</i></div>
@@ -436,15 +281,98 @@
     <a class="mini reveal" href="https://github.com/SH1NTSU/Sudoku_Solver" target="_blank" rel="noopener"><b>Sudoku_Solver</b><span>Solves Sudoku puzzles.</span><i>Python</i></a>
   </div>
   <p class="more-all reveal"><a href="https://github.com/SH1NTSU?tab=repositories" target="_blank" rel="noopener">80+ repositories on GitHub →</a></p>
+
+  </div>
 </section>
 
-<div class="marquee"><div class="row mono" id="m1"></div></div>
-<div class="marquee rev"><div class="row mono" id="m2"></div></div>
+<div class="marquee"><div class="row" id="m1"></div></div>
+<div class="marquee rev"><div class="row" id="m2"></div></div>
 
-<section class="block" id="path">
-  <div class="label mono"><b>07</b> Experience <span class="fig">FIG. 07</span></div>
-  <h3 class="title reveal">Where I've worked and competed.</h3>
-  <ul class="timeline">
+<section class="block" id="making" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="label"><b>06</b> Making</div>
+    <h3 class="title reveal">Prints hall of fame.</h3>
+    <p class="lede reveal">A Bambu Lab A1 on the desk, wired into my own software, so an idea can go from chat to CAD to slicer to a part in my hand.</p>
+    <div class="hall">
+    <div class="print reveal"><figure class="clip missing " data-need="Photo of a real print #1 (+ turntable clip made from it)"></figure><div class="cap"><span><b>Print 01</b> · name</span><span>material · hours</span></div></div>
+    <div class="print reveal"><figure class="clip missing " data-need="Photo of a real print #2 (+ turntable clip made from it)"></figure><div class="cap"><span><b>Print 02</b> · name</span><span>material · hours</span></div></div>
+    <div class="print reveal"><figure class="clip missing " data-need="Photo of a real print #3 (+ turntable clip made from it)"></figure><div class="cap"><span><b>Print 03</b> · name</span><span>material · hours</span></div></div>
+    <div class="print reveal"><figure class="clip missing " data-need="Photo of a real print #4 (+ turntable clip made from it)"></figure><div class="cap"><span><b>Print 04</b> · name</span><span>material · hours</span></div></div>
+    <div class="print reveal"><figure class="clip missing " data-need="Photo of a real print #5 (+ turntable clip made from it)"></figure><div class="cap"><span><b>Print 05</b> · name</span><span>material · hours</span></div></div>
+    <div class="print reveal"><figure class="clip missing " data-need="Photo of a real print #6 (+ turntable clip made from it)"></figure><div class="cap"><span><b>Print 06</b> · name</span><span>material · hours</span></div></div>
+    </div>
+    <div class="grid">
+    <article class="card wide reveal">
+      <div class="tag">Vision · MQTT · FTPS</div>
+      <h4>Print from my own app</h4>
+      <p>Vision talks to the printer directly: it slices a model, uploads it over FTPS and starts and watches the print over MQTT. An agent can design a part in code-CAD and send it to the bed without me opening a slicer.</p>
+      <div class="chips"><span>Bambu Lab A1</span><span>MQTT</span><span>build123d</span><span>Slicing</span></div>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">3D pipeline · TRELLIS · Blender</div>
+      <h4>AI to 3D models</h4>
+      <p>For the hackathon store: a 3D stylist mannequin with 360° spins, generated with TRELLIS and finished in Blender, plus an AR mirror where a 3D jacket follows your arms.</p>
+      <div class="chips"><span>TRELLIS</span><span>Blender</span><span>three.js</span><span>AR</span></div>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section id="teardown" aria-label="Exploded view of a sensor node">
+  <div class="stage">
+    <canvas id="teardown-canvas"></canvas>
+    <div id="teardown-labels"></div>
+    <div class="copy">
+      <div class="label mono"><b>06.1</b> Teardown</div>
+      <h3>Where printing meets <span class="o">electronics</span>.</h3>
+      <p>A sensor node is the whole stack in one box: a printed case, a board, firmware and the software that reads it. Scroll to take it apart.</p>
+      <p class="ph-note mono">Illustrative model. PLACEHOLDER: swap in a real build (GLB/STEP) and its parts list.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="electronics">
+  <div class="wrap">
+    <div class="label"><b>07</b> Electronics</div>
+    <h3 class="title reveal">Firmware, sensors, machines that talk.</h3>
+    <p class="lede reveal">ESP microcontrollers running my firmware, wired to backends and dashboards I write myself.</p>
+    <figure class="clip macro reveal" data-need="Clip: macro soldering"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Clip: macro soldering"></video></figure>
+    <div class="cap" style="margin-bottom:40px"><span>Solder joint · generated with Gemini</span><span>2026</span></div>
+    <div class="grid">
+    <article class="card wide reveal">
+      <div class="tag">IoT · C++ / ESP · Go · TypeScript</div>
+      <h4>SmartHome</h4>
+      <p>Home automation from the board up: ESP firmware, a Go backend and a TypeScript dashboard to watch and control it.</p>
+      <div class="chips"><span>ESP</span><span>C++</span><span>Go</span><span>TypeScript</span></div>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Hardware · Go · C / ESP</div>
+      <h4>MORS code</h4>
+      <p>Type a message in a web app, a Go backend turns it into Morse code and an ESP microcontroller blinks and beeps it out.</p>
+      <div class="chips"><span>ESP</span><span>C</span><span>Go</span><span>TypeScript</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/MORS-code-PP-back" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Machine control · MQTT</div>
+      <h4>Printer link</h4>
+      <p>Finding the printer on the network over SSDP, reading its live status over MQTT and sending jobs, all from Vision.</p>
+      <div class="chips"><span>SSDP</span><span>MQTT</span><span>FTPS</span><span>Zig / JS</span></div>
+    </article>
+    <article class="card wide ph reveal">
+      <span class="ph-badge">PLACEHOLDER</span>
+      <div class="tag">Next build</div>
+      <h4>Circuit / PCB project</h4>
+      <p>Add a photo or schematic of a board you built or designed (breadboard, perfboard or a KiCad PCB) and what it does.</p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="block" id="path" style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><b>08</b> Experience</div>
+    <h3 class="title reveal">Where I've worked and competed.</h3>
+    <ul class="timeline">
     <li class="reveal"><div class="when mono">Internship</div><h5>Sedivio</h5><p>Software development internship.</p></li>
     <li class="reveal"><div class="when mono">Oct 2026</div><h5>Hackathon Netguru × Technischools</h5><p>22–23 October 2026, Warsaw. Team Rekurencyjne Rekiny: an AI-agent shopping assistant over MCP, photo-based outfit matching and an AR fitting mirror for an online store, in 24 hours.</p></li>
     <li class="reveal"><div class="when mono">2026</div><h5>InPost Network Control</h5><p>Country-scale geo analysis in Go and Postgres to find where new InPost points should go.</p></li>
@@ -453,14 +381,21 @@
     <li class="reveal"><div class="when mono">May 2024</div><h5>CodeCamp 2024 · Technischools</h5><p>Two-day team camp: a task manager with a scheduler and progress stats, React + SCSS on the front and Rust + Redis behind it. I built the home page and wired the branches together.</p></li>
     <li class="reveal"><div class="when mono">School</div><h5>Technischools, Warsaw</h5><p>Programming technician track: INF.04 exam work (desktop, console and web apps) and a four-person booking system with real payments built in stages. Applying to university next.</p></li>
   </ul>
+
+  </div>
 </section>
 
-<section class="block contact" id="contact">
-  <div class="label mono"><b>08</b> Contact</div>
-  <h3 class="reveal">Let's build<br><span class="grad">something.</span></h3>
-  <div class="links">
-    <a class="btn" href="mailto:marclbudziszewski@gmail.com"><span class="long">marclbudziszewski@gmail.com</span><span class="short">Email me</span></a>
-    <a class="btn ghost" href="https://github.com/SH1NTSU" target="_blank" rel="noopener">GitHub</a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="label"><b>09</b> Contact</div>
+    <h3><span>Always</span><span class="o">building.</span></h3>
+    <div class="row">
+      <p>If you have something worth building, write to me.</p>
+      <div class="links">
+        <a class="btn" href="mailto:marclbudziszewski@gmail.com"><span class="long">marclbudziszewski@gmail.com</span><span class="short">Email me</span></a>
+        <a class="btn ghost" href="https://github.com/SH1NTSU" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -468,45 +403,6 @@
 
 <script src="js/scrub-hero.js"></script>
 <script type="module" src="js/exploded.js"></script>
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Hero: scroll-scrubbed print video lives in js/scrub-hero.js ---------- */
-
-  /* ---------- Vision card: a little glowing "repo brain" ---------- */
-  const bc = document.getElementById('brain'), bg = bc.getContext('2d');
-  const nodes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .0006, vy: (Math.random() - .5) * .0006, pulse: 0 }));
-  const bsize = () => { const r = Math.min(devicePixelRatio || 1, 2); bc.width = bc.clientWidth * r; bc.height = bc.clientHeight * r; };
-  let brainOn = false; new IntersectionObserver(([e]) => (brainOn = e.isIntersecting)).observe(bc);
-  (function brain() {
-    requestAnimationFrame(brain); if (!brainOn) return;
-    const W = bc.width, H = bc.height; bg.fillStyle = 'rgba(4,5,10,.35)'; bg.fillRect(0, 0, W, H);
-    if (Math.random() < .04) nodes[Math.random() * nodes.length | 0].pulse = 1;
-    for (const n of nodes) { if (!reduce) { n.x += n.vx; n.y += n.vy; } if (n.x < 0 || n.x > 1) n.vx *= -1; if (n.y < 0 || n.y > 1) n.vy *= -1; n.pulse *= .96; }
-    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-      const a = nodes[i], b = nodes[j], d = Math.hypot((a.x - b.x) * W, (a.y - b.y) * H), lim = W * .16;
-      if (d < lim) { bg.strokeStyle = `rgba(${a.pulse + b.pulse > .3 ? '255,106,19' : '76,201,240'},${(1 - d / lim) * .5})`; bg.beginPath(); bg.moveTo(a.x * W, a.y * H); bg.lineTo(b.x * W, b.y * H); bg.stroke(); }
-    }
-    for (const n of nodes) { bg.fillStyle = n.pulse > .1 ? '#ff6a13' : '#4cc9f0'; bg.beginPath(); bg.arc(n.x * W, n.y * H, (2 + n.pulse * 5) * devicePixelRatio, 0, 7); bg.fill(); }
-  })();
-  addEventListener('resize', bsize); bsize();
-
-  /* ---------- Reveal on scroll, spotlight + tilt on cards, stack marquee ---------- */
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-  if (!reduce && matchMedia('(pointer: fine)').matches) document.querySelectorAll('.card').forEach((c) => {
-    c.addEventListener('pointermove', (e) => {
-      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-      c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 4}deg) rotateY(${(x - .5) * 4}deg)`;
-    });
-    c.addEventListener('pointerleave', () => (c.style.transform = ''));
-  });
-  const fill = (id, words) => { const html = words.map((w) => `<span>${w}</span>`).join(''); document.getElementById(id).innerHTML = html + html; };
-  fill('m1', ['Zig', 'C++', 'TypeScript', 'Go', 'Rust', 'Python', 'React', 'Next.js', 'Swift', 'three.js']);
-  fill('m2', ['ESP32', 'MQTT', 'Bambu Lab A1', 'Blender', 'build123d', 'PostgreSQL', 'Docker', 'Linux / NixOS', 'Neovim', 'MCP']);
-})();
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
