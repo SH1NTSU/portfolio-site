@@ -298,7 +298,12 @@ nav ul a[aria-current] { opacity: 1; color: var(--o); }
 .pin .frame { position: absolute; inset: 0; background: #000; clip-path: inset(14vh 9vw round 26px); will-change: clip-path; }
 .pin canvas { width: 100%; height: 100%; display: block; will-change: transform; }
 .pin .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(11,11,11,.9) 0%, rgba(11,11,11,.25) 40%, transparent 62%); }
-.pin-big { position: absolute; z-index: 2; left: 0; right: 0; top: 15vh; pointer-events: none; font-size: clamp(70px, 12vw, 210px); line-height: .84; white-space: nowrap; color: rgba(244,242,237,.94); text-shadow: 0 0 40px rgba(11,11,11,.35); }
+.pin-big { position: absolute; z-index: 2; left: 0; right: 0; top: 15vh; pointer-events: none; font-size: clamp(70px, 12vw, 210px); line-height: .84; white-space: nowrap; color: var(--paper); }
 .pin-big span { display: block; will-change: transform; } .pin-big span:nth-child(2) { padding-left: 14vw; }
 .pin .beat { bottom: 9vh; }
-@media (max-width: 860px) { .pin, .pin.short { height: 150vh; } .pin .frame { clip-path: inset(10vh 5vw round 18px); } .pin-big { font-size: 27vw; top: 15vh; } .pin .beat { bottom: 8vh; } }
+/* a dark scrim that fades in with the beat, so its text reads over any frame */
+.pin .beat::before { content: ""; position: absolute; z-index: -1; left: -6vw; bottom: -9vh; top: -5vh; width: min(100vw, 68rem); background: linear-gradient(90deg, rgba(11,11,11,.86) 0%, rgba(11,11,11,.66) 50%, transparent 100%); -webkit-mask-image: linear-gradient(0deg, #000 82%, transparent); mask-image: linear-gradient(0deg, #000 82%, transparent); }
+.pin .beat h2 { filter: drop-shadow(0 2px 18px rgba(11,11,11,.7)); } .pin .beat .kicker { font-weight: 600; text-shadow: 0 1px 10px rgba(11,11,11,.9); }
+.pin .beat p { color: var(--paper); font-weight: 500; text-shadow: 0 1px 12px rgba(11,11,11,.95); }
+@media (max-width: 860px) { .pin, .pin.short { height: 150vh; } .pin .frame { clip-path: inset(10vh 5vw round 18px); } .pin-big { font-size: 27vw; top: 15vh; } .pin .beat { bottom: 8vh; } 
+  .pin .beat::before { bottom: -8vh; top: -9vh; width: 100vw; background: linear-gradient(0deg, rgba(11,11,11,.94) 0%, rgba(11,11,11,.78) 68%, transparent 100%); -webkit-mask-image: none; mask-image: none; } }

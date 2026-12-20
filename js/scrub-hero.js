@@ -2,8 +2,8 @@
 // Scrolling forward prints, scrolling back rewinds. Phones get a lighter, pre-cropped 9:16 set.
 (() => {
   const SETS = {
-    wide: { dir: 'hero', count: 150 }, // 16:9 frames (hero_frames.sh output)
-    tall: { dir: 'hero-m', count: 150 }, // 9:16 centre crop for portrait phones
+    wide: { dir: 'hero', count: 150 }, // 1920x1080 frames (docs/frames.sh output)
+    tall: { dir: 'hero-m', count: 150 }, // 720x1280 centre crop for portrait phones
   };
   const LAYERS = 21;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,34 +11,41 @@
   const beats = [...track.querySelectorAll('.beat')], hint = track.querySelector('.scroll-hint');
   const hud = document.getElementById('hud'), $ = (k) => hud.querySelector(`[data-k="${k}"]`);
   const pad = (n) => String(n).padStart(3, '0');
-  let set = null, imgs = [], cur = 0, last = -1, lastHud = '';
+  let set = null, imgs = [], cur = 0, last = -1, pt = -1, lastHud = '';
 
   const pick = () => (innerWidth / innerHeight < 0.95 && SETS.tall.count ? SETS.tall : SETS.wide);
   const load = (s) => {
     set = s; imgs = []; last = -1; if (!s.count) return;
     cv.style.backgroundImage = `url(${s.dir}/poster.jpg)`;
     document.documentElement.classList.add('hero-video');
-    // Every second frame is enough for a smooth scrub and halves the download. A coarse pass (every 8th)
-    // goes first so any scroll position paints quickly; draw() falls back to the nearest loaded frame.
-    const even = [...Array(s.count).keys()].filter((i) => i % 2 === 0);
-    const order = reduce ? [s.count - 1] : [0, s.count - 1, ...even.filter((i) => i % 8 === 0), ...even];
+    // A coarse pass (every 8th frame) goes first so any scroll position paints quickly, then every second
+    // frame, then the rest; draw() blends the nearest loaded frames until they arrive.
+    const all = [...Array(s.count).keys()];
+    const order = reduce ? [s.count - 1] : [0, s.count - 1, ...all.filter((i) => i % 8 === 0), ...all.filter((i) => i % 2 === 0), ...all];
     for (const i of order) {
       if (imgs[i]) continue;
-      const im = new Image(); im.decoding = 'async'; im.src = `${s.dir}/f${pad(i + 1)}.jpg`;
-      im.onload = () => { if (Math.abs(i - cur) < 2) last = -1; }; imgs[i] = im;
+      const im = new Image(); im.decoding = 'async'; im.src = `${s.dir}/f${pad(i + 1)}.webp`;
+      im.onload = () => { if (Math.abs(i - cur) < 9) last = -1; }; imgs[i] = im;
     }
   };
   const size = () => {
     const r = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; last = -1;
     const s = pick(); if (s !== set) load(s);
   };
-  const draw = (i) => {
-    let j = i, im = imgs[j];
-    while (j > 0 && !(im && im.complete && im.naturalWidth)) im = imgs[--j];   // nearest loaded frame before it
-    if (!(im && im.complete && im.naturalWidth)) return false;
+  const ok = (im) => im && im.complete && im.naturalWidth;
+  const blit = (im, alpha) => {   // cover-fit, aspect ratio kept
     const narrow = cv.width / cv.height < 0.95;
     const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    g.globalAlpha = alpha; g.imageSmoothingQuality = 'high';
     g.drawImage(im, (cv.width - w) / 2, narrow ? (cv.height - h) * 0.35 : (cv.height - h) / 2, w, h);
+  };
+  // Draws position c (fractional) as a cross-fade of the two nearest loaded frames, so scrubbing never steps.
+  const draw = (c) => {
+    let a = Math.floor(c), b = Math.ceil(c);
+    while (a > 0 && !ok(imgs[a])) a--;
+    while (b < set.count - 1 && !ok(imgs[b])) b++;
+    if (!ok(imgs[a])) return false;
+    blit(imgs[a], 1); if (b > a && ok(imgs[b])) blit(imgs[b], (c - a) / (b - a));
     return true;
   };
   const progress = () => { const r = track.getBoundingClientRect(), max = track.offsetHeight - innerHeight; return max > 0 ? Math.min(1, Math.max(0, -r.top / max)) : 0; };
@@ -59,8 +66,9 @@
     const p = reduce ? 1 : progress();
     if (set && set.count) {
       const target = p * (set.count - 1);
-      cur += (target - cur) * 0.2; if (Math.abs(target - cur) < 0.01) cur = target;
-      const i = Math.round(cur); if (i !== last && draw(i)) last = i;
+      const goal = target === pt ? Math.round(target) : target; pt = target;   // settle on a whole frame at rest
+      cur += (goal - cur) * 0.14; if (Math.abs(goal - cur) < 0.004) cur = goal;
+      if (cur !== last && draw(cur)) last = cur;
     }
     if (!reduce) for (const b of beats) b.classList.toggle('on', p >= +b.dataset.from && p <= +b.dataset.to);
     hint.style.opacity = p > 0.03 ? 0 : 1;
