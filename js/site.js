@@ -107,7 +107,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     if (reduce) frame(1); else {
       let on = false, sp = 0; new IntersectionObserver(([e]) => (on = e.isIntersecting), { rootMargin: '100px' }).observe(route);
-      (function loop() { requestAnimationFrame(loop); if (!on) return; const t = prog(); sp += (t - sp) * 0.18; if (Math.abs(t - sp) < 1e-4) sp = t; frame(sp); })();
+      (function loop() { requestAnimationFrame(loop); if (!on) return; const t = prog(); sp += (t - sp) * 0.1; if (Math.abs(t - sp) < 1e-4) sp = t; frame(sp); })();
       addEventListener('scroll', () => { if (document.hidden) frame(sp = prog()); }, { passive: true }); // background tabs get no animation frames
       frame(0);
     }
