@@ -192,20 +192,6 @@ h3.title { font: 400 clamp(46px, 7.4vw, 118px)/.9 var(--disp); text-transform: u
 .print .cap b { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .hall { grid-template-columns: 1fr 1fr; gap: 12px; } }
 
-/* exploded view: white, black lines, orange callouts */
-#teardown { height: 280vh; position: relative; margin-top: 90px; }
-#teardown .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; border-block: 1px solid var(--ink); }
-#teardown-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#teardown-labels { position: absolute; inset: 0; pointer-events: none; }
-.tlabel { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; padding-left: 46px; margin-top: -14px; font-size: 12px; white-space: nowrap; opacity: 0; will-change: transform; }
-.tlabel::before { content: ""; position: absolute; left: 0; top: 14px; width: 38px; height: 1px; background: var(--ink); }
-.tlabel::after { content: ""; position: absolute; left: -4px; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--o); }
-.tlabel b { font-size: 13px; } .tlabel span { color: var(--dim); }
-#teardown .copy { position: absolute; left: 6vw; top: 50%; transform: translateY(-50%); max-width: 27rem; z-index: 2; }
-#teardown .copy h3 { font: 400 clamp(40px, 5.6vw, 88px)/.92 var(--disp); text-transform: uppercase; margin: 12px 0 14px; }
-#teardown .copy p { color: var(--dim); } #teardown .copy .ph-note { margin-top: 14px; font-size: 12px; color: var(--ink); background: var(--o); display: inline-block; padding: 3px 8px; }
-@media (max-aspect-ratio: 19/20) { #teardown .copy { top: auto; bottom: 5vh; transform: none; right: 6vw; } #teardown .copy h3 { font-size: 36px; } #teardown .copy p { font-size: 15px; } .tlabel span { display: none; } .tlabel { padding-left: 30px; } .tlabel::before { width: 24px; } }
-
 /* electronics macro */
 .macro { aspect-ratio: 21 / 9; margin-bottom: 10px; } @media (max-width: 760px) { .macro { aspect-ratio: 4 / 3; } }
 
@@ -272,19 +258,35 @@ footer { background: var(--ink); color: rgba(244,242,237,.7); text-align: center
 @keyframes uiNote { 0%, 12% { transform: translateY(-14px); opacity: 0; } 24%, 80% { transform: none; opacity: 1; } 92%, 100% { transform: translateY(-14px); opacity: 0; } }
 .feats-note { margin-top: 16px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
 .hall-note { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 0 0 16px; }
-.pcb { display: block; width: 100%; height: auto; margin-bottom: 22px; }
-.pcb .bl { fill: none; stroke: currentColor; stroke-width: 1.5; } .pcb .bf { fill: currentColor; fill-opacity: .1; stroke: currentColor; } .pcb .chip { fill: currentColor; }
-.pcb .pad { fill: var(--o); } .pcb .sig { fill: currentColor; }
-.pcb .tr { fill: none; stroke: var(--o); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; animation: pcbDraw 6s ease-in-out infinite; }
-.pcb .tr.d1 { animation-delay: .5s; } .pcb .tr.d2 { animation-delay: 1s; } .pcb .tr.d3 { animation-delay: 1.5s; }
-.pcb text { font: 500 9px var(--mono); letter-spacing: .1em; fill: currentColor; fill-opacity: .7; }
-@keyframes pcbDraw { 0% { stroke-dashoffset: 1; } 30%, 100% { stroke-dashoffset: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ui [class*="an-"], .pcb .tr { animation: none; } .pcb .sig { display: none; }
+  .ui [class*="an-"] { animation: none; }
   #hero-track { height: 100vh; } .beat { position: static; opacity: 1; transform: none; padding: 0 6vw; } .beat + .beat { display: none; }
   #hero-track .stage { display: flex; align-items: flex-end; padding-bottom: 16vh; }
-  #teardown, #route { height: 100vh; } .tlabel { transition: none; }
+  #route { height: 100vh; }
   .reveal { opacity: 1; transform: none; } .marquee .row { animation: none; } .scroll-hint { display: none; } #loader { display: none; }
   .door::before { transition: none; }
 }
+
+/* ---------- pages: shared nav, page heads, the arm ---------- */
+nav ul a[aria-current] { opacity: 1; color: var(--o); }
+@media (max-width: 860px) { nav ul { display: flex; gap: 16px; padding: 10px 16px; } nav ul .x { display: none; } }
+.page-head { padding: 170px 0 70px; }
+.page-head .kicker { font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--o); }
+.page-head.band-orange .kicker { color: var(--ink); }
+.page-head h1 { font-size: clamp(120px, 27vw, 480px); margin: 10px 0 24px -.03em; } .page-head h1 .w { color: var(--paper); }
+.page-head p { font-size: clamp(18px, 1.6vw, 22px); max-width: 40rem; font-weight: 500; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.jump a { text-decoration: none; padding: 8px 14px; border: 1px solid currentColor; border-radius: 999px; transition: background .2s, color .2s; }
+.jump a:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); } .band-orange .jump a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lede a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--o); }
+.arm-frame { position: relative; aspect-ratio: 16 / 9; background: var(--ink); border: 1px solid var(--ink); }
+.arm-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.arm-touch { display: none; position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: var(--o); color: var(--ink); border: 0; border-radius: 999px; padding: 9px 16px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+@media (hover: none) { .arm-frame:not(.live) iframe { pointer-events: none; } .arm-frame:not(.live) .arm-touch { display: block; } }
+@media (max-width: 760px) { .arm-frame { aspect-ratio: 4 / 5; } }
+.spec { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); margin: 0; }
+.spec div { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 20px; }
+.spec dt { font: 500 11px var(--mono); letter-spacing: .15em; text-transform: uppercase; color: var(--o); } .spec dd { margin: 6px 0 0; font-size: 16px; }
+@media (max-width: 700px) { .spec { grid-template-columns: 1fr; } }
+.status { margin-top: 22px; max-width: 46rem; color: var(--dim); } .status b { color: var(--ink); background: var(--o); padding: 2px 7px; margin-right: 10px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }

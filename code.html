@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code · Marcel Budziszewski</title>
+<meta name="description" content="Software by Marcel Budziszewski: Vision, Naxus, tokenguard, AI models and agents, simulations and full-stack products.">
+<meta name="theme-color" content="#FF5A1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html" aria-label="Marcel Budziszewski, home">MB</a>
+  <ul><li><a href="index.html">Home</a></li><li><a href="code.html" aria-current="page">Code</a></li><li><a href="make.html">Make</a></li><li class="x"><a href="index.html#vision">Vision</a></li><li class="x"><a href="index.html#path">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<header class="page-head band-black">
+  <div class="wrap">
+    <div class="kicker mono">Software · AI · agents</div>
+    <h1 class="disp">Co<span class="o">de</span></h1>
+    <p>Everything I've built in software. Zig, C++ and Swift when it has to be native and fast; TypeScript, Go and Python when it has to ship.</p>
+    <div class="jump mono"><a href="#front">01 Front line</a><a href="#ai">02 AI</a><a href="#software">03 More software</a><a href="make.html">Make page →</a></div>
+  </div>
+</header>
+
+<section class="block" id="front">
+  <div class="wrap">
+    <div class="label"><b>01</b> Front line</div>
+    <h3 class="title reveal">What I'm building now.</h3>
+    <p class="lede reveal">The projects that get most of my time today.</p>
+    <div class="grid">
+    <article class="card full reveal">
+      <div class="tag">Flagship · Zig · JavaScript · macOS</div>
+      <h4>Vision</h4>
+      <p>My own native macOS workspace around Claude Code. It runs agents in the background, each thread in its own git worktree, and shows the repository as a live 3D brain so you see what they read and change. Neovim built in, its own browser for agents, a plugin system, and a direct line to the 3D printer on my desk. This site was built in it.</p>
+      <div class="chips"><span>Zig</span><span>JavaScript</span><span>WebGL</span><span>MQTT</span><span>MCP</span></div>
+      <a class="more" href="index.html#vision">See Vision on the home page →</a>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Open source · Swift · macOS</div>
+      <h4>Naxus</h4>
+      <p>An AI side panel that sits on top of the browser you already use. Press ⌥N over Chrome, Brave or Safari and it reads the page or YouTube video in front of you: a summary with chapters, answers at the current second of a video, claims checked against sources, flashcards with spaced repetition, and everything saved as Markdown notes.</p>
+      <ul><li>A native app, not an extension and not a new browser. No server: requests go straight from the Mac to the provider you pick.</li><li>Works with Claude, OpenAI, Gemini, OpenRouter, or fully local with Ollama and LM Studio.</li><li>Early (0.2), built from source for now. I use it every day.</li></ul>
+      <div class="chips"><span>Swift</span><span>Native macOS</span><span>Bring your own model</span><span>Local-first</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/naxus" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Startup · Python · in progress</div>
+      <h4>tokenguard</h4>
+      <p>The first product of a two-person startup I co-founded. It measures what one completed task by an AI agent really costs (failed runs included), holds each task to a budget while it runs, finds the waste and prices every fix in dollars.</p>
+      <ul><li>Six waste detectors: tool loops, growing context, the most expensive model on simple steps, missing caching and more.</li><li>Reads Langfuse, OpenTelemetry GenAI and Claude Code logs.</li><li>Working prototype (v0.1) with 150 tests. So far measured on synthetic data, not on a client yet.</li></ul>
+      <div class="chips"><span>Python</span><span>Standard library only</span><span>OpenTelemetry</span><span>Langfuse</span></div>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Team startup · Go · Python · TypeScript · Swift</div>
+      <h4>Talentic</h4>
+      <p>An AI recruitment platform we build as a team. Candidates make their CV with an AI builder, get tips in a chat, apply and track their status, on the web or in a native iOS app; recruiters get AI analysis of every application.</p>
+      <div class="chips"><span>Go API</span><span>Python · LangChain</span><span>Claude + OpenAI</span><span>SwiftUI</span><span>PostgreSQL</span><span>Redis</span></div>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Hackathon · Netguru × Technischools 2026</div>
+      <h4>Rekurencyjne Rekiny</h4>
+      <p>24 hours to add features to a real online clothing store (Next.js 16, React 19, Medusa). I made 122 of the team's commits:</p>
+      <ul><li>an MCP server so a customer's AI agent can search, pick sizes and fill a cart, then hand it over with one link</li><li>"I want something like this": upload a photo, mark top, bottom and shoes, get matches by colour</li><li>an AR mirror where a 3D jacket turns with you and its sleeves follow your arms</li><li>a 3D stylist mannequin with 360° spins (TRELLIS + Blender), cross-brand comparison and catalog caching</li></ul>
+      <div class="chips"><span>Next.js 16</span><span>MCP</span><span>AR / 3D</span><span>Medusa</span><span>TypeScript</span></div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="ai" style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><b>02</b> AI</div>
+    <h3 class="title reveal">Eight models, one desk.</h3>
+    <p class="lede reveal">I don't use one model. Every task gets split and each piece goes to the model that fits it.</p>
+    <ul class="models" style="padding:0">
+    <li class="reveal"><span class="no">01</span><b>Claude Fable + Opus<small>Anthropic</small></b><span>Planning, architecture and the bugs that take real thinking. The coordinator of my agent threads.</span></li>
+    <li class="reveal"><span class="no">02</span><b>Claude Sonnet<small>Anthropic</small></b><span>Most of the day-to-day code: features, refactors, reviews.</span></li>
+    <li class="reveal"><span class="no">03</span><b>Claude Haiku<small>Anthropic</small></b><span>Quick edits, renames and small checks that should cost almost nothing.</span></li>
+    <li class="reveal"><span class="no">04</span><b>Gemini<small>Google · via Antigravity</small></b><span>A second opinion and very long context, from the terminal.</span></li>
+    <li class="reveal"><span class="no">05</span><b>Gemini Omni<small>Google · video</small></b><span>Generated footage: the clips on the home page started as my prompts.</span></li>
+    <li class="reveal"><span class="no">06</span><b>Qwen<small>local · Ollama</small></b><span>Runs on my Mac for free: repo search, summaries, boilerplate.</span></li>
+    <li class="reveal"><span class="no">07</span><b>Meshy<small>text / image → 3D</small></b><span>3D models from a prompt or a photo, on their way to Blender and the printer.</span></li>
+    <li class="reveal"><span class="no">08</span><b>Whisper<small>speech → text</small></b><span>Subtitles for the clips my Studio cuts into Shorts.</span></li>
+    </ul>
+    <h4 class="subhead reveal">And what I've built with them.</h4>
+    <div class="grid">
+    <article class="card wide reveal">
+      <div class="tag">Machine learning · Python</div>
+      <h4>Atlas</h4>
+      <p>A ~150M-parameter transformer I trained from scratch as a personal coding assistant: Llama-style, with RoPE, RMSNorm, SwiGLU and GQA.</p>
+      <div class="chips"><span>Python</span><span>LLM training</span><span>Transformers</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/Atlas" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">AI product · Next.js</div>
+      <h4>ogar</h4>
+      <p>A Polish AI friend in chat that gets people's money back: forgotten subscriptions, flight compensation, complaints. Code does the math, the model only talks.</p>
+      <div class="chips"><span>Next.js</span><span>LLM agents</span><span>SQLite</span></div>
+    </article>
+    <article class="card  reveal">
+      <div class="tag">Platform · Go · React · Python</div>
+      <h4>AiManage</h4>
+      <p>A platform for training and managing AI models, with two training modes, a community marketplace and HuggingFace integration.</p>
+      <div class="chips"><span>Go</span><span>React</span><span>HuggingFace</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/AiManage" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+    <article class="card  reveal">
+      <div class="tag">Agent tooling · MCP</div>
+      <h4>Tools for agents</h4>
+      <p>MCP servers that let AI agents act: fill a shop cart, manage a todo list, drive a 3D printer from Vision.</p>
+      <div class="chips"><span>MCP</span><span>TypeScript</span><span>Claude</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/fullstack-mcp-server" target="_blank" rel="noopener">fullstack-mcp-server →</a>
+    </article>
+    <article class="card  reveal">
+      <div class="tag">From scratch · Zig · Lua</div>
+      <h4>Neural nets &amp; squire</h4>
+      <p>A neural network written from scratch in Zig, and squire: a Neovim plugin that fires an AI edit at one spot while you keep typing elsewhere.</p>
+      <div class="chips"><span>Zig</span><span>Lua</span><span>Neovim</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/NeuralNetwork" target="_blank" rel="noopener">NeuralNetwork →</a>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="software" style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><b>03</b> More software</div>
+    <h3 class="title reveal">Programs I've built.</h3>
+    <div class="grid">
+    <article class="card  reveal">
+      <div class="tag">Simulation · C++</div>
+      <h4>voltway</h4>
+      <p>An autonomous electric-car simulator where the hard problem isn't steering, it's energy. The C++ backend runs the physics; the browser draws the map and the car in real time.</p>
+      <div class="chips"><span>C++</span><span>Pure Pursuit</span><span>PID control</span></div>
+    </article>
+    <article class="card  reveal">
+      <div class="tag">Team · Next.js</div>
+      <h4>PAI AIR</h4>
+      <p>Flight seat booking built by a team of four: seats held for minutes, Stripe payments, a loyalty program. Idempotent API, race-safe booking, a saga with compensations, 77 tests.</p>
+      <div class="chips"><span>TypeScript</span><span>Stripe</span><span>SQLite</span></div>
+    </article>
+    <article class="card  reveal">
+      <div class="tag">Geo data · Go · Postgres</div>
+      <h4>Locker coverage map</h4>
+      <p>A side project: Poland cut into ~1.5 km cells to find where a parcel locker is missing, weighing existing InPost points, competitors and whether anyone lives there (OpenStreetMap).</p>
+      <div class="chips"><span>Go</span><span>PostgreSQL</span><span>OpenStreetMap</span></div>
+      <a class="more" href="https://github.com/SH1NTSU/Inpost-Coverage" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+    </div>
+    <h4 class="subhead reveal">Smaller builds.</h4>
+    <div class="mini-grid">
+    <div class="mini reveal"><b>Fleet control</b><span>LSP Group hackathon: trucks on a live map, KPIs, alerts and reports for a logistics company, built overnight.</span><i>Python · FastAPI · React · TypeScript</i></div>
+    <div class="mini reveal"><b>CodeCamp task manager</b><span>Technischools CodeCamp 2024: tasks, a scheduler and progress stats, built in two days.</span><i>React · Rust · Redis</i></div>
+    <div class="mini reveal"><b>TechniDziennik</b><span>Generates the Technischools internship logbook: fill a form, print it 1:1 with the school template. No Word.</span><i>JavaScript · Node</i></div>
+    <a class="mini reveal" href="https://github.com/SH1NTSU/SecureDataInCloud-Backend" target="_blank" rel="noopener"><b>SecureDataInCloud</b><span>Files encrypted with AES on the server before they go to Google Cloud Storage; keys kept apart in a database.</span><i>Python · Flask · GCS</i></a>
+    <a class="mini reveal" href="https://github.com/SH1NTSU/VPN" target="_blank" rel="noopener"><b>VPN + VPNUI</b><span>A VPN experiment in Zig with a native Swift client.</span><i>Zig · Swift</i></a>
+    </div>
+    <p class="more-all reveal"><a href="https://github.com/SH1NTSU?tab=repositories" target="_blank" rel="noopener">80+ repositories on GitHub →</a></p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="label"><b>04</b> Contact</div>
+    <h3><span>Always</span><span class="o">building.</span></h3>
+    <div class="row">
+      <p>If you have something worth building, write to me.</p>
+      <div class="links">
+        <a class="btn" href="mailto:marclbudziszewski@gmail.com"><span class="long">marclbudziszewski@gmail.com</span><span class="short">Email me</span></a>
+        <a class="btn ghost" href="https://github.com/SH1NTSU" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">© 2026 Marcel Budziszewski · built by hand, no framework · printed in 21 layers</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

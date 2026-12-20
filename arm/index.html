@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vision Arm · design model</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#0b0b0b;color:#dfe6ee;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+  #app{position:fixed;inset:0}
+  .panel{position:fixed;background:rgba(12,17,24,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,90,31,.18);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  #title{top:16px;left:16px;padding:12px 16px}
+  #title h1{margin:0;font-size:20px;letter-spacing:.14em;font-weight:800}
+  #title h1 b{color:#ff5a1f}
+  #title p{margin:2px 0 0;color:#8a98a8;font-size:12px}
+  #spec{top:16px;right:16px;width:270px;padding:12px 14px;font-size:12px}
+  #spec h2{margin:0 0 6px;font-size:11px;letter-spacing:.16em;color:#ff5a1f;font-weight:700}
+  #spec table{border-collapse:collapse;width:100%}
+  #spec td{padding:2px 0;vertical-align:top}
+  #spec td:first-child{color:#8a98a8;padding-right:8px;white-space:nowrap}
+  #spec .sep{border-top:1px solid rgba(255,255,255,.08);margin:8px 0}
+  #controls{left:50%;transform:translateX(-50%);bottom:16px;padding:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  button{background:#18202b;color:#dfe6ee;border:1px solid #2a3644;border-radius:8px;padding:8px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}
+  button:hover{border-color:#ff5a1f}
+  button.on{background:#46200f;border-color:#ff5a1f;color:#ffd9c8}
+  #console{left:16px;bottom:76px;width:430px;padding:10px 12px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+  #console .h{color:#8a98a8;font-size:10px;letter-spacing:.16em;margin-bottom:4px}
+  #console .cmd{color:#ffb08f;white-space:pre-wrap}
+  #console .say{color:#e9d9b8;margin-top:4px;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+  #pip{right:16px;bottom:16px;width:260px;height:195px;border-radius:10px;pointer-events:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:rgba(255,90,31,.55);overflow:hidden}
+  @media (max-width:1250px){#spec{font-size:11px;width:230px;padding:8px 10px}#spec .sep,#spec table:last-of-type{display:none}#note{display:none}#console{width:340px;font-size:11px;bottom:124px}#pip{width:200px;height:150px}#title h1{font-size:16px}#joints{top:92px}}
+  @media (max-height:640px){#console{display:none}}
+  #pip .tag{position:absolute;left:8px;top:6px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#fff;text-shadow:0 1px 3px #000}
+  #pip .tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4d4d;margin-right:5px;animation:blink 1.2s infinite}
+  #pip .cross{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:1px solid rgba(255,90,31,.7);border-radius:50%}
+  @keyframes blink{50%{opacity:.2}}
+  #joints{left:16px;top:110px;width:250px;padding:8px 12px}
+  #joints summary{cursor:pointer;color:#ff5a1f;font-size:11px;letter-spacing:.16em;font-weight:700}
+  #joints label{display:grid;grid-template-columns:62px 1fr 44px;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:#9fb0c2}
+  #joints input{width:100%;accent-color:#ff5a1f}
+  #joints span{text-align:right;font-family:ui-monospace,Menlo,monospace;color:#dfe6ee}
+  .lbl{pointer-events:none}.lbl>div{font:600 10.5px -apple-system,Helvetica,Arial,sans-serif;color:#e8f6ff;background:rgba(8,12,18,.78);border-left:2px solid #ff5a1f;padding:3px 7px;border-radius:3px;white-space:nowrap;transform:translateX(calc(50% + 8px))}
+  .lbl small{color:#ffb08f;font-weight:500}
+  #note{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;font-size:11px;color:#6d7b8a;pointer-events:none;text-align:center}
+  /* embedded in the portfolio: only the model, the pose buttons and the joint sliders */
+  #title,#spec,#console,#note,#lblBtn{display:none}
+  #joints{top:16px}
+  @media (max-width:700px){#pip,#joints{display:none}#controls{width:calc(100% - 20px);bottom:10px;padding:6px}button{padding:7px 9px;font-size:11px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="title" class="panel">
+  <h1>VISION <b>ARM</b> · ULTIMATE</h1>
+  <p>Concept render at real size · drag to orbit, scroll to zoom</p>
+</div>
+
+<details id="joints" class="panel">
+  <summary>DRIVE IT YOURSELF</summary>
+  <label>J1 base<input type="range" id="s_j1" min="-100" max="100" step="1"><span id="v_j1"></span></label>
+  <label>J2 shoulder<input type="range" id="s_j2" min="0" max="180" step="1"><span id="v_j2"></span></label>
+  <label>J3 elbow<input type="range" id="s_j3" min="-170" max="20" step="1"><span id="v_j3"></span></label>
+  <label>J4 wrist<input type="range" id="s_j4" min="-120" max="120" step="1"><span id="v_j4"></span></label>
+  <label>J5 roll<input type="range" id="s_j5" min="-90" max="90" step="1"><span id="v_j5"></span></label>
+  <label>J6 grip<input type="range" id="s_grip" min="0" max="90" step="0.5"><span id="v_grip"></span></label>
+</details>
+
+<div id="spec" class="panel">
+  <h2>SPEC</h2>
+  <table>
+    <tr><td>Axes</td><td>6: base, shoulder, elbow, wrist pitch, wrist roll, gripper</td></tr>
+    <tr><td>Servos</td><td>4× DS3218 20 kg·cm (J1–J4), 2× MG90S (J5, J6)</td></tr>
+    <tr><td>Reach</td><td>~350 mm from the base axis</td></tr>
+    <tr><td>Payload</td><td>~100 g at full reach · a 340 g mug within ~20 cm</td></tr>
+    <tr><td>Gripper</td><td>parallel, 0–90 mm, rubber (TPU) pads</td></tr>
+    <tr><td>Sizes</td><td>base Ø130 · shoulder 90 mm up · links 140 + 140 · wrist→grip 98</td></tr>
+  </table>
+  <div class="sep"></div>
+  <table>
+    <tr><td>Eyes</td><td>wrist camera looks where the gripper works</td></tr>
+    <tr><td>Rail</td><td>M3 accessory rail on the forearm: work light, fume fan</td></tr>
+    <tr><td>Brain</td><td>ESP32 + PCA9685 in the base, 6 V supply; Claude drives it over Wi-Fi through MCP</td></tr>
+    <tr><td>Print</td><td>~0.5 kg PLA on the A1, no supports; base + turntable already designed</td></tr>
+  </table>
+</div>
+
+<div id="console" class="panel">
+  <div class="h">CLAUDE → VISION ARM</div>
+  <div class="cmd" id="cmd"></div>
+  <div class="say" id="say"></div>
+</div>
+
+<div id="pip" class="panel"><div class="tag"><i></i>WRIST CAM · what Claude sees</div><div class="cross"></div></div>
+
+<div id="note">Concept: shapes simplified, sizes match vision-arm/README.md</div>
+
+<div id="controls" class="panel">
+  <button data-pose="coffee">☕ Coffee</button>
+  <button data-pose="solder">🔧 Soldering third hand</button>
+  <button data-pose="handover">🤝 Hand me that</button>
+  <button data-pose="look">👁 Look at the tray</button>
+  <button data-pose="rest">⏸ Rest</button>
+  <button id="tourBtn" class="on">⏸ Tour</button>
+  <button id="lblBtn" class="on">Labels</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const D = Math.PI / 180;
+const app = document.getElementById('app');
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+Object.assign(labelRenderer.domElement.style, { position: 'fixed', top: '0', left: '0', pointerEvents: 'none' });
+app.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f14);
+scene.fog = new THREE.Fog(0x0b0f14, 1500, 3200);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 5, 8000);
+camera.position.set(640, 430, 640);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(110, 130, 40);
+controls.enableDamping = true;
+controls.maxPolarAngle = 1.52;
+controls.minDistance = 200;
+controls.maxDistance = 1800;
+
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x2a1d12, 0.55));
+const key = new THREE.DirectionalLight(0xfff3e2, 1.7);
+key.position.set(350, 900, 520);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -600, right: 600, top: 600, bottom: -600, near: 10, far: 2500 });
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x7fd8ff, 0.9);
+rim.position.set(-500, 350, -400);
+scene.add(rim);
+
+// ---------- materials / helpers ----------
+const M = {
+  white: new THREE.MeshPhysicalMaterial({ color: 0xeef1f5, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.3, side: THREE.DoubleSide }),
+  graphite: new THREE.MeshStandardMaterial({ color: 0x252a31, roughness: 0.5, metalness: 0.25, side: THREE.DoubleSide }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x111317, roughness: 0.6 }),
+  alu: new THREE.MeshStandardMaterial({ color: 0xc8ced6, roughness: 0.28, metalness: 0.95 }),
+  glow: new THREE.MeshStandardMaterial({ color: 0xff5a1f, emissive: 0xff5a1f, emissiveIntensity: 6, toneMapped: false }),
+  rubber: new THREE.MeshStandardMaterial({ color: 0xff6b3d, roughness: 0.85 }),
+  warm: new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffe2b0, emissiveIntensity: 0.2, toneMapped: false }),
+  lensGlass: new THREE.MeshPhysicalMaterial({ color: 0x1a3d66, roughness: 0.05, metalness: 0.3, clearcoat: 1 }),
+};
+const mesh = (geo, mat, parent, pos = [0, 0, 0], rot = [0, 0, 0]) => {
+  const m = new THREE.Mesh(geo, mat); m.position.set(...pos); m.rotation.set(...rot); parent.add(m); return m;
+};
+const group = (parent, pos = [0, 0, 0]) => { const g = new THREE.Group(); g.position.set(...pos); parent.add(g); return g; };
+const box = (x, y, z) => new THREE.BoxGeometry(x, y, z);
+const rbox = (x, y, z, r = 2) => new RoundedBoxGeometry(x, y, z, 3, r);
+const cylZ = (r, len, seg = 48) => new THREE.CylinderGeometry(r, r, len, seg).rotateX(Math.PI / 2);
+const cylX = (r, len, seg = 48) => new THREE.CylinderGeometry(r, r, len, seg).rotateZ(Math.PI / 2);
+const cylY = (r, len, seg = 48) => new THREE.CylinderGeometry(r, r, len, seg);
+const lathe = (pts, seg = 96) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
+const std = (color, roughness = 0.5, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+
+function textTex(text, { w = 512, h = 96, color = '#ff5a1f', font = '800 54px Helvetica, Arial, sans-serif', spacing = '10px', bg = null } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+  x.font = font; x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle';
+  if ('letterSpacing' in x) x.letterSpacing = spacing;
+  x.fillText(text, w / 2, h / 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+// Tapered link: round ends r0 at x=0 and r1 at x=len, extruded `depth` along Z.
+function linkGeo(len, r0, r1, depth) {
+  const s = new THREE.Shape();
+  s.moveTo(0, -r0); s.lineTo(len, -r1);
+  s.absarc(len, 0, r1, -Math.PI / 2, Math.PI / 2, false);
+  s.lineTo(0, r0);
+  s.absarc(0, 0, r0, Math.PI / 2, Math.PI * 1.5, false);
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 2.5, bevelSize: 2.5, bevelSegments: 4, curveSegments: 40 });
+  g.translate(0, 0, -depth / 2);
+  return g;
+}
+
+// Joint hub (servo housing) along Z with glowing status rings on both caps.
+function hub(parent, r, len, pos) {
+  const g = group(parent, pos);
+  mesh(cylZ(r, len, 64), M.white, g);
+  for (const s of [-1, 1]) {
+    mesh(cylZ(r * 0.86, 2, 64), M.graphite, g, [0, 0, s * (len / 2 + 1)]);
+    mesh(new THREE.TorusGeometry(r * 0.62, 0.9, 12, 64), M.glow, g, [0, 0, s * (len / 2 + 2.1)]);
+    mesh(cylZ(r * 0.28, 1.6, 32), M.alu, g, [0, 0, s * (len / 2 + 2.6)]);
+  }
+  return g;
+}
+
+const labels = [];
+function label(parent, pos, html) {
+  const d = document.createElement('div'); d.className = 'lbl'; d.innerHTML = '<div>' + html + '</div>';
+  const o = new CSS2DObject(d); o.position.set(...pos); parent.add(o); labels.push(o); return o;
+}
+
+// ---------- desk + props ----------
+const desk = mesh(rbox(1500, 30, 950, 6), std(0x5a4232, 0.75), scene, [100, -15, 40]);
+desk.receiveShadow = true;
+
+function matTexture() {
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 1000;
+  const x = c.getContext('2d');
+  x.fillStyle = '#1c5847'; x.fillRect(0, 0, c.width, c.height);
+  for (let i = 0; i <= 1200; i += 50) {
+    x.strokeStyle = i % 250 === 0 ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.14)';
+    x.lineWidth = i % 250 === 0 ? 2 : 1;
+    x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 1000); x.stroke();
+    if (i <= 1000) { x.beginPath(); x.moveTo(0, i); x.lineTo(1200, i); x.stroke(); }
+  }
+  x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '700 34px Helvetica'; x.fillText('VISION · ESD SAFE', 30, 960);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const mat = mesh(new THREE.PlaneGeometry(240, 200).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: matTexture(), roughness: 0.9 }), scene, [225, 0.4, 35]);
+mat.receiveShadow = true;
+
+// Soldering iron stand
+class Helix extends THREE.Curve {
+  getPoint(t, target = new THREE.Vector3()) {
+    const a = t * Math.PI * 2 * 6, r = 8 + t * 6;
+    return target.set(r * Math.cos(a), t * 60, r * Math.sin(a));
+  }
+}
+const ironG = group(scene, [305, 0, 105]); ironG.rotation.y = -0.6;
+mesh(rbox(72, 10, 46, 3), M.graphite, ironG, [0, 5, 0]);
+mesh(box(26, 6, 22), std(0xd9b43a, 0.95), ironG, [-18, 13, 0]);
+const coilG = group(ironG, [16, 10, 0]); coilG.rotation.z = 0.75;
+mesh(new THREE.TubeGeometry(new Helix(), 160, 1.1, 8), M.alu, coilG);
+mesh(cylY(1.6, 50, 16), M.alu, coilG, [0, 40, 0]);
+mesh(cylY(7, 80, 32), std(0x1f3a66, 0.45), coilG, [0, 105, 0]);
+mesh(cylY(7.6, 6, 32), M.dark, coilG, [0, 70, 0]);
+mesh(cylY(18, 22, 48), std(0x9aa1a8, 0.35, 0.6), scene, [228, 11, 112]);
+mesh(cylY(5, 22.4, 24), M.dark, scene, [228, 11, 112]);
+
+// Parts tray with an ESP32 and two MG90S
+const tray = group(scene, [250, 0, -150]); tray.rotation.y = 0.5;
+mesh(rbox(130, 8, 90, 3), M.graphite, tray, [0, 4, 0]);
+mesh(box(52, 1.6, 28), std(0x15171b, 0.5), tray, [-22, 9, -12]);
+mesh(box(18, 3.2, 25), M.alu, tray, [-38, 11, -12]);
+for (const z of [-24.5, 0.5]) mesh(box(48, 2.5, 2.5), M.dark, tray, [-22, 10, z]);
+for (const z of [-15, 20]) mesh(rbox(23, 22, 12, 1), std(0x2563eb, 0.45), tray, [32, 19, z]);
+for (let i = 0; i < 6; i++) mesh(cylY(1.5, 10, 12), M.alu, tray, [-40 + i * 7, 9.5, 28], [Math.PI / 2, 0, i * 0.7]);
+
+// Keyboard on the user's side
+const kb = group(scene, [-40, 0, 335]); kb.rotation.y = 0.08;
+mesh(rbox(300, 12, 105, 4), M.graphite, kb, [0, 6, 0]);
+const keys = new THREE.InstancedMesh(rbox(16, 6, 16, 2), std(0x2e333b, 0.6), 75);
+const tmp = new THREE.Object3D(); let k = 0;
+for (let r = 0; r < 5; r++) for (let c = 0; c < 15; c++) { tmp.position.set(-133 + c * 19, 14, -38 + r * 19); tmp.updateMatrix(); keys.setMatrixAt(k++, tmp.matrix); }
+kb.add(keys);
+
+// ---------- the arm ----------
+// Base housing (static): J1 servo, ESP32 + PCA9685 inside, BB race on top.
+const baseG = group(scene);
+mesh(lathe([[0, 0], [61, 0], [64, 0.8], [65, 3], [65, 42], [63.5, 45.5], [60, 46], [0, 46]]), M.graphite, baseG);
+mesh(new THREE.TorusGeometry(65.25, 0.9, 12, 128), M.glow, baseG, [0, 38, 0], [Math.PI / 2, 0, 0]);
+mesh(cylY(63, 1.8, 96), M.dark, baseG, [0, 46.9, 0]);
+mesh(box(4, 10, 16), M.dark, baseG, [-64.5, 8, 0]);
+const badge = new THREE.Mesh(new THREE.CylinderGeometry(65.3, 65.3, 11, 48, 1, true, 25 * D, 40 * D),
+  new THREE.MeshBasicMaterial({ map: textTex('VISION'), transparent: true, toneMapped: false, side: THREE.FrontSide }));
+badge.position.y = 22; baseG.add(badge);
+const cable = new THREE.CatmullRomCurve3([[-66, 8, 0], [-100, 4, 0], [-170, 3, -40], [-330, 3, -90], [-520, 3, -60]].map((p) => new THREE.Vector3(...p)));
+mesh(new THREE.TubeGeometry(cable, 80, 3, 10), M.dark, baseG);
+
+// J1: turntable + shoulder tower
+const yawG = group(scene, [0, 47.7, 0]);
+mesh(lathe([[0, 0], [64, 0], [65, 1], [65, 8], [64, 9], [0, 9]]), M.white, yawG);
+const tower = new THREE.Shape();
+tower.moveTo(-28, 6); tower.lineTo(28, 6); tower.lineTo(28, 42.3);
+tower.absarc(0, 42.3, 28, 0, Math.PI, false); tower.lineTo(-28, 6);
+const towerGeo = new THREE.ExtrudeGeometry(tower, { depth: 54, bevelEnabled: true, bevelThickness: 3, bevelSize: 3, bevelSegments: 4, curveSegments: 40 });
+towerGeo.translate(0, 0, -27);
+mesh(towerGeo, M.white, yawG);
+hub(yawG, 31, 76, [0, 42.3, 0]); // J2 servo housing
+
+// J2: upper arm
+const shoulderG = group(yawG, [0, 42.3, 0]);
+mesh(linkGeo(140, 22, 17, 38), M.white, shoulderG);
+const armText = textTex('VISION ARM', { color: '#2b3037' });
+for (const s of [-1, 1]) {
+  const p = mesh(new THREE.PlaneGeometry(84, 15), new THREE.MeshStandardMaterial({ map: armText, transparent: true, roughness: 0.5 }), shoulderG, [72, 0, s * 21.7], [0, s > 0 ? 0 : Math.PI, 0]);
+  p.castShadow = false;
+  mesh(box(70, 1.2, 0.4), M.glow, shoulderG, [72, -10, s * 21.75]);
+}
+hub(shoulderG, 25, 58, [140, 0, 0]); // J3 servo housing
+
+// J3: forearm + accessory rail
+const elbowG = group(shoulderG, [140, 0, 0]);
+mesh(linkGeo(140, 17, 13, 30), M.white, elbowG);
+const railG = group(elbowG, [75, 19, 0]); railG.rotation.z = -0.0286;
+mesh(rbox(82, 4, 12, 1), M.graphite, railG);
+for (let x = -35; x <= 35; x += 10) mesh(cylY(1.3, 0.6, 12), M.dark, railG, [x, 2.1, 0]);
+// fume fan
+const fanG = group(railG, [-20, 18, 0]);
+mesh(rbox(8, 30, 30, 2), M.graphite, fanG);
+mesh(box(10, 4, 10), M.graphite, fanG, [0, -16, 0]);
+mesh(new THREE.TorusGeometry(12.5, 0.6, 8, 40), M.alu, fanG, [4.4, 0, 0], [0, Math.PI / 2, 0]);
+const blades = group(fanG, [4.2, 0, 0]);
+mesh(cylX(4, 2.2, 24), M.dark, blades);
+for (let i = 0; i < 5; i++) {
+  const p = group(blades); p.rotation.x = (i * 72) * D;
+  mesh(box(0.8, 9, 5), std(0x3a414b, 0.5), p, [0, 7.5, 0], [0, 0.45, 0]);
+}
+// work light
+const lightG = group(railG, [26, 7, 0]); lightG.rotation.z = -25 * D;
+mesh(rbox(18, 9, 14, 2), M.graphite, lightG);
+mesh(cylX(4.6, 1, 32), M.warm, lightG, [9.4, -0.5, 0]);
+const spot = new THREE.SpotLight(0xfff0d6, 0, 700, 0.55, 0.6, 0);
+spot.position.set(10, 0, 0); lightG.add(spot);
+const spotTarget = group(lightG, [120, -40, 0]); spot.target = spotTarget;
+hub(elbowG, 18, 44, [140, 0, 0]); // J4 servo housing
+
+// J4 wrist pitch -> J5 roll -> J6 gripper
+const wristG = group(elbowG, [140, 0, 0]);
+const rollG = group(wristG);
+mesh(cylX(14, 26, 48), M.graphite, rollG, [27, 0, 0]);
+mesh(new THREE.TorusGeometry(11, 0.8, 10, 48), M.glow, rollG, [40.6, 0, 0], [0, Math.PI / 2, 0]);
+mesh(rbox(14, 26, 124, 2.5), M.white, rollG, [47, 0, 0]);
+for (const y of [-8, 8]) mesh(cylZ(2, 124, 16), M.alu, rollG, [55.5, y, 0]);
+const fingers = [-1, 1].map((s) => {
+  const g = group(rollG);
+  mesh(box(56, 18, 2), M.rubber, g, [88, 0, s * 1]);
+  mesh(rbox(63, 20, 7, 1.5), M.white, g, [86.5, 0, s * 5.5]);
+  mesh(rbox(12, 26, 16, 2), M.graphite, g, [55.5, 0, s * 10]);
+  return { g, s };
+});
+// wrist camera (the drone cam) on top of the roll housing
+const camG = group(rollG, [24, 21, 0]);
+mesh(rbox(20, 16, 22, 2), M.dark, camG);
+mesh(box(6, 8, 10), M.graphite, camG, [0, -10, 0]);
+mesh(cylX(6, 5, 32), M.dark, camG, [12.5, 0, 0]);
+mesh(cylX(4, 0.6, 32), M.lensGlass, camG, [15.2, 0, 0]);
+const wristCam = new THREE.PerspectiveCamera(64, 4 / 3, 3, 3000);
+wristCam.position.set(15.6, 0, 0); wristCam.rotation.y = -Math.PI / 2; camG.add(wristCam);
+
+const heldG = group(rollG, [98, 0, 0]); // tool centre point
+
+// ---------- held objects ----------
+const held = {};
+// Coffee mug, handle toward you
+{
+  const g = group(heldG); held.mug = g;
+  const mugMat = new THREE.MeshPhysicalMaterial({ color: 0xf4efe6, roughness: 0.25, clearcoat: 0.8, side: THREE.DoubleSide });
+  mesh(lathe([[0, 0], [36, 0], [38.5, 1.5], [39, 5], [39, 95], [36, 95], [36, 7], [0, 7]], 64).translate(0, -47.5, 0), mugMat, g);
+  mesh(new THREE.CircleGeometry(36, 48).rotateX(-Math.PI / 2), std(0x3b2314, 0.15), g, [0, 32, 0]);
+  mesh(new THREE.CylinderGeometry(39.3, 39.3, 5, 64, 1, true), M.glow, g, [0, 22, 0]);
+  mesh(new THREE.TorusGeometry(19, 5, 16, 40, Math.PI).rotateZ(-Math.PI / 2), mugMat, g, [37, 2, 0]);
+  // steam
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c);
+  g.userData.steam = Array.from({ length: 7 }, (_, i) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 }));
+    sp.userData.phase = i / 7; sp.userData.dx = (Math.random() - 0.5) * 18; g.add(sp); return sp;
+  });
+}
+// PCB held by its edge (third hand)
+{
+  const g = group(heldG); held.pcb = g;
+  mesh(box(98, 70, 1.6), std(0x0f6b3a, 0.45), g, [43, 0, 0]);
+  mesh(box(14, 14, 2), M.dark, g, [40, 8, 1.8]);
+  mesh(box(22, 8, 2), M.dark, g, [66, -16, 1.8]);
+  for (const x of [18, 27]) mesh(cylZ(3, 7, 20), std(0x1d3f8a, 0.4), g, [x, -20, 4.3]);
+  mesh(cylZ(2.5, 5, 20), new THREE.MeshStandardMaterial({ color: 0xff3030, emissive: 0xff2020, emissiveIntensity: 2, toneMapped: false }), g, [82, 24, 3.3]);
+  for (let x = 12; x <= 84; x += 8) mesh(box(1.2, 1.2, 8), std(0xd8b25a, 0.3, 0.9), g, [x, 30, 4.8]);
+  for (let x = 30; x <= 70; x += 6) mesh(box(3, 3, 0.3), std(0xd8b25a, 0.3, 0.9), g, [x, -4, 0.95]);
+  mesh(cylX(1.6, 9, 16), std(0xcdb48a, 0.6), g, [55, 20, 2.4]);
+}
+// Screwdriver, handle first
+{
+  const g = group(heldG); held.driver = g;
+  mesh(cylX(3, 62, 20), M.alu, g, [4, 0, 0]);
+  mesh(cylX(12, 85, 40), std(0xff7a1a, 0.4), g, [77.5, 0, 0]);
+  for (const x of [48, 68, 88, 108]) mesh(cylX(12.6, 4, 40), M.dark, g, [x, 0, 0]);
+  mesh(cylX(10, 6, 32), M.dark, g, [123, 0, 0]);
+}
+for (const o of Object.values(held)) o.visible = false;
+
+// ---------- labels ----------
+label(yawG, [0, 6, 68], 'J1 base yaw <small>DS3218 · turntable on 6 mm BBs</small>');
+label(yawG, [0, 42.3, -44], 'J2 shoulder <small>DS3218 20 kg·cm</small>');
+label(shoulderG, [140, 0, -34], 'J3 elbow <small>DS3218</small>');
+label(elbowG, [140, 0, -27], 'J4 wrist pitch <small>DS3218</small>');
+label(rollG, [27, -16, 0], 'J5 wrist roll <small>MG90S</small>');
+label(rollG, [112, -14, 0], 'J6 gripper <small>MG90S · 0–90 mm</small>');
+label(camG, [0, 12, 0], 'Wrist camera <small>drone cam</small>');
+label(railG, [0, 34, 0], 'Accessory rail <small>light + fume fan, M3</small>');
+label(baseG, [48, 8, 44], 'Brain <small>ESP32 + PCA9685 · Wi-Fi → Claude</small>');
+
+scene.traverse((o) => {
+  if (o.isMesh && o.material !== M.glow && !(o.material && o.material.transparent)) { o.castShadow = true; o.receiveShadow = true; }
+});
+
+// ---------- kinematics ----------
+const L1 = 140, L2 = 140, L3 = 98, SH = 90;
+function ik(p) {
+  const phi = p.pitch * D;
+  let wx = p.r - L3 * Math.cos(phi), wy = p.h - L3 * Math.sin(phi) - SH;
+  let d = Math.hypot(wx, wy); const dm = L1 + L2 - 0.5;
+  if (d > dm) { wx *= dm / d; wy *= dm / d; d = dm; }
+  const a = Math.atan2(wy, wx);
+  const b = Math.acos(Math.min(1, Math.max(-1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
+  const j2 = a + b, ex = L1 * Math.cos(j2), ey = L1 * Math.sin(j2);
+  const a2 = Math.atan2(wy - ey, wx - ex);
+  return { j1: p.yaw * D, j2, j3: a2 - j2, j4: phi - a2, j5: p.roll * D, grip: p.grip };
+}
+
+const POSES = {
+  coffee: { yaw: -60, r: 200, h: 112, pitch: 0, roll: 0, grip: 78.4, hold: 'mug',
+    cmd: 'vision_arm.move({ x: 100, y: 173, z: 112, pitch: 0 })\nvision_arm.grip({ width: 78, force: "soft" })',
+    say: 'Your coffee, held upright with the handle toward you. A 340 g mug at 20 cm uses about 60% of the shoulder servo.' },
+  solder: { yaw: -15, r: 200, h: 125, pitch: -10, roll: -90, grip: 1.6, hold: 'pcb', light: true, fan: true,
+    cmd: 'vision_arm.move({ x: 193, y: 52, z: 125, pitch: -10, roll: -90 })\nvision_arm.grip({ width: 1.6 })  light.on()  fan.on()',
+    say: 'Third hand: board clamped by its edge, tilted toward you, work light on, fume fan pulling smoke away.' },
+  handover: { yaw: -85, r: 290, h: 200, pitch: 5, roll: 0, grip: 6, hold: 'driver',
+    cmd: 'vision_arm.handover({ tool: "screwdriver", to: "you" })',
+    say: 'Handle first. Say "got it" and it lets go.' },
+  look: { yaw: 31, r: 175, h: 215, pitch: -60, roll: 0, grip: 40, hold: null, light: true,
+    cmd: 'vision_arm.look({ at: "parts tray" })',
+    say: 'Wrist camera on the tray: ESP32 and two MG90S. This is the view Claude gets (bottom right).' },
+  rest: { yaw: 0, r: 110, h: 180, pitch: -80, roll: 0, grip: 20, hold: null,
+    cmd: 'vision_arm.home()', say: 'Parked, folded over its base, out of your way.' },
+};
+const ORDER = ['coffee', 'solder', 'handover', 'look', 'rest'];
+
+let cur = ik(POSES.rest), from = null, to = null, t0 = 0, animating = false, arrivedAt = 0;
+let pose = 'rest', prevHold = null, tour = true;
+const DUR = 2.6;
+
+function apply(j) {
+  yawG.rotation.y = j.j1; shoulderG.rotation.z = j.j2; elbowG.rotation.z = j.j3;
+  wristG.rotation.z = j.j4; rollG.rotation.x = j.j5;
+  for (const f of fingers) f.g.position.z = f.s * j.grip / 2;
+}
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+let typer = null;
+function typeConsole(p) {
+  const cmd = document.getElementById('cmd'), say = document.getElementById('say');
+  clearInterval(typer); cmd.textContent = ''; say.textContent = '';
+  const text = '> ' + p.cmd.replace(/\n/g, '\n> '); let i = 0;
+  typer = setInterval(() => {
+    i += 2; cmd.textContent = text.slice(0, i);
+    if (i >= text.length) { clearInterval(typer); say.textContent = p.say; }
+  }, 16);
+}
+
+function goPose(key) {
+  prevHold = POSES[pose].hold;
+  pose = key; from = { ...cur }; to = ik(POSES[key]); t0 = performance.now() / 1000; animating = true;
+  document.querySelectorAll('[data-pose]').forEach((b) => b.classList.toggle('on', b.dataset.pose === key));
+  typeConsole(POSES[key]);
+}
+
+// ---------- UI ----------
+document.querySelectorAll('[data-pose]').forEach((b) => b.addEventListener('click', () => { setTour(false); goPose(b.dataset.pose); }));
+const tourBtn = document.getElementById('tourBtn');
+function setTour(on) { tour = on; tourBtn.classList.toggle('on', on); tourBtn.textContent = on ? '⏸ Tour' : '▶ Tour'; arrivedAt = performance.now() / 1000; }
+tourBtn.addEventListener('click', () => setTour(!tour));
+const lblBtn = document.getElementById('lblBtn');
+lblBtn.addEventListener('click', () => {
+  const on = !lblBtn.classList.contains('on'); lblBtn.classList.toggle('on', on);
+  labels.forEach((l) => (l.visible = on));
+});
+const SL = ['j1', 'j2', 'j3', 'j4', 'j5', 'grip'];
+function syncSliders() {
+  for (const k of SL) {
+    const v = k === 'grip' ? cur.grip : cur[k] / D;
+    document.getElementById('s_' + k).value = v;
+    document.getElementById('v_' + k).textContent = k === 'grip' ? v.toFixed(1) : Math.round(v) + '°';
+  }
+}
+for (const k of SL) document.getElementById('s_' + k).addEventListener('input', (e) => {
+  setTour(false); animating = false;
+  const v = parseFloat(e.target.value); cur[k] = k === 'grip' ? v : v * D;
+});
+
+// ---------- post-processing ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.4, 2.2);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+});
+
+// ---------- loop ----------
+apply(cur); syncSliders();
+setTimeout(() => { if (tour && !animating) goPose('coffee'); }, 500);
+let last = performance.now() / 1000;
+renderer.setAnimationLoop(() => {
+  const now = performance.now() / 1000, dt = Math.min(0.05, now - last); last = now;
+  const P = POSES[pose];
+  if (animating) {
+    const u = Math.min(1, (now - t0) / DUR);
+    const m = ease(Math.min(1, u / 0.78));
+    for (const j of ['j1', 'j2', 'j3', 'j4', 'j5']) cur[j] = lerp(from[j], to[j], m);
+    const openW = Math.min(90, Math.max(from.grip, to.grip + 22));
+    cur.grip = u < 0.78 ? lerp(from.grip, openW, ease(Math.min(1, u / 0.25))) : lerp(openW, to.grip, ease((u - 0.78) / 0.22));
+    for (const [name, o] of Object.entries(held)) {
+      o.visible = (name === prevHold && u < 0.25) || (name === P.hold && u >= 0.78);
+    }
+    if (u >= 1) { animating = false; arrivedAt = now; }
+    syncSliders();
+  } else if (tour && now - arrivedAt > 3.6) {
+    goPose(ORDER[(ORDER.indexOf(pose) + 1) % ORDER.length]);
+  }
+  apply(cur);
+
+  // accessories
+  const lightOn = !!P.light && (!animating || now - t0 > DUR * 0.6);
+  M.warm.emissiveIntensity = lerp(M.warm.emissiveIntensity, lightOn ? 4 : 0.2, 0.1);
+  spot.intensity = lerp(spot.intensity, lightOn ? 3.5 : 0, 0.1);
+  blades.userData.speed = lerp(blades.userData.speed || 0, P.fan ? 25 : 0.6, 0.03);
+  blades.rotation.x += blades.userData.speed * dt;
+  M.glow.emissiveIntensity = animating ? 5.5 + Math.sin(now * 9) * 2 : 6;
+  for (const sp of held.mug.userData.steam) {
+    const f = (now * 0.25 + sp.userData.phase) % 1;
+    sp.position.set(sp.userData.dx * f, 50 + f * 90, Math.sin(now + sp.userData.phase * 6) * 6);
+    const s = 16 + f * 30; sp.scale.set(s, s, 1);
+    sp.material.opacity = Math.sin(f * Math.PI) * 0.5;
+  }
+
+  controls.update();
+  composer.render();
+  labelRenderer.render(scene, camera);
+
+  // wrist camera picture-in-picture
+  const W = innerWidth, pr = document.getElementById('pip').getBoundingClientRect(), pw = pr.width, ph = pr.height;
+  wristCam.aspect = pw / ph; wristCam.updateProjectionMatrix();
+  renderer.setScissorTest(true);
+  renderer.setScissor(W - pw - 16, 16, pw, ph);
+  renderer.setViewport(W - pw - 16, 16, pw, ph);
+  renderer.render(scene, wristCam);
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, W, innerHeight);
+});
+</script>
+</body>
+</html>

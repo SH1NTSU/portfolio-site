@@ -9,12 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-} }
-</script>
 <link rel="stylesheet" href="css/site.css">
 <script>try { if (sessionStorage.getItem('mb-loaded') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-loader'); } catch (e) {}</script>
 </head>
@@ -28,8 +22,8 @@
 </div>
 
 <nav>
-  <a class="logo" href="#top">MB</a>
-  <ul><li><a href="#about">About</a></li><li><a href="#ai">AI</a></li><li><a href="#vision">Vision</a></li><li><a href="#software">Code</a></li><li><a href="#making">Make</a></li><li><a href="#electronics">Electronics</a></li><li><a href="#path">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="logo" href="index.html" aria-label="Marcel Budziszewski, home">MB</a>
+  <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="code.html">Code</a></li><li><a href="make.html">Make</a></li><li class="x"><a href="index.html#vision">Vision</a></li><li class="x"><a href="index.html#path">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 
 <section id="hero-track">
@@ -112,63 +106,9 @@
   </div>
 </section>
 
-<section class="block" id="models">
-  <div class="wrap">
-    <div class="label"><b>02</b> The models I work with</div>
-    <h3 class="title reveal">Eight models, one desk.</h3>
-    <ul class="models" style="padding:0">
-    <li class="reveal"><span class="no">01</span><b>Claude Fable + Opus<small>Anthropic</small></b><span>Planning, architecture and the bugs that take real thinking. The coordinator of my agent threads.</span></li>
-    <li class="reveal"><span class="no">02</span><b>Claude Sonnet<small>Anthropic</small></b><span>Most of the day-to-day code: features, refactors, reviews.</span></li>
-    <li class="reveal"><span class="no">03</span><b>Claude Haiku<small>Anthropic</small></b><span>Quick edits, renames and small checks that should cost almost nothing.</span></li>
-    <li class="reveal"><span class="no">04</span><b>Gemini<small>Google · via Antigravity</small></b><span>A second opinion and very long context, from the terminal.</span></li>
-    <li class="reveal"><span class="no">05</span><b>Gemini Omni<small>Google · video</small></b><span>Generated footage: the clips on this page started as my prompts.</span></li>
-    <li class="reveal"><span class="no">06</span><b>Qwen<small>local · Ollama</small></b><span>Runs on my Mac for free: repo search, summaries, boilerplate.</span></li>
-    <li class="reveal"><span class="no">07</span><b>Meshy<small>text / image → 3D</small></b><span>3D models from a prompt or a photo, on their way to Blender and the printer.</span></li>
-    <li class="reveal"><span class="no">08</span><b>Whisper<small>speech → text</small></b><span>Subtitles for the clips my Studio cuts into Shorts.</span></li>
-    </ul>
-    <h4 class="subhead reveal">And what I've built with them.</h4>
-    <div class="grid">
-    <article class="card wide reveal">
-      <div class="tag">Machine learning · Python</div>
-      <h4>Atlas</h4>
-      <p>A ~150M-parameter transformer I trained from scratch as a personal coding assistant: Llama-style, with RoPE, RMSNorm, SwiGLU and GQA.</p>
-      <div class="chips"><span>Python</span><span>LLM training</span><span>Transformers</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/Atlas" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">AI product · Next.js</div>
-      <h4>ogar</h4>
-      <p>A Polish AI friend in chat that gets people's money back: forgotten subscriptions, flight compensation, complaints. Code does the math, the model only talks.</p>
-      <div class="chips"><span>Next.js</span><span>LLM agents</span><span>SQLite</span></div>
-    </article>
-    <article class="card reveal">
-      <div class="tag">Platform · Go · React · Python</div>
-      <h4>AiManage</h4>
-      <p>A platform for training and managing AI models, with two training modes, a community marketplace and HuggingFace integration.</p>
-      <div class="chips"><span>Go</span><span>React</span><span>HuggingFace</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/AiManage" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-    <article class="card reveal">
-      <div class="tag">Agent tooling · MCP</div>
-      <h4>Tools for agents</h4>
-      <p>MCP servers that let AI agents act: fill a shop cart, manage a todo list, drive a 3D printer from Vision.</p>
-      <div class="chips"><span>MCP</span><span>TypeScript</span><span>Claude</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/fullstack-mcp-server" target="_blank" rel="noopener">fullstack-mcp-server →</a>
-    </article>
-    <article class="card reveal">
-      <div class="tag">From scratch · Zig · Lua</div>
-      <h4>Neural nets &amp; squire</h4>
-      <p>A neural network written from scratch in Zig, and squire: a Neovim plugin that fires an AI edit at one spot while you keep typing elsewhere.</p>
-      <div class="chips"><span>Zig</span><span>Lua</span><span>Neovim</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/NeuralNetwork" target="_blank" rel="noopener">NeuralNetwork →</a>
-    </article>
-  </div>
-  </div>
-</section>
-
 <section id="vision" class="band-black">
   <div class="wrap">
-    <div class="label"><b>03</b> Flagship · Zig · JavaScript · macOS</div>
+    <div class="label"><b>02</b> Flagship · Zig · JavaScript · macOS</div>
     <h2 class="disp">Vision</h2>
     <div class="intro reveal">
       <p><b>My own native macOS workspace around Claude Code.</b> It runs the agents in the background and shows the repository as a live 3D brain, so you see what they read and change while they do it.</p>
@@ -192,193 +132,68 @@
 </section>
 
 <section id="doors" aria-label="Code and Make">
-  <a class="door code" href="#software">
-    <div class="top"><span>04 · Software</span><span>Zig · C++ · Go · TypeScript</span></div>
+  <a class="door code" href="code.html">
+    <div class="top"><span>Page · Code</span><span>Zig · C++ · Go · TypeScript</span></div>
     <h2 class="disp"><span>Co</span><span>de</span></h2>
-    <div><p>Native apps, simulations and full-stack products with real payments.</p><span class="go">Enter ↓</span></div>
+    <div><p>Vision, Naxus, tokenguard, the models I work with and everything else in software.</p><span class="go">Enter →</span></div>
   </a>
-  <a class="door make" href="#making">
-    <div class="top"><span>06 · Making</span><span>Prints · circuits · firmware</span></div>
+  <a class="door make" href="make.html">
+    <div class="top"><span>Page · Make</span><span>Prints · circuits · firmware</span></div>
     <h2 class="disp"><span>Ma</span><span>ke</span></h2>
-    <div><p>Parts off my own printer and the electronics that go inside them.</p><span class="go">Enter ↓</span></div>
+    <div><p>A six-axis robot arm, parts off my own printer and the electronics that go inside them.</p><span class="go">Enter →</span></div>
   </a>
 </section>
 
-<section class="block" id="software">
+<section class="block" id="work">
   <div class="wrap">
-    <div class="label"><b>04</b> Software</div>
-    <h3 class="title reveal">Programs I've built.</h3>
-    <p class="lede reveal">Zig, C++ and Rust when it has to be fast. TypeScript, Go and Python when it has to ship.</p>
+    <div class="label"><b>03</b> Selected work</div>
+    <h3 class="title reveal">Four to start with.</h3>
+    <p class="lede reveal">The short list. The rest is on the <a href="code.html">Code</a> and <a href="make.html">Make</a> pages.</p>
     <div class="grid">
-    
-
     <article class="card wide reveal">
-      <div class="tag">Team startup · Go · Python · TypeScript · Swift</div>
-      <h4>Talentic</h4>
-      <p>An AI recruitment platform we build as a team. Candidates make their CV with an AI builder, get tips in a chat, apply and track their status, on the web or in a native iOS app; recruiters get AI analysis of every application.</p>
-      <div class="chips"><span>Go API</span><span>Python · LangChain</span><span>Claude + OpenAI</span><span>SwiftUI</span><span>PostgreSQL</span><span>Redis</span></div>
+      <div class="tag">Open source · Swift · macOS</div>
+      <h4>Naxus</h4>
+      <p>An AI side panel that sits on top of the browser you already use. Press ⌥N over Chrome, Brave or Safari and it reads the page or YouTube video in front of you: a summary with chapters, answers at the current second of a video, claims checked against sources, flashcards with spaced repetition, and everything saved as Markdown notes.</p>
+      <div class="chips"><span>Swift</span><span>Native macOS</span><span>Bring your own model</span><span>Local-first</span></div>
+      <a class="more" href="code.html#front">More on the Code page →</a>
     </article>
-
+    <article class="card wide reveal">
+      <div class="tag">Startup · Python · in progress</div>
+      <h4>tokenguard</h4>
+      <p>The first product of a two-person startup I co-founded. It measures what one completed task by an AI agent really costs (failed runs included), holds each task to a budget while it runs, finds the waste and prices every fix in dollars. A working prototype, measured on synthetic data so far.</p>
+      <div class="chips"><span>Python</span><span>Standard library only</span><span>OpenTelemetry</span><span>Langfuse</span></div>
+      <a class="more" href="code.html#front">More on the Code page →</a>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Robot arm · in build</div>
+      <h4>Vision Arm</h4>
+      <p>A six-axis desktop arm I'm designing to print on my own printer: ~350 mm reach, six servos, an ESP32 in the base and a camera on the wrist, driven by an AI agent from Vision. The base and turntable are designed; the rest is in progress.</p>
+      <div class="chips"><span>Code-CAD</span><span>ESP32</span><span>Servos</span><span>MCP</span></div>
+      <a class="more" href="make.html#arm">Drive the 3D model on the Make page →</a>
+    </article>
     <article class="card wide reveal">
       <div class="tag">Hackathon · Netguru × Technischools 2026</div>
       <h4>Rekurencyjne Rekiny</h4>
-      <p>24 hours to add features to a real online clothing store (Next.js 16, React 19, Medusa). I made 122 of the team's commits:</p>
-      <ul>
-        <li>an MCP server so a customer's AI agent can search, pick sizes and fill a cart, then hand it over with one link</li>
-        <li>"I want something like this": upload a photo, mark top, bottom and shoes, get matches by colour</li>
-        <li>an AR mirror where a 3D jacket turns with you and its sleeves follow your arms</li>
-        <li>a 3D stylist mannequin with 360° spins (TRELLIS + Blender), cross-brand comparison and catalog caching</li>
-      </ul>
-      <div class="chips"><span>Next.js 16</span><span>MCP</span><span>AR / 3D</span><span>Medusa</span><span>TypeScript</span></div>
+      <p>24 hours to add features to a real online clothing store. I made 122 of the team's commits: an MCP server so a customer's AI agent can fill a cart, photo-based outfit matching, and an AR mirror where a 3D jacket follows your arms.</p>
+      <div class="chips"><span>Next.js 16</span><span>MCP</span><span>AR / 3D</span><span>TypeScript</span></div>
+      <a class="more" href="code.html#front">More on the Code page →</a>
     </article>
-
-    <article class="card wide reveal">
-      <div class="tag">Simulation · C++</div>
-      <h4>voltway</h4>
-      <p>An autonomous electric-car simulator where the hard problem isn't steering, it's energy. The C++ backend runs the physics; the browser draws the map and the car in real time.</p>
-      <div class="chips"><span>C++</span><span>Pure Pursuit</span><span>PID control</span><span>Energy model</span></div>
-    </article>
-
-    <article class="card wide reveal">
-      <div class="tag">Geo data · Go · Postgres</div>
-      <h4>InPost Network Control</h4>
-      <p>I live in a village outside Warsaw and the nearest parcel locker is far away. So I built a map of Poland in ~1.5 km cells that finds where a new InPost point should go, weighing competitors and whether anyone actually lives there (OpenStreetMap).</p>
-      <div class="chips"><span>Go</span><span>PostgreSQL</span><span>OpenStreetMap</span><span>Geospatial</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/Inpost-Coverage" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card wide reveal">
-      <div class="tag">Team · Next.js</div>
-      <h4>PAI AIR</h4>
-      <p>Flight seat booking built by a team of four. Seats held for minutes, Stripe payments, a loyalty program and ticket emails.</p>
-      <ul><li>Idempotent API, race-safe booking, rate limiting, 77 tests</li><li>Saga with compensations over Stripe + Voucherify</li></ul>
-      <div class="chips"><span>TypeScript</span><span>Stripe</span><span>SQLite</span></div>
-    </article>
-
-    <article class="card wide reveal">
-      <div class="tag">Small tools · Rust · Zig · TypeScript</div>
-      <h4>The workbench</h4>
-      <p>An image-to-ASCII converter in Rust, a VPN server experiment in Zig with a Swift client, and my Neovim and NixOS setups.</p>
-      <div class="chips"><span>Rust</span><span>Zig</span><span>Swift</span><span>Nix</span><span>Lua</span></div>
-      <a class="more" href="https://github.com/SH1NTSU?tab=repositories" target="_blank" rel="noopener">All repositories →</a>
-    </article>
-  </div>
-  </div>
-</section>
-
-<section class="block" id="more" style="padding-top:0">
-  <div class="wrap">
-    <div class="label"><b>05</b> More from the workbench</div>
-    <h3 class="title reveal">Smaller builds.</h3>
-    <div class="mini-grid">
-    <div class="mini reveal"><b>Fleet control</b><span>LSP Group hackathon: trucks on a live map, KPIs, alerts and reports for a logistics company, built overnight.</span><i>Python · FastAPI · React · TypeScript</i></div>
-    <div class="mini reveal"><b>CodeCamp task manager</b><span>Technischools CodeCamp 2024: tasks, a scheduler and progress stats, built in two days.</span><i>React · Rust · Redis</i></div>
-    <div class="mini reveal"><b>TechniDziennik</b><span>Generates the Technischools internship logbook: fill a form, print it 1:1 with the school template. No Word.</span><i>JavaScript · Node</i></div>
-    <a class="mini reveal" href="https://github.com/SH1NTSU/SecureDataInCloud-Backend" target="_blank" rel="noopener"><b>SecureDataInCloud</b><span>Files encrypted with AES on the server before they go to Google Cloud Storage; keys kept apart in a database.</span><i>Python · Flask · GCS</i></a>
-    <a class="mini reveal" href="https://github.com/SH1NTSU/VPN" target="_blank" rel="noopener"><b>VPN + VPNUI</b><span>A VPN experiment in Zig with a native Swift client.</span><i>Zig · Swift</i></a>
-    <a class="mini reveal" href="https://github.com/SH1NTSU/img_ascii_converter" target="_blank" rel="noopener"><b>img_ascii_converter</b><span>Turns images into ASCII art.</span><i>Rust</i></a>
-    <div class="mini reveal"><b>Password manager</b><span>Built three times to learn three languages.</span><i>Rust · Go · JavaScript</i></div>
-    <div class="mini reveal"><b>iOS / macOS apps</b><span>DriveBot, a language assistant, FoodApp and a floating input bar.</span><i>Swift</i></div>
-    <a class="mini reveal" href="https://github.com/SH1NTSU/Sudoku_Solver" target="_blank" rel="noopener"><b>Sudoku_Solver</b><span>Solves Sudoku puzzles.</span><i>Python</i></a>
-  </div>
-  <p class="more-all reveal"><a href="https://github.com/SH1NTSU?tab=repositories" target="_blank" rel="noopener">80+ repositories on GitHub →</a></p>
-
+    </div>
   </div>
 </section>
 
 <div class="marquee"><div class="row" id="m1"></div></div>
 <div class="marquee rev"><div class="row" id="m2"></div></div>
 
-<section class="block" id="making" style="padding-bottom:0">
+<section class="block" id="path">
   <div class="wrap">
-    <div class="label"><b>06</b> Making</div>
-    <h3 class="title reveal">Prints hall of fame.</h3>
-    <p class="lede reveal">A Bambu Lab A1 on the desk, wired into my own software, so an idea can go from chat to CAD to slicer to a part in my hand.</p>
-    <p class="mono hall-note reveal">My own designs, rendered from the CAD files in Blender · renders, not photos</p>
-    <div class="hall">
-    <div class="print reveal"><figure class="clip" data-need="Turntable render 1"><video data-src="media/print-01.mp4" poster="media/print-01.jpg" data-hover muted loop playsinline preload="none" aria-label="Yarn bowl, paw-print cut-out: turntable render"></video></figure><div class="cap"><span><b>01</b> · Yarn bowl</span><span>paw-print cut-out</span></div></div>
-    <div class="print reveal"><figure class="clip" data-need="Turntable render 2"><video data-src="media/print-02.mp4" poster="media/print-02.jpg" data-hover muted loop playsinline preload="none" aria-label="Desk tray, pen slot, three bays: turntable render"></video></figure><div class="cap"><span><b>02</b> · Desk tray</span><span>pen slot, three bays</span></div></div>
-    <div class="print reveal"><figure class="clip" data-need="Turntable render 3"><video data-src="media/print-03.mp4" poster="media/print-03.jpg" data-hover muted loop playsinline preload="none" aria-label="Cup holder, two bays, clips on: turntable render"></video></figure><div class="cap"><span><b>03</b> · Cup holder</span><span>two bays, clips on</span></div></div>
-    <div class="print reveal"><figure class="clip" data-need="Turntable render 4"><video data-src="media/print-04.mp4" poster="media/print-04.jpg" data-hover muted loop playsinline preload="none" aria-label="Cup dock, coffee shell: turntable render"></video></figure><div class="cap"><span><b>04</b> · Cup dock</span><span>coffee shell</span></div></div>
-    <div class="print reveal"><figure class="clip" data-need="Turntable render 5"><video data-src="media/print-05.mp4" poster="media/print-05.jpg" data-hover muted loop playsinline preload="none" aria-label="Cup dock, water bottle: turntable render"></video></figure><div class="cap"><span><b>05</b> · Cup dock</span><span>water bottle</span></div></div>
-    <div class="print reveal"><figure class="clip" data-need="Turntable render 6"><video data-src="media/print-06.mp4" poster="media/print-06.jpg" data-hover muted loop playsinline preload="none" aria-label="Cup dock, mug insert ring: turntable render"></video></figure><div class="cap"><span><b>06</b> · Cup dock</span><span>mug insert ring</span></div></div>
-    </div>
-    <div class="grid">
-    <article class="card wide reveal">
-      <div class="tag">Vision · MQTT · FTPS</div>
-      <h4>Print from my own app</h4>
-      <p>Vision talks to the printer directly: it slices a model, uploads it over FTPS and starts and watches the print over MQTT. An agent can design a part in code-CAD and send it to the bed without me opening a slicer.</p>
-      <div class="chips"><span>Bambu Lab A1</span><span>MQTT</span><span>build123d</span><span>Slicing</span></div>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">3D pipeline · TRELLIS · Blender</div>
-      <h4>AI to 3D models</h4>
-      <p>For the hackathon store: a 3D stylist mannequin with 360° spins, generated with TRELLIS and finished in Blender, plus an AR mirror where a 3D jacket follows your arms.</p>
-      <div class="chips"><span>TRELLIS</span><span>Blender</span><span>three.js</span><span>AR</span></div>
-    </article>
-  </div>
-  </div>
-</section>
-
-<section id="teardown" aria-label="Exploded view of a sensor node">
-  <div class="stage">
-    <canvas id="teardown-canvas"></canvas>
-    <div id="teardown-labels"></div>
-    <div class="copy">
-      <div class="label mono"><b>06.1</b> Teardown</div>
-      <h3>Where printing meets <span class="o">electronics</span>.</h3>
-      <p>A sensor node is the whole stack in one box: a printed case, a board, firmware and the software that reads it. Scroll to take it apart.</p>
-      <p class="ph-note mono">Illustrative model of the concept, not a finished build.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="electronics">
-  <div class="wrap">
-    <div class="label"><b>07</b> Electronics</div>
-    <h3 class="title reveal">Firmware, sensors, machines that talk.</h3>
-    <p class="lede reveal">ESP microcontrollers running my firmware, wired to backends and dashboards I write myself.</p>
-    <figure class="clip macro reveal" data-need="Clip: macro soldering"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Clip: macro soldering"></video></figure>
-    <div class="cap" style="margin-bottom:40px"><span>Solder joint · generated with Gemini</span><span>2026</span></div>
-    <div class="grid">
-    <article class="card wide reveal">
-      <div class="tag">IoT · C++ / ESP · Go · TypeScript</div>
-      <h4>SmartHome</h4>
-      <p>Home automation from the board up: ESP firmware, a Go backend and a TypeScript dashboard to watch and control it.</p>
-      <div class="chips"><span>ESP</span><span>C++</span><span>Go</span><span>TypeScript</span></div>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">Hardware · Go · C / ESP</div>
-      <h4>MORS code</h4>
-      <p>Type a message in a web app, a Go backend turns it into Morse code and an ESP microcontroller blinks and beeps it out.</p>
-      <div class="chips"><span>ESP</span><span>C</span><span>Go</span><span>TypeScript</span></div>
-      <a class="more" href="https://github.com/SH1NTSU/MORS-code-PP-back" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">Machine control · MQTT</div>
-      <h4>Printer link</h4>
-      <p>Finding the printer on the network over SSDP, reading its live status over MQTT and sending jobs, all from Vision.</p>
-      <div class="chips"><span>SSDP</span><span>MQTT</span><span>FTPS</span><span>Zig / JS</span></div>
-    </article>
-    <article class="card wide reveal">
-      <svg class="pcb" viewBox="0 0 480 220" role="img" aria-label="Illustrated board layout: ESP32 module, sensor, display header, charger, battery and USB-C connectors joined by traces"><rect class="bl" x="4" y="4" width="472" height="212" rx="12"/><circle class="bl" cx="20" cy="20" r="5"/><circle class="bl" cx="20" cy="200" r="5"/><circle class="bl" cx="460" cy="20" r="5"/><circle class="bl" cx="460" cy="200" r="5"/><path class="tr d0" pathLength="1" d="M150 78 H190 L206 62 H232"/><path class="tr d0" pathLength="1" d="M150 90 H196 L212 74 H232"/><path class="tr d1" pathLength="1" d="M282 62 H300 L318 44 H340"/><path class="tr d1" pathLength="1" d="M282 74 H306 L324 56 H340 M340 56 V44"/><path class="tr d2" pathLength="1" d="M442 112 H400 L384 128 H376"/><path class="tr d2" pathLength="1" d="M330 150 H290 L280 160 H270"/><path class="tr d3" pathLength="1" d="M230 166 H190 L174 150 H150"/><path class="tr d3" pathLength="1" d="M150 126 H200 L222 148 H330"/><rect class="bf" x="40" y="48" width="110" height="124"/><path class="bl" d="M52 60 h14 v12 h12 v-12 h14 v12 h12 v-12 h14 v12 h12"/><rect class="chip" x="62" y="92" width="66" height="62"/><rect class="pad" x="146" y="74" width="8" height="6"/><rect class="pad" x="36" y="74" width="8" height="6"/><rect class="pad" x="146" y="86" width="8" height="6"/><rect class="pad" x="36" y="86" width="8" height="6"/><rect class="pad" x="146" y="98" width="8" height="6"/><rect class="pad" x="36" y="98" width="8" height="6"/><rect class="pad" x="146" y="110" width="8" height="6"/><rect class="pad" x="36" y="110" width="8" height="6"/><rect class="pad" x="146" y="122" width="8" height="6"/><rect class="pad" x="36" y="122" width="8" height="6"/><rect class="pad" x="146" y="134" width="8" height="6"/><rect class="pad" x="36" y="134" width="8" height="6"/><rect class="pad" x="146" y="146" width="8" height="6"/><rect class="pad" x="36" y="146" width="8" height="6"/><rect class="pad" x="146" y="158" width="8" height="6"/><rect class="pad" x="36" y="158" width="8" height="6"/><rect class="chip" x="232" y="50" width="50" height="36"/><rect class="chip" x="330" y="132" width="46" height="36"/><rect class="bf" x="230" y="150" width="40" height="30"/><rect class="bf" x="442" y="94" width="34" height="36" rx="4"/><circle class="pad" cx="346" cy="40" r="5"/><circle class="pad" cx="368" cy="40" r="5"/><circle class="pad" cx="390" cy="40" r="5"/><circle class="pad" cx="412" cy="40" r="5"/><circle class="sig" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" path="M150 78 H190 L206 62 H232"/></circle><text x="40" y="188" >U1 · ESP32</text><text x="232" y="104" >U2 · SENSOR</text><text x="340" y="22" >J1 · OLED</text><text x="330" y="186" >U3 · CHARGER</text><text x="226" y="198" >J3 · LIPO</text><text x="404" y="86" >J2 · USB-C</text><text x="172" y="56" >SDA / SCL</text></svg>
-      <div class="tag">Board layout · concept</div>
-      <h4>Sensor node on one board</h4>
-      <p>The teardown above, planned as a single PCB: an ESP32 module, an I²C sensor and OLED header, and LiPo charging over USB-C. This is a layout drawing, not a fabricated board yet.</p>
-      <div class="chips"><span>ESP32</span><span>I²C</span><span>USB-C</span><span>LiPo</span></div>
-    </article>
-  </div>
-  </div>
-</section>
-
-<section class="block" id="path" style="padding-top:0">
-  <div class="wrap">
-    <div class="label"><b>08</b> Experience</div>
+    <div class="label"><b>04</b> Experience</div>
     <h3 class="title reveal">Where I've worked and competed.</h3>
     <ul class="timeline">
+    <li class="reveal"><div class="when mono">Since Dec 2026</div><h5>tokenguard</h5><p>Co-founding a two-person startup. Its first product measures and cuts what AI agents cost per completed task; a working prototype today.</p></li>
+    <li class="reveal"><div class="when mono">Dec 2026</div><h5>Naxus</h5><p>Released my AI side panel for macOS browsers as open source (0.2).</p></li>
     <li class="reveal"><div class="when mono">Internship</div><h5>Sedivio</h5><p>Software development internship.</p></li>
     <li class="reveal"><div class="when mono">Oct 2026</div><h5>Hackathon Netguru × Technischools</h5><p>22–23 October 2026, Warsaw. Team Rekurencyjne Rekiny: an AI-agent shopping assistant over MCP, photo-based outfit matching and an AR fitting mirror for an online store, in 24 hours.</p></li>
-    <li class="reveal"><div class="when mono">2026</div><h5>InPost Network Control</h5><p>Country-scale geo analysis in Go and Postgres to find where new InPost points should go.</p></li>
     <li class="reveal"><div class="when mono">Since Nov 2025</div><h5>Talentic</h5><p>Co-building an AI recruitment platform: Go API, Python AI service (Claude for application analysis, OpenAI for chat), web app and a SwiftUI iOS app.</p></li>
     <li class="reveal"><div class="when mono">Oct 2025</div><h5>LSP Group hackathon</h5><p>29–30 October 2025, overnight, in a five-person team. A fleet control dashboard for a logistics company: live truck tracking on a map, KPIs, an alert system and reports, on a FastAPI backend fed with the organisers' route, segment and vehicle data. I built most of the API and merged the team's work, plus a small Gemini service.</p></li>
     <li class="reveal"><div class="when mono">May 2024</div><h5>CodeCamp 2024 · Technischools</h5><p>Two-day team camp: a task manager with a scheduler and progress stats, React + SCSS on the front and Rust + Redis behind it. I built the home page and wired the branches together.</p></li>
@@ -390,7 +205,7 @@
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="label"><b>09</b> Contact</div>
+    <div class="label"><b>05</b> Contact</div>
     <h3><span>Always</span><span class="o">building.</span></h3>
     <div class="row">
       <p>If you have something worth building, write to me.</p>
@@ -405,7 +220,6 @@
 <footer class="mono">© 2026 Marcel Budziszewski · built by hand, no framework · printed in 21 layers</footer>
 
 <script src="js/scrub-hero.js"></script>
-<script type="module" src="js/exploded.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
