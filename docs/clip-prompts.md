@@ -14,6 +14,15 @@ Generate a video, 16:9, 8 seconds. A maker's desk at night seen in a slow dolly 
 ## filament-net  (AI band, next to "AI, EVERY DAY.")
 Generate a video, 16:9, 8 seconds. Abstract macro: a single thread of glossy orange 3D-printer filament is extruded in mid-air and draws itself into a neural-network graph, nodes as small molten orange beads joined by thin strands, against a flat matte black background with soft white rim light. Slow orbit around the growing structure, 85 mm lens, shallow depth of field, precise and calm, photoreal. Palette strictly black, white and orange. No text, no logos.
 
+## code-graph  (Vision band, "Vision")
+Generate a video, 16:9, 8 seconds. A dark developer workspace: a large monitor shows a glowing 3D graph of a codebase, white wireframe nodes and orange highlighted connections slowly rotating, tiny lines of code flickering beside it. Slow push-in, 35 mm lens, shallow depth of field, matte black desk, soft white key light with an orange accent, calm and precise, photoreal. Palette strictly black, white and orange. No readable text, no logos, no people.
+
+## agents  (AI band, next to "AI, EVERY DAY.")
+Generate a video, 16:9, 8 seconds. Abstract motion graphic on a flat matte black background: a few white nodes labelled only by shape pass small glowing orange packets along thin lines to each other, routing tasks like a network of AI agents, packets splitting and merging, clean and minimal. Slow camera drift, crisp, photoreal macro lighting with soft white rim light. Palette strictly black, white and orange. No text, no logos.
+
+## code-stream  (Code page header)
+Generate a video, 16:9, 8 seconds. Close-up of a dark code editor on a monitor, lines of white and orange monospace code scrolling and being typed fast, a cursor blinking, a soft glow on the keyboard keys below, shallow depth of field, slow dolly to the right, moody night lighting. Palette strictly black, white and orange. Text must be unreadable blur, no logos, no people.
+
 ## Hall of fame (optional: the tiles now show Blender renders of the CAD files; only needed if real photos replace them)
 For each photo `media/print-0N.jpg`: upload it to Gemini and use:
 Animate this photo into an 8 second video: the printed object rotates slowly one full turn on a matte black turntable, locked camera, soft white studio light with a warm orange rim, nothing else changes. No text, no logos.
