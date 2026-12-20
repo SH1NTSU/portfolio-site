@@ -77,11 +77,12 @@
       W = stage.clientWidth; H = stage.clientHeight; wide = W / H >= 1; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       T = wide ? { x: W * 0.17, y: H * 0.5 } : { x: W * 0.5, y: H * 0.23 };
       items.forEach((it, i) => {
-        const y = wide ? H * (0.24 + i * 0.125) : H * (0.37 + i * 0.1);
+        const y = wide ? H * (0.22 + i * 0.115) : H * (0.37 + i * 0.1);
         it.B = { x: W * (wide ? 0.43 : 0.27), y }; it.C = { x: W * (wide ? 0.78 : 0.72), y };
         it.a.setAttribute('d', curve(T, it.B)); it.b.setAttribute('d', `M${it.B.x} ${y} L${it.C.x} ${y}`);
-        it.back.setAttribute('d', wide ? `M${it.C.x} ${y} C${W * 0.97} ${y} ${W * 0.97} ${H * 0.9} ${W * 0.6} ${H * 0.86} S${T.x} ${H * 0.8} ${T.x} ${T.y}` : `M${it.C.x} ${y} C${W * 0.99} ${y} ${W * 0.99} ${T.y} ${T.x} ${T.y}`);
         at(it.node, it.C.x, it.C.y);
+        const ex = Math.min(W * 0.97, it.C.x + it.node.offsetWidth / 2), bx = Math.min(W - 4, ex + (wide ? 14 : 8) + i * 5);
+        it.back.setAttribute('d', wide ? `M${ex} ${y} C${bx} ${y} ${bx} ${H * 0.81} ${W * 0.6} ${H * 0.81} S${T.x} ${H * 0.78} ${T.x} ${T.y}` : `M${ex} ${y} Q${bx} ${y} ${bx} ${y - 12} L${bx} ${T.y + 30} Q${bx} ${T.y} ${bx - 30} ${T.y} L${T.x} ${T.y}`);
       });
       lastP = -1;
     };

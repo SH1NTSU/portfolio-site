@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make · Marcel Budziszewski</title>
 <meta name="description" content="Hardware by Marcel Budziszewski: a six-axis robot arm, parts off a Bambu Lab A1 driven from his own app, and ESP32 electronics.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marcel Budziszewski">
+<meta property="og:title" content="Make · Marcel Budziszewski">
+<meta property="og:description" content="Hardware by Marcel Budziszewski: a six-axis robot arm, parts off a Bambu Lab A1 driven from his own app, and ESP32 electronics.">
+<meta property="og:image" content="https://marcel-budziszewski.vercel.app/media/og.jpg">
+<meta property="og:url" content="https://marcel-budziszewski.vercel.app/make.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Make · Marcel Budziszewski">
+<meta name="twitter:description" content="Hardware by Marcel Budziszewski: a six-axis robot arm, parts off a Bambu Lab A1 driven from his own app, and ESP32 electronics.">
+<meta name="twitter:image" content="https://marcel-budziszewski.vercel.app/media/og.jpg">
 <meta name="theme-color" content="#FF5A1F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,17 +36,18 @@
     <div class="jump mono"><a href="#arm">01 Robot arm</a><a href="#prints">02 Off the printer</a><a href="#electronics">03 Electronics</a><a href="code.html">Code page →</a></div>
   </div>
 </header>
+<section class="pin short" id="desk" data-pin="media/pin/desk" data-count="64" aria-label="Idea to object"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Idea to</span><span>Object</span></div><div class="beat" data-from="0.3" data-to="0.62"><div class="kicker mono">Illustration · AI-generated</div><h2 class="disp">Idea to<br><span class="o">object.</span></h2><p>An AI-generated picture of a maker bench, not my own desk.</p></div><div class="beat" data-from="0.68" data-to="1"><div class="kicker mono">Code and plastic</div><h2 class="disp">Software on one side,<br><span class="o">hardware on the other.</span></h2></div></div></section>
 
 <section class="block" id="arm">
   <div class="wrap">
     <div class="label"><b>01</b> Robot arm · in build</div>
     <h3 class="title reveal">Vision Arm.</h3>
-    <p class="lede reveal">A six-axis desktop arm I'm designing to print on my own printer. It hands things over, holds parts while I solder, and looks at the bench through a camera on its wrist. An AI agent drives it from Vision.</p>
+    <p class="lede reveal">A six-axis desktop arm I'm designing and plan to print on my own printer. The goal: it hands things over, holds parts while I solder and looks at the bench through a camera on its wrist, with an AI agent driving it from Vision. Today it exists as a design model only.</p>
     <div class="arm-frame reveal">
       <iframe src="arm/" title="Interactive 3D model of the Vision Arm" loading="lazy"></iframe>
       <button class="arm-touch mono" type="button">Tap to drive the model</button>
     </div>
-    <div class="cap" style="margin-bottom:40px"><span>Live design model at real size · drag to orbit, pick a pose</span><span>not a photo</span></div>
+    <div class="cap" style="margin-bottom:40px"><span>Design model at planned size · drag to orbit, pick a pose</span><span>simulation, not a photo</span></div>
     <dl class="spec reveal"><div><dt>Axes</dt><dd>6: base, shoulder, elbow, wrist pitch, wrist roll, gripper</dd></div><div><dt>Reach</dt><dd>~350 mm from the base axis</dd></div><div><dt>Payload</dt><dd>~100 g at full reach</dd></div><div><dt>Servos</dt><dd>4× DS3218 (20 kg·cm) and 2× MG90S</dd></div><div><dt>Base</dt><dd>turntable on a race of 6 mm balls, so the servo turns the arm without carrying it</dd></div><div><dt>Brain</dt><dd>ESP32 and a PCA9685 servo driver, 6 V supply</dd></div><div><dt>Control</dt><dd>HTTP API on the ESP32, wrapped by an MCP server: move, home, grip, look</dd></div><div><dt>Print</dt><dd>~0.5 kg PLA on the Bambu Lab A1, designed to print without supports</dd></div></dl>
     <p class="status reveal"><b class="mono">Status</b> In build. The base, the turntable and a servo fit-test part are designed in code-CAD; the links, the gripper and the firmware come next. The numbers above are design targets.</p>
   </div>
@@ -44,8 +56,8 @@
 <section class="block" id="prints" style="padding-top:0">
   <div class="wrap">
     <div class="label"><b>02</b> Off the printer</div>
-    <h3 class="title reveal">Designed, sliced, printed.</h3>
-    <p class="lede reveal">A Bambu Lab A1 on the desk, wired into my own software, so an idea can go from chat to CAD to slicer to a part in my hand.</p>
+    <h3 class="title reveal">Designed to print.</h3>
+    <p class="lede reveal">My own software drives my Bambu Lab A1, so an idea can go from chat to CAD to slicer to the printer.</p>
     <p class="mono hall-note reveal">My own designs, rendered from the CAD files in Blender · renders, not photos</p>
     <div class="hall">
     <div class="print reveal"><figure class="clip " data-need="Yarn bowl, paw-print cut-out: turntable render"><video data-src="media/print-01.mp4" poster="media/print-01.jpg" data-hover muted loop playsinline preload="none" aria-label="Yarn bowl, paw-print cut-out: turntable render"></video></figure><div class="cap"><span><b>01</b> · Yarn bowl</span><span>paw-print cut-out</span></div></div>
@@ -69,17 +81,11 @@
     <h3 class="title reveal">Firmware, sensors, machines that talk.</h3>
     <p class="lede reveal">ESP microcontrollers running my firmware, wired to backends and dashboards I write myself.</p>
     <figure class="clip macro reveal" data-need="Clip: macro soldering"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Clip: macro soldering"></video></figure>
-    <div class="cap" style="margin-bottom:40px"><span>Solder joint · generated with Gemini</span><span>2026</span></div>
+    <div class="cap" style="margin-bottom:40px"><span>AI-generated illustration (Gemini)</span><span>not my bench</span></div>
     <div class="grid">
     <article class="card wide reveal">
-      <div class="tag">IoT · C++ / ESP · Go · TypeScript</div>
-      <h4>SmartHome</h4>
-      <p>Home automation from the board up: ESP firmware, a Go backend and a TypeScript dashboard to watch and control it.</p>
-      <div class="chips"><span>ESP</span><span>C++</span><span>Go</span><span>TypeScript</span></div>
-    </article>
-    <article class="card wide reveal">
       <div class="tag">Hardware · Go · C / ESP</div>
-      <h4>MORS code</h4>
+      <h4>Morse code</h4>
       <p>Type a message in a web app, a Go backend turns it into Morse code and an ESP microcontroller blinks and beeps it out.</p>
       <div class="chips"><span>ESP</span><span>C</span><span>Go</span><span>TypeScript</span></div>
       <a class="more" href="https://github.com/SH1NTSU/MORS-code-PP-back" target="_blank" rel="noopener">View on GitHub →</a>
@@ -105,6 +111,8 @@
 <footer class="mono">© 2026 Marcel Budziszewski · built by hand, no framework · printed in 21 layers</footer>
 
 <script src="js/site.js"></script>
+<script src="media/pin/list.js"></script>
+<script src="js/pin.js"></script>
 <script>
   // On touch screens the model would swallow page scrolling, so it stays passive until tapped.
   (() => { const f = document.querySelector('.arm-frame'), b = f && f.querySelector('.arm-touch'); if (b) b.addEventListener('click', () => f.classList.add('live')); })();

@@ -18,10 +18,11 @@
     set = s; imgs = []; last = -1; if (!s.count) return;
     cv.style.backgroundImage = `url(${s.dir}/poster.jpg)`;
     document.documentElement.classList.add('hero-video');
-    const order = [...Array(s.count).keys()];
-    if (reduce) order.splice(0, order.length, s.count - 1);
-    // first and last frame first, then the rest in order, so any scroll position paints quickly
-    for (const i of [0, s.count - 1, ...order]) {
+    // Every second frame is enough for a smooth scrub and halves the download. A coarse pass (every 8th)
+    // goes first so any scroll position paints quickly; draw() falls back to the nearest loaded frame.
+    const even = [...Array(s.count).keys()].filter((i) => i % 2 === 0);
+    const order = reduce ? [s.count - 1] : [0, s.count - 1, ...even.filter((i) => i % 8 === 0), ...even];
+    for (const i of order) {
       if (imgs[i]) continue;
       const im = new Image(); im.decoding = 'async'; im.src = `${s.dir}/f${pad(i + 1)}.jpg`;
       im.onload = () => { if (Math.abs(i - cur) < 2) last = -1; }; imgs[i] = im;

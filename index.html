@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcel Budziszewski — maker & developer</title>
 <meta name="description" content="Marcel Budziszewski, maker and student developer from Warsaw: software in Zig, C++, Go and TypeScript, AI models and agents, 3D printing and ESP32 electronics.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marcel Budziszewski">
+<meta property="og:title" content="Marcel Budziszewski — maker & developer">
+<meta property="og:description" content="Marcel Budziszewski, maker and student developer from Warsaw: software in Zig, C++, Go and TypeScript, AI models and agents, 3D printing and ESP32 electronics.">
+<meta property="og:image" content="https://marcel-budziszewski.vercel.app/media/og.jpg">
+<meta property="og:url" content="https://marcel-budziszewski.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marcel Budziszewski — maker & developer">
+<meta name="twitter:description" content="Marcel Budziszewski, maker and student developer from Warsaw: software in Zig, C++, Go and TypeScript, AI models and agents, 3D printing and ESP32 electronics.">
+<meta name="twitter:image" content="https://marcel-budziszewski.vercel.app/media/og.jpg">
 <meta name="theme-color" content="#FF5A1F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,18 +70,55 @@
 
 <section id="manifesto" aria-label="Manifesto">
   <div class="tiles">
-    <div class="tile " data-speed=".18" style="--x:5%;--y:5%;--w:19vw;--ar:4 / 5"><figure class="clip " data-need="Clip: macro soldering"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Clip: macro soldering"></video></figure><div class="cap"><span>Solder joint</span><span>2026</span></div></div>
-    <div class="tile " data-speed="-.12" style="--x:69%;--y:3%;--w:25vw;--ar:16 / 10"><figure class="clip " data-need="Clip: hands typing"><video data-src="media/typing.mp4" poster="media/typing.jpg" muted loop playsinline preload="none" aria-label="Clip: hands typing"></video></figure><div class="cap"><span>Late build</span><span>2026</span></div></div>
-    <div class="tile front" data-speed=".26" style="--x:79%;--y:53%;--w:17vw;--ar:1"><figure class="clip " data-need="Clip: print bed time-lapse"><video data-src="media/bed.mp4" poster="media/bed.jpg" muted loop playsinline preload="none" aria-label="Clip: print bed time-lapse"></video></figure><div class="cap"><span>Print bed</span><span>2026</span></div></div>
+    <div class="tile " data-speed=".18" style="--x:5%;--y:5%;--w:19vw;--ar:4 / 5"><figure class="clip " data-need="Clip: macro soldering"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Clip: macro soldering"></video></figure><div class="cap"><span>AI-generated</span><span>Gemini</span></div></div>
+    <div class="tile " data-speed="-.12" style="--x:69%;--y:3%;--w:25vw;--ar:16 / 10"><figure class="clip " data-need="Clip: hands typing"><video data-src="media/typing.mp4" poster="media/typing.jpg" muted loop playsinline preload="none" aria-label="Clip: hands typing"></video></figure><div class="cap"><span>AI-generated</span><span>Gemini</span></div></div>
+    <div class="tile front" data-speed=".26" style="--x:84%;--y:60%;--w:13vw;--ar:1"><figure class="clip " data-need="Clip: print bed time-lapse"><video data-src="media/bed.mp4" poster="media/bed.jpg" muted loop playsinline preload="none" aria-label="Clip: print bed time-lapse"></video></figure><div class="cap"><span>AI-generated</span><span>Gemini</span></div></div>
   </div>
   <h2 class="big disp"><span>I build</span><span>the <span class="o" style="display:inline">whole</span></span><span>thing.</span></h2>
-  <p class="collage-note">Clips generated with Gemini from my own prompts · print, code and solder are real</p>
+  <p class="collage-note">Illustrations: the hero and these clips are AI-generated (Gemini) from my prompts, not footage of my desk or printer</p>
 </section>
 
-<section class="pin " id="desk" data-pin="media/pin/desk" data-count="64" aria-label="The Desk"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>The</span><span>Desk</span></div><div class="beat" data-from="0.3" data-to="0.62"><div class="kicker mono">Warsaw · after school</div><h2 class="disp">Built at<br><span class="o">night.</span></h2><p>Printer, laptop, scope and a lot of coffee. Most of what is on this page started here.</p></div><div class="beat" data-from="0.68" data-to="1"><div class="kicker mono">One bench</div><h2 class="disp">Code on the left,<br><span class="o">plastic on the right.</span></h2><p></p></div></div></section>
-<section class="block" id="about" style="padding-top:60px">
+<section class="block" id="work">
   <div class="wrap">
-    <div class="label"><b>01</b> About</div>
+    <div class="label"><b>01</b> Selected work</div>
+    <h3 class="title reveal">Four to start with.</h3>
+    <p class="lede reveal">The short list. The rest is on the <a href="code.html">Code</a> and <a href="make.html">Make</a> pages.</p>
+    <div class="grid">
+    <article class="card wide reveal">
+      <div class="tag">Open source · Swift · macOS</div>
+      <h4>Naxus</h4>
+      <p>A native macOS AI side panel for the browser you already use: summarises the page or YouTube video, answers at the current second, checks claims and keeps Markdown notes. Open source, early (0.2).</p>
+      <div class="chips"><span>Swift</span><span>Native macOS</span><span>Local-first</span></div>
+      <a class="more" href="code.html#front">More on the Code page →</a>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">PrudentiaAI · Python · in progress</div>
+      <h4>tokenguard</h4>
+      <p>The first product of PrudentiaAI, which I am building now: measures what one finished AI-agent task really costs and prices every fix in dollars. Working prototype, measured on synthetic data so far.</p>
+      <div class="chips"><span>Python</span><span>OpenTelemetry</span><span>Langfuse</span></div>
+      <a class="more" href="code.html#front">More on the Code page →</a>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Robot arm · design stage</div>
+      <h4>Vision Arm</h4>
+      <p>A six-axis desktop arm I am designing, to be printed on my own printer: ~350 mm reach target, six servos, an ESP32 and a camera on the wrist, with an AI agent driving it from Vision as the goal. Not printed yet: the base and turntable are designed.</p>
+      <div class="chips"><span>Code-CAD</span><span>ESP32</span><span>Servos</span><span>MCP</span></div>
+      <a class="more" href="make.html#arm">Drive the 3D model on the Make page →</a>
+    </article>
+    <article class="card wide reveal">
+      <div class="tag">Hackathon · Netguru × Technischools 2026</div>
+      <h4>Rekurencyjne Rekiny</h4>
+      <p>A 24-hour hackathon on a real online clothing store: 122 of the team\'s commits, including an MCP server so a customer\'s AI agent can fill a cart, and an AR mirror.</p>
+      <div class="chips"><span>Next.js</span><span>MCP</span><span>AR / 3D</span></div>
+      <a class="more" href="code.html#front">More on the Code page →</a>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><b>02</b> About</div>
     <div class="about">
       <div class="reveal">
         <p>I'm a programming student at Technischools in Warsaw. Outside class I keep starting projects that are a bit too big for one person, and then finishing them: the app, the model behind it, the case it lives in and the board inside.</p>
@@ -78,7 +126,7 @@
       </div>
       <div class="stats reveal">
         <div class="stat"><div class="n">10+</div><div class="t">languages I've shipped code in</div></div>
-        <div class="stat"><div class="n">80+</div><div class="t">repositories on GitHub</div></div>
+        <div class="stat"><div class="n">37</div><div class="t">public repositories on GitHub</div></div>
         <div class="stat"><div class="n">150M</div><div class="t">parameter model trained from scratch</div></div>
         <div class="stat"><div class="n">A1</div><div class="t">Bambu Lab printer, driven from my own app</div></div>
       </div>
@@ -91,12 +139,11 @@
     <div class="wrap head">
       <h2 class="disp"><span>AI,</span><span class="w">every</span><span>day.</span></h2>
       <div class="side reveal">
-        <p>I don't use one model. Every task gets split and each piece goes to the model that fits it: the smartest one for the plan, a fast one for the edits, a local one for the free work.</p>
+        <p>I don't use one model. I use several, and in Vision a Conductor decides which one a job needs. The full list is on the Code page.</p>
       </div>
     </div>
   </div>
-<section class="pin short" id="net" data-pin="media/pin/filament-net" data-count="64" aria-label="Every Task"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Every</span><span>Task</span></div><div class="beat" data-from="0.3" data-to="0.66"><div class="kicker mono">Filament · neural network</div><h2 class="disp">Drawn in<br><span class="o">one thread.</span></h2><p>Same idea as my routing: one line of work that branches to wherever it fits.</p></div></div></section>
-<section class="pin short" id="agents-pin" data-pin="media/pin/agents" data-count="64" aria-label="Agents Routing"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Agents</span><span>Routing</span></div><div class="beat" data-from="0.3" data-to="0.7"><div class="kicker mono">Vision · Conductor</div><h2 class="disp">Packets of work,<br><span class="o">routed.</span></h2><p>Every piece goes to the model that fits it.</p></div></div></section>
+<section class="pin short" id="net" data-pin="media/pin/filament-net" data-count="64" aria-label="Every Task"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Every</span><span>Task</span></div><div class="beat" data-from="0.3" data-to="0.66"><div class="kicker mono">Filament · neural network</div><h2 class="disp">Drawn in<br><span class="o">one thread.</span></h2><p>One line of work that branches out, as in the routing below.</p></div></div></section>
   <div id="route" aria-label="Animation: one task split into pieces and routed to different AI models">
     <div class="stage">
       <div class="rt-head"><span>Vision · Conductor</span><span>How a task gets routed</span></div>
@@ -109,7 +156,7 @@
 
 <section id="vision" class="band-black">
   <div class="wrap">
-    <div class="label"><b>02</b> Flagship · Zig · JavaScript · macOS</div>
+    <div class="label"><b>03</b> Flagship · Zig · JavaScript · macOS</div>
     <h2 class="disp">Vision</h2>
     <div class="intro reveal">
       <p><b>My own native macOS workspace around Claude Code.</b> It runs the agents in the background and shows the repository as a live 3D brain, so you see what they read and change while they do it.</p>
@@ -124,13 +171,9 @@
       <div class="feat reveal"><figure class="clip"><canvas id="brain" aria-label="Animated node graph"></canvas></figure><span class="no">01</span><b>3D brain</b><span>The repository as a live 3D map. You watch agents read and edit files as it happens.</span></div>
       <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: coordinator and three threads"><circle class="a an-pulse" cx="44" cy="100" r="13"/><text x="26" y="128" >COORD</text><path class="l" d="M57 100 C90 100 90 44 122 44"/><rect class="l" x="122" y="29" width="176" height="30"/><rect class="s an-grow d0" x="128" y="49" width="164" height="4"/><text x="128" y="42" >THREAD 1 · worktree</text><path class="l" d="M57 100 C90 100 90 100 122 100"/><rect class="l" x="122" y="85" width="176" height="30"/><rect class="a an-grow d1" x="128" y="105" width="164" height="4"/><text x="128" y="98" >THREAD 2 · building</text><path class="l" d="M57 100 C90 100 90 156 122 156"/><rect class="l" x="122" y="141" width="176" height="30"/><rect class="s an-grow d2" x="128" y="161" width="164" height="4"/><text x="128" y="154" >THREAD 3 · review</text></svg></figure><span class="no">02</span><b>Threads + coordinator</b><span>One coordinator splits the work into threads, each in its own git worktree. This page was built by one.</span></div>
       <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: Mission board columns"><rect class="l" x="10" y="14" width="68" height="172"/><text x="16" y="28" >TO DO</text><rect class="l" x="86" y="14" width="68" height="172"/><text x="92" y="28" >DOING</text><rect class="l" x="162" y="14" width="68" height="172"/><text x="168" y="28" >BLOCKED</text><rect class="l" x="238" y="14" width="68" height="172"/><text x="244" y="28" >DONE</text><rect class="f" x="16" y="64" width="56" height="22"/><rect class="f" x="16" y="92" width="56" height="22"/><rect class="f" x="92" y="36" width="56" height="22"/><rect class="f" x="244" y="36" width="56" height="22"/><rect class="f" x="244" y="64" width="56" height="22"/><rect class="f" x="244" y="92" width="56" height="22"/><rect class="a an-card" x="16" y="36" width="56" height="22"/></svg></figure><span class="no">03</span><b>Mission board</b><span>To do, Doing, Blocked, Done. Agents put their plan up and tick it off live.</span></div>
-      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: stream timeline and a vertical short"><rect class="s" x="14" y="146" width="3" height="8" fill-opacity=".45"/><rect class="s" x="19" y="134" width="3" height="31" fill-opacity=".45"/><rect class="s" x="24" y="144" width="3" height="12" fill-opacity=".45"/><rect class="s" x="29" y="143" width="3" height="13" fill-opacity=".45"/><rect class="s" x="34" y="145" width="3" height="11" fill-opacity=".45"/><rect class="s" x="39" y="139" width="3" height="21" fill-opacity=".45"/><rect class="s" x="44" y="138" width="3" height="24" fill-opacity=".45"/><rect class="s" x="49" y="138" width="3" height="24" fill-opacity=".45"/><rect class="s" x="54" y="136" width="3" height="28" fill-opacity=".45"/><rect class="a an-pulse" x="59" y="143" width="3" height="14" /><rect class="a an-pulse" x="64" y="143" width="3" height="13" /><rect class="a an-pulse" x="69" y="146" width="3" height="9" /><rect class="a an-pulse" x="74" y="138" width="3" height="24" /><rect class="a an-pulse" x="79" y="145" width="3" height="11" /><rect class="a an-pulse" x="84" y="133" width="3" height="33" /><rect class="s" x="89" y="142" width="3" height="16" fill-opacity=".45"/><rect class="s" x="94" y="139" width="3" height="22" fill-opacity=".45"/><rect class="s" x="99" y="144" width="3" height="11" fill-opacity=".45"/><rect class="s" x="104" y="144" width="3" height="13" fill-opacity=".45"/><rect class="s" x="109" y="140" width="3" height="21" fill-opacity=".45"/><rect class="s" x="114" y="140" width="3" height="21" fill-opacity=".45"/><rect class="s" x="119" y="134" width="3" height="32" fill-opacity=".45"/><rect class="s" x="124" y="143" width="3" height="15" fill-opacity=".45"/><rect class="s" x="129" y="138" width="3" height="23" fill-opacity=".45"/><rect class="s" x="134" y="146" width="3" height="8" fill-opacity=".45"/><rect class="s" x="139" y="143" width="3" height="15" fill-opacity=".45"/><rect class="s" x="144" y="144" width="3" height="12" fill-opacity=".45"/><rect class="a an-pulse" x="149" y="135" width="3" height="30" /><rect class="a an-pulse" x="154" y="140" width="3" height="20" /><rect class="a an-pulse" x="159" y="137" width="3" height="27" /><rect class="a an-pulse" x="164" y="141" width="3" height="18" /><rect class="a an-pulse" x="169" y="144" width="3" height="11" /><rect class="s" x="174" y="143" width="3" height="14" fill-opacity=".45"/><rect class="s" x="179" y="142" width="3" height="15" fill-opacity=".45"/><rect class="s" x="184" y="135" width="3" height="31" fill-opacity=".45"/><rect class="s" x="189" y="144" width="3" height="13" fill-opacity=".45"/><rect class="s" x="194" y="135" width="3" height="31" fill-opacity=".45"/><rect class="s" x="199" y="145" width="3" height="9" fill-opacity=".45"/><rect class="s" x="204" y="144" width="3" height="13" fill-opacity=".45"/><rect class="s" x="209" y="145" width="3" height="10" fill-opacity=".45"/><rect class="l" x="10" y="122" width="204" height="56"/><rect class="s an-play" x="12" y="122" width="1.5" height="56"/><text x="10" y="112" >STREAM · 3:41:07</text><rect class="l" x="232" y="14" width="76" height="164" rx="6"/><rect class="f" x="238" y="20" width="64" height="112"/><rect class="a" x="246" y="140" width="48" height="5"/><rect class="s" x="252" y="150" width="36" height="5"/><text x="240" y="172" >SHORT 9:16</text><rect class="f" x="10" y="14" width="204" height="84"/><path class="s" d="M104 44 L124 56 L104 68Z"/></svg></figure><span class="no">04</span><b>Studio</b><span>Finds the moments in long streams and cuts them into Shorts with subtitles.</span></div>
-      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: a part printing layer by layer"><rect class="l" x="60" y="20" width="200" height="150"/><rect class="s" x="80" y="150" width="160" height="4"/><g class="an-build"><rect class="a" x="120" y="142" width="80" height="7"/><rect class="a" x="121" y="134" width="78" height="7"/><rect class="a" x="120" y="126" width="80" height="7"/><rect class="a" x="121" y="118" width="78" height="7"/><rect class="a" x="120" y="110" width="80" height="7"/><rect class="a" x="121" y="102" width="78" height="7"/><rect class="a" x="120" y="94" width="80" height="7"/><rect class="a" x="121" y="86" width="78" height="7"/><rect class="a" x="120" y="78" width="80" height="7"/></g><g class="an-rise"><g class="an-sweep"><path class="s" d="M112 56 h16 v10 l-8 8 l-8 -8Z"/></g></g><path class="l" d="M60 44 H260"/><text x="60" y="188" >BAMBU A1 · LAYER 9 / 9 · MQTT</text></svg></figure><span class="no">05</span><b>Print view</b><span>Slices a model, uploads it over FTPS and runs the Bambu Lab A1 over MQTT.</span></div>
-      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: animation timeline"><rect class="f" x="10" y="12" width="300" height="92"/><rect class="a an-slide" x="30" y="50" width="120" height="16"/><rect class="s" x="30" y="72" width="70" height="5" fill-opacity=".6"/><rect class="a" x="10" y="118" width="110" height="12"/><rect class="f" x="70" y="135" width="150" height="12"/><rect class="f" x="150" y="152" width="160" height="12"/><rect class="a" x="40" y="169" width="90" height="12"/><path class="l" d="M10 114 H310 M10 188 H310"/><g class="an-play2"><rect class="s" x="10" y="110" width="1.5" height="80"/><path class="s" d="M6 106 h10 l-5 6Z"/></g></svg></figure><span class="no">06</span><b>Animation studio</b><span>HyperFrames projects and renders, like the film above.</span></div>
-      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: browser being clicked by an agent"><rect class="l" x="10" y="12" width="300" height="176" rx="5"/><path class="l" d="M10 36 H310"/><circle class="s" cx="22" cy="24" r="3"/><circle class="s" cx="33" cy="24" r="3" fill-opacity=".5"/><circle class="s" cx="44" cy="24" r="3" fill-opacity=".5"/><rect class="l" x="60" y="18" width="200" height="12" rx="6"/><text x="68" y="27" >localhost:5173</text><rect class="f" x="26" y="52" width="150" height="14"/><rect class="f" x="26" y="74" width="230" height="6"/><rect class="f" x="26" y="86" width="200" height="6"/><rect class="a" x="26" y="108" width="70" height="22"/><rect class="l" x="106" y="108" width="70" height="22"/><circle class="al an-ring" cx="61" cy="119" r="14"/><path class="s an-cur" d="M61 119 l0 16 l4 -4 l3 7 l3 -1.5 l-3 -7 l6 0Z"/><rect class="l" x="196" y="140" width="100" height="34"/><path class="al an-pulse" d="M206 158 l6 6 l12 -13"/><text x="230" y="160" >CHECKED</text></svg></figure><span class="no">07</span><b>Own browser</b><span>Agents open, click and check pages in a browser next to the code.</span></div>
-      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: phone with thread status"><rect class="l" x="112" y="8" width="96" height="184" rx="12"/><rect class="s" x="146" y="14" width="28" height="4" rx="2" fill-opacity=".5"/><rect class="l" x="120" y="66" width="80" height="24"/><circle class="a an-pulse" cx="130" cy="78" r="3.5"/><text x="138" y="81" >THREAD 1</text><rect class="l" x="120" y="96" width="80" height="24"/><circle class="s " cx="130" cy="108" r="3.5"/><text x="138" y="111" >THREAD 2</text><rect class="l" x="120" y="126" width="80" height="24"/><circle class="s " cx="130" cy="138" r="3.5"/><text x="138" y="141" >THREAD 3</text><g class="an-note"><rect class="a" x="120" y="28" width="80" height="30" rx="4"/><text x="126" y="41" class="on-a">NEEDS YOU</text><text x="126" y="52" class="on-a">Merge it?</text></g><path class="l" d="M222 70 q14 30 0 60 M234 58 q22 42 0 84 M98 70 q-14 30 0 60 M86 58 q-22 42 0 84"/></svg></figure><span class="no">08</span><b>Phone remote</b><span>Check on the agents and answer their questions from the phone.</span></div>
-      </div>
-    <p class="mono feats-note">Tiles 02 to 08 are illustrations of the real views, not screenshots.</p>
+      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: browser being clicked by an agent"><rect class="l" x="10" y="12" width="300" height="176" rx="5"/><path class="l" d="M10 36 H310"/><circle class="s" cx="22" cy="24" r="3"/><circle class="s" cx="33" cy="24" r="3" fill-opacity=".5"/><circle class="s" cx="44" cy="24" r="3" fill-opacity=".5"/><rect class="l" x="60" y="18" width="200" height="12" rx="6"/><text x="68" y="27" >localhost:5173</text><rect class="f" x="26" y="52" width="150" height="14"/><rect class="f" x="26" y="74" width="230" height="6"/><rect class="f" x="26" y="86" width="200" height="6"/><rect class="a" x="26" y="108" width="70" height="22"/><rect class="l" x="106" y="108" width="70" height="22"/><circle class="al an-ring" cx="61" cy="119" r="14"/><path class="s an-cur" d="M61 119 l0 16 l4 -4 l3 7 l3 -1.5 l-3 -7 l6 0Z"/><rect class="l" x="196" y="140" width="100" height="34"/><path class="al an-pulse" d="M206 158 l6 6 l12 -13"/><text x="230" y="160" >CHECKED</text></svg></figure><span class="no">04</span><b>Own browser</b><span>Agents open, click and check pages in a browser next to the code.</span></div>
+</div>
+    <p class="mono feats-note">Tiles 02 to 04 are illustrations of the real views, not screenshots. More on the Code page.</p>
     <div class="chips" style="margin-top:26px"><span>Zig</span><span>JavaScript</span><span>WebGL</span><span>MQTT</span><span>MCP</span></div>
   </div>
 </section>
@@ -148,44 +191,6 @@
   </a>
 </section>
 
-<section class="block" id="work">
-  <div class="wrap">
-    <div class="label"><b>03</b> Selected work</div>
-    <h3 class="title reveal">Four to start with.</h3>
-    <p class="lede reveal">The short list. The rest is on the <a href="code.html">Code</a> and <a href="make.html">Make</a> pages.</p>
-    <div class="grid">
-    <article class="card wide reveal">
-      <div class="tag">Open source · Swift · macOS</div>
-      <h4>Naxus</h4>
-      <p>An AI side panel that sits on top of the browser you already use. Press ⌥N over Chrome, Brave or Safari and it reads the page or YouTube video in front of you: a summary with chapters, answers at the current second of a video, claims checked against sources, flashcards with spaced repetition, and everything saved as Markdown notes.</p>
-      <div class="chips"><span>Swift</span><span>Native macOS</span><span>Bring your own model</span><span>Local-first</span></div>
-      <a class="more" href="code.html#front">More on the Code page →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">PrudentiaAI · Python · in progress</div>
-      <h4>tokenguard</h4>
-      <p>The first product of PrudentiaAI, the project I am building now. It measures what one completed task by an AI agent really costs (failed runs included), holds each task to a budget while it runs, finds the waste and prices every fix in dollars. A working prototype, measured on synthetic data so far.</p>
-      <div class="chips"><span>Python</span><span>Standard library only</span><span>OpenTelemetry</span><span>Langfuse</span></div>
-      <a class="more" href="code.html#front">More on the Code page →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">Robot arm · in build</div>
-      <h4>Vision Arm</h4>
-      <p>A six-axis desktop arm I'm designing to print on my own printer: ~350 mm reach, six servos, an ESP32 in the base and a camera on the wrist, driven by an AI agent from Vision. The base and turntable are designed; the rest is in progress.</p>
-      <div class="chips"><span>Code-CAD</span><span>ESP32</span><span>Servos</span><span>MCP</span></div>
-      <a class="more" href="make.html#arm">Drive the 3D model on the Make page →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">Hackathon · Netguru × Technischools 2026</div>
-      <h4>Rekurencyjne Rekiny</h4>
-      <p>24 hours to add features to a real online clothing store. I made 122 of the team's commits: an MCP server so a customer's AI agent can fill a cart, photo-based outfit matching, and an AR mirror where a 3D jacket follows your arms.</p>
-      <div class="chips"><span>Next.js 16</span><span>MCP</span><span>AR / 3D</span><span>TypeScript</span></div>
-      <a class="more" href="code.html#front">More on the Code page →</a>
-    </article>
-    </div>
-  </div>
-</section>
-
 <div class="marquee"><div class="row" id="m1"></div></div>
 <div class="marquee rev"><div class="row" id="m2"></div></div>
 
@@ -196,12 +201,10 @@
     <ul class="timeline">
     <li class="reveal"><div class="when mono">Since Dec 2026</div><h5>PrudentiaAI · tokenguard</h5><p>Building PrudentiaAI. Its first product, tokenguard, measures and cuts what AI agents cost per completed task; a working prototype today.</p></li>
     <li class="reveal"><div class="when mono">Dec 2026</div><h5>Naxus</h5><p>Released my AI side panel for macOS browsers as open source (0.2).</p></li>
-    <li class="reveal"><div class="when mono">Internship</div><h5>Sedivio</h5><p>Software development internship.</p></li>
     <li class="reveal"><div class="when mono">Oct 2026</div><h5>Hackathon Netguru × Technischools</h5><p>22–23 October 2026, Warsaw. Team Rekurencyjne Rekiny: an AI-agent shopping assistant over MCP, photo-based outfit matching and an AR fitting mirror for an online store, in 24 hours.</p></li>
-    <li class="reveal"><div class="when mono">Since Nov 2025</div><h5>Talentic</h5><p>Co-building an AI recruitment platform: Go API, Python AI service (Claude for application analysis, OpenAI for chat), web app and a SwiftUI iOS app.</p></li>
-    <li class="reveal"><div class="when mono">Oct 2025</div><h5>LSP Group hackathon</h5><p>29–30 October 2025, overnight, in a five-person team. A fleet control dashboard for a logistics company: live truck tracking on a map, KPIs, an alert system and reports, on a FastAPI backend fed with the organisers' route, segment and vehicle data. I built most of the API and merged the team's work, plus a small Gemini service.</p></li>
-    <li class="reveal"><div class="when mono">May 2024</div><h5>CodeCamp 2024 · Technischools</h5><p>Two-day team camp: a task manager with a scheduler and progress stats, React + SCSS on the front and Rust + Redis behind it. I built the home page and wired the branches together.</p></li>
-    <li class="reveal"><div class="when mono">School</div><h5>Technischools, Warsaw</h5><p>Programming technician track: INF.04 exam work (desktop, console and web apps) and a four-person booking system with real payments built in stages. Applying to university next.</p></li>
+    <li class="reveal"><div class="when mono">Since Nov 2025</div><h5>Talentic</h5><p>Co-building an AI recruitment platform: Go API, Python AI service, web app and a SwiftUI iOS app.</p></li>
+    <li class="reveal"><div class="when mono">Oct 2025</div><h5>LSP Group hackathon</h5><p>29–30 October 2025, overnight, five-person team: a fleet-control dashboard for a logistics company, with live truck tracking, KPIs and alerts.</p></li>
+    <li class="reveal"><div class="when mono">Ongoing</div><h5>Technischools, Warsaw</h5><p>Programming technician track, including a four-person booking system with real payments. Applying to university next.</p></li>
   </ul>
 
   </div>
@@ -221,10 +224,11 @@
   </div>
 </section>
 
-<footer class="mono">© 2026 Marcel Budziszewski · built by hand, no framework · printed in 21 layers</footer>
+<footer class="mono">© 2026 Marcel Budziszewski · built with Vision's agents, no framework · printed in 21 layers</footer>
 
 <script src="js/scrub-hero.js"></script>
 <script src="js/site.js"></script>
+<script src="media/pin/list.js"></script>
 <script src="js/pin.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Pinned, scroll-scrubbed full-bleed clips: <section class="pin" data-pin="media/pin/<name>" data-count="64">.
 // The frame starts as an inset window, opens to full-bleed, scrubs through the clip's frames while the
-// giant type drifts and the beats fade in and out. A clip that isn't delivered yet hides its section.
+// giant type drifts and the beats fade in and out. A clip that isn't delivered yet keeps its section hidden.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp01 = (x) => Math.min(1, Math.max(0, x)), ease = (x) => x * x * (3 - 2 * x);
@@ -9,9 +9,7 @@
     const dir = sec.dataset.pin, count = +sec.dataset.count || 64;
     const cv = sec.querySelector('canvas'), g = cv.getContext('2d'), frame = sec.querySelector('.frame');
     const lines = [...sec.querySelectorAll('.pin-big span')], beats = [...sec.querySelectorAll('.beat')];
-    const probe = new Image(); probe.onerror = () => sec.classList.add('off');
-    probe.src = `${dir}/poster.jpg`;
-    let imgs = null, cur = 0, last = -1, on = false, sp = 0;
+        let imgs = null, cur = 0, last = -1, on = false, sp = 0;
     const load = () => {
       if (imgs) return; imgs = [];
       for (const i of [0, count - 1, ...Array(count).keys()]) {
@@ -37,9 +35,14 @@
       const t = p * (count - 1); cur += (t - cur) * 0.2; if (Math.abs(t - cur) < 0.01) cur = t;
       const i = Math.round(cur); if (i !== last && imgs && draw(i)) last = i;
     };
+    addEventListener('resize', size);
+    // A section stays display:none unless its clip is listed in media/pin/list.js (docs/add-pin.sh adds it),
+    // so a clip that isn't delivered yet takes no space and fires no requests.
+    if (!(window.PINS || []).includes(dir.split('/').pop())) return;
+    sec.classList.add('ready'); size();
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) load(); }, { rootMargin: '900px 0px' }).observe(sec);
-    addEventListener('resize', size); size();
-    if (reduce) { load(); frame.style.clipPath = 'none'; beats[0] && beats[0].classList.add('on'); setTimeout(() => { cur = count - 1; draw(count - 1); }, 400); return; }
+    if (reduce) { load(); frame.style.clipPath = 'none'; beats[0] && beats[0].classList.add('on'); setTimeout(() => { cur = count - 1; draw(count - 1); }, 400); }
+    if (reduce) return;
     (function loop() { requestAnimationFrame(loop); if (!on || sec.classList.contains('off')) return; render(progress()); })();
   });
 })();

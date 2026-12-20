@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Vision Arm · design model</title>
+<title>Vision Arm · design model (simulation)</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
   html,body{margin:0;height:100%;background:#0b0b0b;color:#dfe6ee;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
@@ -44,7 +45,8 @@
   /* embedded in the portfolio: only the model, the pose buttons and the joint sliders */
   #title,#spec,#console,#note,#lblBtn{display:none}
   #joints{top:16px}
-  @media (max-width:700px){#pip,#joints{display:none}#controls{width:calc(100% - 20px);bottom:10px;padding:6px}button{padding:7px 9px;font-size:11px}}
+  .simtag{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#ffb08f;padding:0 6px;align-self:center;white-space:nowrap}
+  @media (max-width:700px){.lbl{display:none}.simtag{display:none}#pip,#joints{display:none}#controls{width:calc(100% - 20px);bottom:10px;padding:6px}button{padding:7px 9px;font-size:11px}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -93,11 +95,11 @@
   <div class="say" id="say"></div>
 </div>
 
-<div id="pip" class="panel"><div class="tag"><i></i>WRIST CAM · what Claude sees</div><div class="cross"></div></div>
+<div id="pip" class="panel"><div class="tag"><i></i>WRIST CAM · simulated view (concept)</div><div class="cross"></div></div>
 
 <div id="note">Concept: shapes simplified, sizes match vision-arm/README.md</div>
 
-<div id="controls" class="panel">
+<div id="controls" class="panel"><span class="simtag">Simulation · concept poses</span>
   <button data-pose="coffee">☕ Coffee</button>
   <button data-pose="solder">🔧 Soldering third hand</button>
   <button data-pose="handover">🤝 Hand me that</button>
@@ -451,7 +453,7 @@ const POSES = {
     say: 'Handle first. Say "got it" and it lets go.' },
   look: { yaw: 31, r: 175, h: 215, pitch: -60, roll: 0, grip: 40, hold: null, light: true,
     cmd: 'vision_arm.look({ at: "parts tray" })',
-    say: 'Wrist camera on the tray: ESP32 and two MG90S. This is the view Claude gets (bottom right).' },
+    say: 'Wrist camera on the tray: ESP32 and two MG90S. This is the simulated view an agent would get (bottom right).' },
   rest: { yaw: 0, r: 110, h: 180, pitch: -80, roll: 0, grip: 20, hold: null,
     cmd: 'vision_arm.home()', say: 'Parked, folded over its base, out of your way.' },
 };
