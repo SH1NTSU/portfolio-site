@@ -1,29 +1,31 @@
-# Clips still to generate (Gemini app or Flow)
+# Clips to generate in Gemini
 
-Gemini's daily video limit ran out after two clips (soldering, typing; both are in `media/`). Paste each prompt below
-into Gemini ("Utwórz film") or Flow, download the result, and save it under the given name in `~/Movies`. Then tell the
-thread, or run `sh docs/add-clip.sh <name>` yourself: it compresses the clip into `media/<name>.mp4` and makes the poster.
-The page picks the file up on its own; until then that tile shows a marked placeholder.
+Pick landscape and 8 to 10 seconds. Save each clip under the name in its heading. Every prompt keeps to the site's
+three colours, so do not add others. They are in order of how much they would add.
 
-## bed  (manifesto collage, "Print bed")
-Generate a video, 16:9, 8 seconds. Top-down time-lapse of a 3D printer's black textured print bed where several small orange plastic parts grow layer by layer at the same time, the print head sweeping across as a motion blur, clean white studio light, matte black surroundings. Locked-off overhead camera, 35 mm lens, crisp and satisfying, photoreal. Palette strictly black, white and orange. No text, no logos.
+The clips and stills already in `videos/` are all in use now, so none of these repeats one of them.
 
-## desk  (manifesto collage, "The desk, Warsaw")
-Generate a video, 16:9, 8 seconds. A maker's desk at night seen in a slow dolly from left to right: a small open-frame 3D printer printing an orange part, an open laptop with a dark screen glow, an oscilloscope showing a white waveform, tools laid out neatly, matte black desk, white key light and warm orange accent light. 35 mm lens, shallow depth of field, calm cinematic mood, photoreal. Palette strictly black, white and orange. No text, no logos, no people.
+After downloading, send the clips in the project and they get placed for you. The first one already has its place on
+the Make page, so you can also add it yourself from the site folder: `sh docs/add-pin.sh arm-assemble`.
 
-## filament-net  (AI band, next to "AI, EVERY DAY.")
-Generate a video, 16:9, 8 seconds. Abstract macro: a single thread of glossy orange 3D-printer filament is extruded in mid-air and draws itself into a neural-network graph, nodes as small molten orange beads joined by thin strands, against a flat matte black background with soft white rim light. Slow orbit around the growing structure, 85 mm lens, shallow depth of field, precise and calm, photoreal. Palette strictly black, white and orange. No text, no logos.
+## 1. arm-assemble: the robot arm builds itself (Make page, scroll-driven)
 
-## code-graph  (Vision band, "Vision")
-Generate a video, 16:9, 8 seconds. A dark developer workspace: a large monitor shows a glowing 3D graph of a codebase, white wireframe nodes and orange highlighted connections slowly rotating, tiny lines of code flickering beside it. Slow push-in, 35 mm lens, shallow depth of field, matte black desk, soft white key light with an orange accent, calm and precise, photoreal. Palette strictly black, white and orange. No readable text, no logos, no people.
+Attach `docs/reference/arm-reference.png`, a render of your own Vision Arm.
 
-## agents  (AI band, next to "AI, EVERY DAY.")
-Generate a video, 16:9, 8 seconds. Abstract motion graphic on a flat matte black background: a few white nodes labelled only by shape pass small glowing orange packets along thin lines to each other, routing tasks like a network of AI agents, packets splitting and merging, clean and minimal. Slow camera drift, crisp, photoreal macro lighting with soft white rim light. Palette strictly black, white and orange. No text, no logos.
+> Use the attached image as the exact last frame. Keep the robot arm's shape, orange and black colours and position identical to it. First frame: the same arm taken apart, every part floating still in mid-air around where it belongs: black round base, orange turntable, two orange arm links, round joint caps, small black servo motors, screws, the two gripper fingers. In one continuous shot the parts drift inward, rotate into line and lock together from the base up, the gripper last. Locked-off camera, no cuts. Near-black studio, soft white key light from the upper left, faint warm orange rim light from the right. Photoreal, precise, calm. No text, no logos, no hands, no sparks. 10 seconds.
 
-## code-stream  (Code page header)
-Generate a video, 16:9, 8 seconds. Close-up of a dark code editor on a monitor, lines of white and orange monospace code scrolling and being typed fast, a cursor blinking, a soft glow on the keyboard keys below, shallow depth of field, slow dolly to the right, moody night lighting. Palette strictly black, white and orange. Text must be unreadable blur, no logos, no people.
+## 2. filament-line: a line drawn on white (home page, behind the statement, scroll-driven)
 
-## Hall of fame (optional: the tiles now show Blender renders of the CAD files; only needed if real photos replace them)
-For each photo `media/print-0N.jpg`: upload it to Gemini and use:
-Animate this photo into an 8 second video: the printed object rotates slowly one full turn on a matte black turntable, locked camera, soft white studio light with a warm orange rim, nothing else changes. No text, no logos.
-Save as `print-0N` and run `sh docs/add-clip.sh print-0N`.
+This one is on white on purpose. Every clip so far is dark, and this would melt into the page.
+
+> One continuous shot, 8 seconds, seen from directly above. A seamless matte off-white paper surface, colour #F4F2ED, evenly lit, completely empty. A single glossy thread of orange 3D-printer filament enters from the left edge and lays itself down across the paper in slow confident loops, as if an invisible hand were signing something, then leaves through the right edge. It casts a thin soft shadow. Locked-off overhead camera, the background stays the same flat colour from corner to corner, no vignette. Photoreal, minimal. No text, no readable letters, no hands, no tools, no logos.
+
+## 3. liquid: molten orange surface (behind "Always building.", loop)
+
+> Seamless loop, 8 seconds, the first and last frame are identical. The whole frame is filled with thick glossy molten orange plastic, colour #FF5A1F, folding over itself in slow heavy waves. Broad soft highlights, shadows only a slightly deeper orange, low contrast so that black text on top stays readable. Locked-off camera, no edges, no background, no bubbles. Photoreal, satisfying, very slow. No other colours, no text.
+
+## Better than anything generated: real material
+
+- A photo of you, waist up, plain light wall, even light, looking at the camera. Any phone is fine. The Lando Norris site works because it is about a person, and yours has no picture of you yet.
+- Screenshots or a screen recording of Vision, Naxus and tokenguard. The work list has no pictures because there are none to show.
+- Photos of the real yarn bowl, desk tray and cup dock, if you have printed them.

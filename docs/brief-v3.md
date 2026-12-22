@@ -1,5 +1,7 @@
 # Portfolio v3 brief: memorable, video-led, white / black / orange
 
+> 2026-12-22: the site has moved on to v4 (reactive arm hero in js/hero-arm.js, mouse effects in js/react.js). The brief below is the older v3 plan. Current prompts are in clip-prompts.md.
+
 Start from branch `vision/build-scroll-driven-3d-print-hero-1` (commit b94bc08): it has the scroll-scrubbed Gemini print hero (`js/scrub-hero.js`, `hero/`, `hero-m/`) and the three.js exploded view (`js/exploded.js`).
 
 ## Goal (user's words, summarised)

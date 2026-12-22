@@ -3,150 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marcel Budziszewski — maker & developer</title>
+<title>Marcel Budziszewski, maker and developer</title>
 <meta name="description" content="Marcel Budziszewski, maker and student developer from Warsaw: software in Zig, C++, Go and TypeScript, AI models and agents, 3D printing and ESP32 electronics.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marcel Budziszewski">
-<meta property="og:title" content="Marcel Budziszewski — maker & developer">
+<meta property="og:title" content="Marcel Budziszewski, maker & developer">
 <meta property="og:description" content="Marcel Budziszewski, maker and student developer from Warsaw: software in Zig, C++, Go and TypeScript, AI models and agents, 3D printing and ESP32 electronics.">
 <meta property="og:image" content="https://marcel-budziszewski.vercel.app/media/og.jpg">
 <meta property="og:url" content="https://marcel-budziszewski.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Marcel Budziszewski — maker & developer">
+<meta name="twitter:title" content="Marcel Budziszewski, maker & developer">
 <meta name="twitter:description" content="Marcel Budziszewski, maker and student developer from Warsaw: software in Zig, C++, Go and TypeScript, AI models and agents, 3D printing and ESP32 electronics.">
 <meta name="twitter:image" content="https://marcel-budziszewski.vercel.app/media/og.jpg">
 <meta name="theme-color" content="#FF5A1F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script>try { if (sessionStorage.getItem('mb-loaded') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-loader'); } catch (e) {}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
 </head>
 <body>
 
 <div id="loader" role="presentation" aria-hidden="true">
   <div class="in">
     <svg viewBox="0 0 170 100"><path d="M10 90 V10 L40 62 L70 10 V90 H100 V10 H122 C150 10 150 48 122 48 H100 H126 C158 48 158 90 126 90 H100"/><circle r="5" cx="10" cy="90"/></svg>
-    <div class="lbl mono"><span>LOADING MARCEL</span><span data-pct>0%</span></div>
+    <div class="lbl"><span>LOADING MARCEL</span><span data-pct>0%</span></div>
   </div>
 </div>
 
-<nav>
+<nav aria-label="Main">
   <a class="logo" href="index.html" aria-label="Marcel Budziszewski, home">MB</a>
-  <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="code.html">Code</a></li><li><a href="make.html">Make</a></li><li class="x"><a href="index.html#vision">Vision</a></li><li class="x"><a href="index.html#path">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="code.html">Code</a></li><li><a href="make.html">Make</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 
-<section id="hero-track">
-  <div class="stage" id="top">
-    <canvas id="hero-canvas" aria-label="A 3D printer printing a part, scrubbed by scrolling"></canvas>
-    <div id="hud" class="mono" aria-hidden="true">
-      <div class="st"><span data-k="state">READY</span><span data-k="pct">0%</span></div>
-      <div class="row"><span>Layer</span><b data-k="layer">00/21</b></div>
-      <div class="row"><span>Z</span><b data-k="z">0.00 mm</b></div>
-      <div class="row hide-s"><span>Nozzle</span><b data-k="noz">220°C</b></div>
-      <div class="row hide-s"><span>Bed</span><b data-k="bed">65°C</b></div>
-      <div class="track"><i data-k="bar"></i></div>
+<section id="hero">
+  <div class="stage">
+    <canvas id="arm-canvas" aria-hidden="true"></canvas>
+    <h1>Marcel <span>Budziszewski</span></h1>
+    <div class="foot">
+      <p>I build things end to end: software, AI, printed parts and the circuits inside them.</p>
+      <p class="hint"><span class="fine">Move the mouse to look inside. Click to close the gripper.</span><span class="coarse">Drag to look inside. Tap to close the gripper.</span></p>
     </div>
-    <div class="beat" data-from="0" data-to="0.3">
-      <div class="kicker mono">Maker · developer · Warsaw</div>
-      <h1 class="disp">Marcel<br><span class="o">Budziszewski</span></h1>
-      <p>I build things end to end: software, AI, printed parts and the circuits inside them. Scroll to print.</p>
+    <div class="inside">
+      <h2>If I need it,<br>I make it.</h2>
+      <p>This is the Vision Arm, a six-axis robot arm I'm designing. Six servos, an ESP32 and a servo driver. Today it is a design model: the base and turntable are designed, the rest comes next.</p>
+      <a class="btn dark" href="make.html#arm">Drive the arm yourself</a>
     </div>
-    <div class="beat" data-from="0.36" data-to="0.66">
-      <div class="kicker mono">Layer by layer…</div>
-      <h2 class="disp">Code, models<br>and machines.</h2>
-      <p>Native apps in Zig, simulations in C++, a language model trained from scratch, ESP32 firmware and parts off my own 3D printer.</p>
-    </div>
-    <div class="beat" data-from="0.72" data-to="1">
-      <div class="kicker mono">…until it's real</div>
-      <h2 class="disp">If I need it,<br><span class="o">I make it.</span></h2>
-      <p>Four disciplines, one workbench. Here's what's on it.</p>
-      <a class="btn" href="#about">See the work ↓</a><a class="btn ghost" href="https://github.com/SH1NTSU" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <div class="scroll-hint mono">SCROLL TO PRINT</div>
   </div>
 </section>
 
-<section id="manifesto" aria-label="Manifesto">
-  <div class="tiles">
-    <div class="tile " data-speed=".18" style="--x:5%;--y:5%;--w:19vw;--ar:4 / 5"><figure class="clip " data-need="Clip: macro soldering"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Clip: macro soldering"></video></figure><div class="cap"><span>AI-generated</span><span>Gemini</span></div></div>
-    <div class="tile " data-speed="-.12" style="--x:69%;--y:3%;--w:25vw;--ar:16 / 10"><figure class="clip " data-need="Clip: hands typing"><video data-src="media/typing.mp4" poster="media/typing.jpg" muted loop playsinline preload="none" aria-label="Clip: hands typing"></video></figure><div class="cap"><span>AI-generated</span><span>Gemini</span></div></div>
-    <div class="tile front" data-speed=".26" style="--x:84%;--y:60%;--w:13vw;--ar:1"><figure class="clip " data-need="Clip: print bed time-lapse"><video data-src="media/bed.mp4" poster="media/bed.jpg" muted loop playsinline preload="none" aria-label="Clip: print bed time-lapse"></video></figure><div class="cap"><span>AI-generated</span><span>Gemini</span></div></div>
+<section id="statement">
+  <div class="depth" aria-hidden="true">
+    <div data-depth=".9" data-speed=".16"><figure class="clip"><video data-src="media/solder.mp4" poster="media/solder.jpg" muted loop playsinline preload="none" aria-label="Macro soldering, AI-generated"></video></figure></div>
+    <div data-depth="-.6" data-speed="-.1"><figure class="clip"><video data-src="media/typing.mp4" poster="media/typing.jpg" muted loop playsinline preload="none" aria-label="Hands typing, AI-generated"></video></figure></div>
+    <div data-depth="1.4" data-speed=".24"><figure class="clip"><video data-src="media/bed.mp4" poster="media/bed.jpg" muted loop playsinline preload="none" aria-label="Parts growing on a print bed, AI-generated"></video></figure></div>
   </div>
-  <h2 class="big disp"><span>I build</span><span>the <span class="o" style="display:inline">whole</span></span><span>thing.</span></h2>
-  <p class="collage-note">Illustrations: the hero and these clips are AI-generated (Gemini) from my prompts, not footage of my desk or printer</p>
+  <p class="say" data-words>I'm a programming student in Warsaw. I keep starting projects that are a bit too big for one person, and then finishing them: the app, the model behind it, the case it lives in and the board inside.</p>
+  <p class="note">Apart from the Vision film and my own designs, the clips and pictures on this page are AI-generated from my prompts (Gemini). They are illustrations, not my desk or my printer.</p>
 </section>
+
+<section class="pin" id="print" data-pin="hero" data-pin-m="hero-m" data-count="150" data-always aria-label="A 3D printer printing a vase, scrubbed by scrolling"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div>
+  <div class="beat" data-from="0.08" data-to="0.5"><h2>Code, models<br>and machines.</h2><p>Native apps in Zig, simulations in C++, a 150M-parameter language model trained from scratch, ESP32 firmware and parts off my own printer.</p></div>
+  <div class="beat" data-from="0.6" data-to="1"><h2>Layer by layer,<br>until it's real.</h2><p>I care about how things behave when they break: payments that can't go through twice, seats two people can't book at once, a print that fails at layer 3 instead of layer 300.</p></div>
+</div></section>
 
 <section class="block" id="work">
   <div class="wrap">
-    <div class="label"><b>01</b> Selected work</div>
-    <h3 class="title reveal">Four to start with.</h3>
-    <p class="lede reveal">The short list. The rest is on the <a href="code.html">Code</a> and <a href="make.html">Make</a> pages.</p>
-    <div class="grid">
-    <article class="card wide reveal">
-      <div class="tag">Open source · Swift · macOS</div>
-      <h4>Naxus</h4>
-      <p>A native macOS AI side panel for the browser you already use: summarises the page or YouTube video, answers at the current second, checks claims and keeps Markdown notes. Open source, early (0.2).</p>
-      <div class="chips"><span>Swift</span><span>Native macOS</span><span>Local-first</span></div>
-      <a class="more" href="code.html#front">More on the Code page →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">PrudentiaAI · Python · in progress</div>
-      <h4>tokenguard</h4>
-      <p>The first product of PrudentiaAI, which I am building now: measures what one finished AI-agent task really costs and prices every fix in dollars. Working prototype, measured on synthetic data so far.</p>
-      <div class="chips"><span>Python</span><span>OpenTelemetry</span><span>Langfuse</span></div>
-      <a class="more" href="code.html#front">More on the Code page →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">Robot arm · design stage</div>
-      <h4>Vision Arm</h4>
-      <p>A six-axis desktop arm I am designing, to be printed on my own printer: ~350 mm reach target, six servos, an ESP32 and a camera on the wrist, with an AI agent driving it from Vision as the goal. Not printed yet: the base and turntable are designed.</p>
-      <div class="chips"><span>Code-CAD</span><span>ESP32</span><span>Servos</span><span>MCP</span></div>
-      <a class="more" href="make.html#arm">Drive the 3D model on the Make page →</a>
-    </article>
-    <article class="card wide reveal">
-      <div class="tag">Hackathon · Netguru × Technischools 2026</div>
-      <h4>Rekurencyjne Rekiny</h4>
-      <p>A 24-hour hackathon on a real online clothing store: 122 of the team\'s commits, including an MCP server so a customer\'s AI agent can fill a cart, and an AR mirror.</p>
-      <div class="chips"><span>Next.js</span><span>MCP</span><span>AR / 3D</span></div>
-      <a class="more" href="code.html#front">More on the Code page →</a>
-    </article>
-    </div>
+    <h2 class="title">Selected work</h2>
+    <ul class="work">
+      <li><a href="#vision"><h3 class="react-type">Vision</h3><p>My native macOS workspace around Claude Code. Every thread in its own git worktree, the repository as a live 3D map.</p><span class="with">Zig, JavaScript</span></a></li>
+      <li><a href="code.html#front"><h3 class="react-type">Naxus</h3><p>An AI side panel for the browser you already use. Reads the page or the video and answers at the current second.</p><span class="with">Swift</span></a></li>
+      <li><a href="code.html#front"><h3 class="react-type">tokenguard</h3><p>PrudentiaAI's first product. Measures what one finished AI-agent task really costs. Working prototype, synthetic data so far.</p><span class="with">Python</span></a></li>
+      <li><a href="make.html#arm"><h3 class="react-type">Vision Arm</h3><p>The arm at the top of this page. Six axes, a reach target of about 350 mm. Base and turntable designed, not printed yet.</p><span class="with">Code-CAD, ESP32</span></a></li>
+      <li><a href="code.html#front"><h3 class="react-type">Rekurencyjne Rekiny</h3><p>24-hour hackathon on a real clothing store: an MCP server so a customer's AI agent can fill a cart, and an AR mirror.</p><span class="with">Next.js, MCP</span></a></li>
+      <li><a href="code.html#front"><h3 class="react-type">Talentic</h3><p>An AI recruitment platform we are building as a team, on the web and as a native iOS app.</p><span class="with">Go, Python, SwiftUI</span></a></li>
+    </ul>
+    <p class="after">Everything else is on the <a href="code.html">Code</a> and <a href="make.html">Make</a> pages, and in <a href="https://github.com/SH1NTSU?tab=repositories" target="_blank" rel="noopener">37 public repositories</a>, in more than ten languages.</p>
   </div>
 </section>
 
-<section class="block" id="about" style="padding-top:0">
+<section id="vision" class="band-black">
+  <div class="brain"><canvas id="brain" aria-hidden="true"></canvas>
+    <div class="wrap"><h2>Vision</h2><p><b>My own macOS workspace around Claude Code.</b> It runs the agents in the background and shows the repository as a live 3D brain, so you see what they read and change while they do it.</p></div>
+  </div>
   <div class="wrap">
-    <div class="label"><b>02</b> About</div>
-    <div class="about">
-      <div class="reveal">
-        <p>I'm a programming student at Technischools in Warsaw. Outside class I keep starting projects that are a bit too big for one person, and then finishing them: the app, the model behind it, the case it lives in and the board inside.</p>
-        <p>I care about how things behave when they break: payments that can't go through twice, seats two people can't book at once, a print that fails at layer 3 instead of layer 300.</p>
-      </div>
-      <div class="stats reveal">
-        <div class="stat"><div class="n">10+</div><div class="t">languages I've shipped code in</div></div>
-        <div class="stat"><div class="n">37</div><div class="t">public repositories on GitHub</div></div>
-        <div class="stat"><div class="n">150M</div><div class="t">parameter model trained from scratch</div></div>
-        <div class="stat"><div class="n">A1</div><div class="t">Bambu Lab printer, driven from my own app</div></div>
-      </div>
+    <figure class="clip film" data-need="Vision showcase film"><video data-src="media/vision-film.mp4#t=2" poster="media/vision-film.jpg" muted loop playsinline preload="none" aria-label="Vision showcase film"></video></figure>
+    <p class="cap">Vision showcase film, made in its own Animation studio</p>
+    <div class="feats">
+      <div><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: coordinator and three threads"><circle class="a an-pulse" cx="44" cy="100" r="13"/><text x="26" y="128" >COORD</text><path class="l" d="M57 100 C90 100 90 44 122 44"/><rect class="l" x="122" y="29" width="176" height="30"/><rect class="s an-grow d0" x="128" y="49" width="164" height="4"/><text x="128" y="42" >THREAD 1, worktree</text><path class="l" d="M57 100 C90 100 90 100 122 100"/><rect class="l" x="122" y="85" width="176" height="30"/><rect class="a an-grow d1" x="128" y="105" width="164" height="4"/><text x="128" y="98" >THREAD 2, building</text><path class="l" d="M57 100 C90 100 90 156 122 156"/><rect class="l" x="122" y="141" width="176" height="30"/><rect class="s an-grow d2" x="128" y="161" width="164" height="4"/><text x="128" y="154" >THREAD 3, review</text></svg></figure><h3>Threads and a coordinator</h3><p>One coordinator splits the work into threads, each in its own git worktree.</p></div>
+      <div><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: Mission board columns"><rect class="l" x="10" y="14" width="68" height="172"/><text x="16" y="28" >TO DO</text><rect class="l" x="86" y="14" width="68" height="172"/><text x="92" y="28" >DOING</text><rect class="l" x="162" y="14" width="68" height="172"/><text x="168" y="28" >BLOCKED</text><rect class="l" x="238" y="14" width="68" height="172"/><text x="244" y="28" >DONE</text><rect class="f" x="16" y="64" width="56" height="22"/><rect class="f" x="16" y="92" width="56" height="22"/><rect class="f" x="92" y="36" width="56" height="22"/><rect class="f" x="244" y="36" width="56" height="22"/><rect class="f" x="244" y="64" width="56" height="22"/><rect class="f" x="244" y="92" width="56" height="22"/><rect class="a an-card" x="16" y="36" width="56" height="22"/></svg></figure><h3>Mission board</h3><p>Agents put their plan up and tick it off live.</p></div>
+      <div><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: browser being clicked by an agent"><rect class="l" x="10" y="12" width="300" height="176" rx="5"/><path class="l" d="M10 36 H310"/><circle class="s" cx="22" cy="24" r="3"/><circle class="s" cx="33" cy="24" r="3" fill-opacity=".5"/><circle class="s" cx="44" cy="24" r="3" fill-opacity=".5"/><rect class="l" x="60" y="18" width="200" height="12" rx="6"/><text x="68" y="27" >localhost:5173</text><rect class="f" x="26" y="52" width="150" height="14"/><rect class="f" x="26" y="74" width="230" height="6"/><rect class="f" x="26" y="86" width="200" height="6"/><rect class="a" x="26" y="108" width="70" height="22"/><rect class="l" x="106" y="108" width="70" height="22"/><circle class="al an-ring" cx="61" cy="119" r="14"/><path class="s an-cur" d="M61 119 l0 16 l4 -4 l3 7 l3 -1.5 l-3 -7 l6 0Z"/><rect class="l" x="196" y="140" width="100" height="34"/><path class="al an-pulse" d="M206 158 l6 6 l12 -13"/><text x="230" y="160" >CHECKED</text></svg></figure><h3>Its own browser</h3><p>Agents open, click and check pages next to the code.</p></div>
     </div>
+    <p class="cap">Drawings of the real views, not screenshots. A native shell in Zig with a web UI, Neovim built in, a plugin system and a direct line to my 3D printer.</p>
   </div>
 </section>
 
-<section id="ai" class="band-orange" aria-label="AI, every day">
-  <div id="ai-band">
-    <div class="wrap head">
-      <h2 class="disp"><span>AI,</span><span class="w">every</span><span>day.</span></h2>
-      <div class="side reveal">
-        <p>I don't use one model. I use several, and in Vision a Conductor decides which one a job needs. The full list is on the Code page.</p>
-      </div>
-    </div>
-  </div>
-<section class="pin short" id="net" data-pin="media/pin/filament-net" data-count="96" aria-label="Every Task"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Every</span><span>Task</span></div><div class="beat" data-from="0.3" data-to="0.66"><div class="kicker mono">Filament · neural network</div><h2 class="disp">Drawn in<br><span class="o">one thread.</span></h2><p>One line of work that branches out, as in the routing below.</p></div></div></section>
+<section class="pin" id="core" data-pin="media/pin/ai-core" data-count="96" aria-label="AI, every day"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div>
+  <div class="beat" data-from="0.12" data-to="1"><h2>AI, every day.</h2><p>I don't use one model. I use several, and in Vision a Conductor decides which one a job needs.</p></div>
+</div></section>
+<section class="band-orange" aria-label="How a task gets routed">
   <div id="route" aria-label="Animation: one task split into pieces and routed to different AI models">
     <div class="stage">
-      <div class="rt-head"><span>Vision · Conductor</span><span>How a task gets routed</span></div>
       <svg aria-hidden="true"></svg>
       <div class="rt-els"></div>
       <div class="rt-cap"><span>One task comes in.</span><span>The Conductor splits it.</span><span>Each piece goes to the cheapest model that can do it.</span><span>Everything lands back on one board.</span></div>
@@ -154,83 +111,67 @@
   </div>
 </section>
 
-<section id="vision" class="band-black">
+<section class="band-black block" id="prints">
   <div class="wrap">
-    <div class="label"><b>03</b> Flagship · Zig · JavaScript · macOS</div>
-    <h2 class="disp">Vision</h2>
-    <div class="intro reveal">
-      <p><b>My own native macOS workspace around Claude Code.</b> It runs the agents in the background and shows the repository as a live 3D brain, so you see what they read and change while they do it.</p>
-      <p>A native shell in Zig with a web UI, Neovim built in, its own browser for agents, a plugin system for views, widgets and full skins, and a direct line to the 3D printer on my desk.</p>
+    <h2 class="title">Off the drawing board</h2>
+    <p class="lede">Three of my own designs. <span class="fine">Run the mouse across one to turn it.</span><span class="coarse">Drag across one to turn it.</span></p>
+    <div class="hall">
+      <figure class="spin" data-spin="media/spin/yarn-bowl.webp"><canvas role="img" aria-label="Yarn bowl, rendered on a turntable"></canvas><figcaption><b>Yarn bowl</b>Paw-print cut-out and a slot for the thread</figcaption></figure>
+      <figure class="spin" data-spin="media/spin/desk-tray.webp"><canvas role="img" aria-label="Desk tray, rendered on a turntable"></canvas><figcaption><b>Desk tray</b>Pen slot and three bays</figcaption></figure>
+      <figure class="spin" data-spin="media/spin/cup-dock.webp"><canvas role="img" aria-label="Cup dock, rendered on a turntable"></canvas><figcaption><b>Cup dock</b>Swappable inserts</figcaption></figure>
     </div>
+    <p class="cap">Rendered from my CAD files in Blender, not photos</p>
   </div>
-  <section class="pin short" id="graph" data-pin="media/pin/code-graph" data-count="96" aria-label="Live Brain"><div class="stage"><div class="frame"><canvas aria-hidden="true"></canvas></div><div class="pin-big disp" aria-hidden="true"><span>Live</span><span>Brain</span></div><div class="beat" data-from="0.3" data-to="0.7"><div class="kicker mono">Vision · 3D brain</div><h2 class="disp">Watch the<br><span class="o">repo think.</span></h2><p>Agents read and edit files; the graph lights up as they do.</p></div></div></section>
-  <div class="wrap">
-    <figure class="clip film" data-need="Vision showcase film"><video data-src="media/vision-film.mp4" poster="media/vision-film.jpg" muted loop playsinline preload="none" aria-label="Vision showcase film"></video></figure>
-    <div class="cap film-cap"><span>Vision · showcase film</span><span>made in Vision's Animation studio</span></div>
-    <div class="feats">
-      <div class="feat reveal"><figure class="clip"><canvas id="brain" aria-label="Animated node graph"></canvas></figure><span class="no">01</span><b>3D brain</b><span>The repository as a live 3D map. You watch agents read and edit files as it happens.</span></div>
-      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: coordinator and three threads"><circle class="a an-pulse" cx="44" cy="100" r="13"/><text x="26" y="128" >COORD</text><path class="l" d="M57 100 C90 100 90 44 122 44"/><rect class="l" x="122" y="29" width="176" height="30"/><rect class="s an-grow d0" x="128" y="49" width="164" height="4"/><text x="128" y="42" >THREAD 1 · worktree</text><path class="l" d="M57 100 C90 100 90 100 122 100"/><rect class="l" x="122" y="85" width="176" height="30"/><rect class="a an-grow d1" x="128" y="105" width="164" height="4"/><text x="128" y="98" >THREAD 2 · building</text><path class="l" d="M57 100 C90 100 90 156 122 156"/><rect class="l" x="122" y="141" width="176" height="30"/><rect class="s an-grow d2" x="128" y="161" width="164" height="4"/><text x="128" y="154" >THREAD 3 · review</text></svg></figure><span class="no">02</span><b>Threads + coordinator</b><span>One coordinator splits the work into threads, each in its own git worktree. This page was built by one.</span></div>
-      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: Mission board columns"><rect class="l" x="10" y="14" width="68" height="172"/><text x="16" y="28" >TO DO</text><rect class="l" x="86" y="14" width="68" height="172"/><text x="92" y="28" >DOING</text><rect class="l" x="162" y="14" width="68" height="172"/><text x="168" y="28" >BLOCKED</text><rect class="l" x="238" y="14" width="68" height="172"/><text x="244" y="28" >DONE</text><rect class="f" x="16" y="64" width="56" height="22"/><rect class="f" x="16" y="92" width="56" height="22"/><rect class="f" x="92" y="36" width="56" height="22"/><rect class="f" x="244" y="36" width="56" height="22"/><rect class="f" x="244" y="64" width="56" height="22"/><rect class="f" x="244" y="92" width="56" height="22"/><rect class="a an-card" x="16" y="36" width="56" height="22"/></svg></figure><span class="no">03</span><b>Mission board</b><span>To do, Doing, Blocked, Done. Agents put their plan up and tick it off live.</span></div>
-      <div class="feat reveal"><figure class="clip"><svg class="ui" viewBox="0 0 320 200" role="img" aria-label="Illustration: browser being clicked by an agent"><rect class="l" x="10" y="12" width="300" height="176" rx="5"/><path class="l" d="M10 36 H310"/><circle class="s" cx="22" cy="24" r="3"/><circle class="s" cx="33" cy="24" r="3" fill-opacity=".5"/><circle class="s" cx="44" cy="24" r="3" fill-opacity=".5"/><rect class="l" x="60" y="18" width="200" height="12" rx="6"/><text x="68" y="27" >localhost:5173</text><rect class="f" x="26" y="52" width="150" height="14"/><rect class="f" x="26" y="74" width="230" height="6"/><rect class="f" x="26" y="86" width="200" height="6"/><rect class="a" x="26" y="108" width="70" height="22"/><rect class="l" x="106" y="108" width="70" height="22"/><circle class="al an-ring" cx="61" cy="119" r="14"/><path class="s an-cur" d="M61 119 l0 16 l4 -4 l3 7 l3 -1.5 l-3 -7 l6 0Z"/><rect class="l" x="196" y="140" width="100" height="34"/><path class="al an-pulse" d="M206 158 l6 6 l12 -13"/><text x="230" y="160" >CHECKED</text></svg></figure><span class="no">04</span><b>Own browser</b><span>Agents open, click and check pages in a browser next to the code.</span></div>
-</div>
-    <p class="mono feats-note">Tiles 02 to 04 are illustrations of the real views, not screenshots. More on the Code page.</p>
-    <div class="chips" style="margin-top:26px"><span>Zig</span><span>JavaScript</span><span>WebGL</span><span>MQTT</span><span>MCP</span></div>
-  </div>
+</section>
+
+<section id="strip" aria-label="Code, solder, print, repeat">
+  <div class="stage"><div class="rail">
+    <b>Code.</b><figure class="wide"><img src="media/photos/code-desk.webp" alt="A dark desk with a monitor full of code" loading="lazy" decoding="async"></figure><figure class="wide low"><img src="media/photos/keyboard.webp" alt="Hands on a mechanical keyboard" loading="lazy" decoding="async"></figure>
+    <b>Solder.</b><figure class="tall"><img src="media/photos/circuit-macro.webp" alt="A black circuit board with one glowing orange trace" loading="lazy" decoding="async"></figure><figure class="wide low"><img src="media/photos/solder.webp" alt="A soldering iron on a circuit board" loading="lazy" decoding="async"></figure>
+    <b>Print.</b><figure class="wide"><img src="media/photos/printer-nozzle.webp" alt="A brass nozzle laying down orange plastic" loading="lazy" decoding="async"></figure><figure class="tall"><img src="media/photos/filament.webp" alt="Spools of orange filament on a shelf" loading="lazy" decoding="async"></figure>
+    <b>Repeat.</b>
+  </div></div>
 </section>
 
 <section id="doors" aria-label="Code and Make">
-  <a class="door code" href="code.html">
-    <div class="top"><span>Page · Code</span><span>Zig · C++ · Go · TypeScript</span></div>
-    <h2 class="disp"><span>Co</span><span>de</span></h2>
-    <div><p>Vision, Naxus, tokenguard, the models I work with and everything else in software.</p><span class="go">Enter →</span></div>
-  </a>
-  <a class="door make" href="make.html">
-    <div class="top"><span>Page · Make</span><span>Prints · circuits · firmware</span></div>
-    <h2 class="disp"><span>Ma</span><span>ke</span></h2>
-    <div><p>A six-axis robot arm, parts off my own printer and the electronics that go inside them.</p><span class="go">Enter →</span></div>
-  </a>
+  <a class="door code" href="code.html"><div class="film" aria-hidden="true"><figure class="clip"><video data-src="media/code-graph.mp4" poster="media/code-graph.jpg" muted loop playsinline preload="none" aria-label=""></video></figure></div><h2>Code</h2><p>Vision, Naxus, tokenguard and everything else in software.</p></a>
+  <a class="door make" href="make.html"><div class="film" aria-hidden="true"><figure class="clip"><video data-src="media/bed.mp4" poster="media/bed.jpg" muted loop playsinline preload="none" aria-label=""></video></figure></div><h2>Make</h2><p>The robot arm, parts off my printer and the electronics inside them.</p></a>
 </section>
-
-<div class="marquee"><div class="row" id="m1"></div></div>
-<div class="marquee rev"><div class="row" id="m2"></div></div>
 
 <section class="block" id="path">
   <div class="wrap">
-    <div class="label"><b>04</b> Experience</div>
-    <h3 class="title reveal">Where I've worked and competed.</h3>
+    <h2 class="title">Where I've worked and competed</h2>
     <ul class="timeline">
-    <li class="reveal"><div class="when mono">Since Dec 2026</div><h5>PrudentiaAI · tokenguard</h5><p>Building PrudentiaAI. Its first product, tokenguard, measures and cuts what AI agents cost per completed task; a working prototype today.</p></li>
-    <li class="reveal"><div class="when mono">Dec 2026</div><h5>Naxus</h5><p>Released my AI side panel for macOS browsers as open source (0.2).</p></li>
-    <li class="reveal"><div class="when mono">Oct 2026</div><h5>Hackathon Netguru × Technischools</h5><p>22–23 October 2026, Warsaw. Team Rekurencyjne Rekiny: an AI-agent shopping assistant over MCP, photo-based outfit matching and an AR fitting mirror for an online store, in 24 hours.</p></li>
-    <li class="reveal"><div class="when mono">Since Nov 2025</div><h5>Talentic</h5><p>Co-building an AI recruitment platform: Go API, Python AI service, web app and a SwiftUI iOS app.</p></li>
-    <li class="reveal"><div class="when mono">Oct 2025</div><h5>LSP Group hackathon</h5><p>29–30 October 2025, overnight, five-person team: a fleet-control dashboard for a logistics company, with live truck tracking, KPIs and alerts.</p></li>
-    <li class="reveal"><div class="when mono">Ongoing</div><h5>Technischools, Warsaw</h5><p>Programming technician track, including a four-person booking system with real payments. Applying to university next.</p></li>
+    <li><div class="when">Since Dec 2026</div><h3>PrudentiaAI, tokenguard</h3><p>Building PrudentiaAI. Its first product, tokenguard, measures and cuts what AI agents cost per completed task; a working prototype today.</p></li>
+    <li><div class="when">Dec 2026</div><h3>Naxus</h3><p>Released my AI side panel for macOS browsers as open source (0.2).</p></li>
+    <li><div class="when">Oct 2026</div><h3>Hackathon Netguru × Technischools</h3><p>22–23 October 2026, Warsaw. Team Rekurencyjne Rekiny: an AI-agent shopping assistant over MCP, photo-based outfit matching and an AR fitting mirror for an online store, in 24 hours.</p></li>
+    <li><div class="when">Since Nov 2025</div><h3>Talentic</h3><p>Co-building an AI recruitment platform: Go API, Python AI service, web app and a SwiftUI iOS app.</p></li>
+    <li><div class="when">Oct 2025</div><h3>LSP Group hackathon</h3><p>29–30 October 2025, overnight, five-person team: a fleet-control dashboard for a logistics company, with live truck tracking, KPIs and alerts.</p></li>
+    <li><div class="when">Ongoing</div><h3>Technischools, Warsaw</h3><p>Programming technician track, including a four-person booking system with real payments. Applying to university next.</p></li>
   </ul>
-
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="row" id="m1"></div></div>
+
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="label"><b>05</b> Contact</div>
-    <h3><span>Always</span><span class="o">building.</span></h3>
+    <h2 class="react-type" aria-label="Always building."><span>Always</span><span>building.</span></h2>
     <div class="row">
       <p>If you have something worth building, write to me.</p>
-      <div class="links">
-        <a class="btn" href="mailto:marclbudziszewski@gmail.com"><span class="long">marclbudziszewski@gmail.com</span><span class="short">Email me</span></a>
-        <a class="btn ghost" href="https://github.com/SH1NTSU" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <div class="links"><a class="btn" href="mailto:marclbudziszewski@gmail.com">marclbudziszewski@gmail.com</a><a class="btn ghost" href="https://github.com/SH1NTSU" target="_blank" rel="noopener">GitHub</a></div>
     </div>
   </div>
 </section>
 
-<footer class="mono">© 2026 Marcel Budziszewski · built with Vision's agents, no framework · printed in 21 layers</footer>
+<footer>© 2026 Marcel Budziszewski. Built with Vision's agents, no framework.</footer>
 
 <script src="js/lenis.min.js"></script>
 <script src="js/scroll.js"></script>
-<script src="js/scrub-hero.js"></script>
 <script src="js/site.js"></script>
+<script src="js/react.js"></script>
 <script src="media/pin/list.js"></script>
 <script src="js/pin.js"></script>
+<script type="module" src="js/hero-arm.js"></script>
 </body>
 </html>
